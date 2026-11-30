@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T21:55:02.304Z",
+  "title": "Design System — SeitenKino",
+  "extensions": {
+    "colorMeta": {
+      "slate": {
+        "role": "neutral",
+        "displayName": "Dunkler Schiefer"
+      },
+      "slate-panel": {
+        "role": "neutral",
+        "displayName": "Schieferpanel"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warmes Weiß"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Blaugrau"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Schieferkontur"
+      },
+      "coral": {
+        "role": "primary",
+        "displayName": "Koralle"
+      },
+      "coral-ink": {
+        "role": "primary",
+        "displayName": "Dunkle Schrift auf Koralle"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Gesprächseinstieg",
+        "purpose": "Große, direkt formulierte Startfrage."
+      },
+      "headline": {
+        "displayName": "Abschnittsüberschrift",
+        "purpose": "Gliederung der langen Startseite."
+      },
+      "title": {
+        "displayName": "Leistungsüberschrift",
+        "purpose": "Kompakte Überschrift in einer Leistungsgruppe."
+      },
+      "body": {
+        "displayName": "Fließtext",
+        "purpose": "Texte, Beispiele und Bedienung."
+      },
+      "field-label": {
+        "displayName": "Feldbeschriftung",
+        "purpose": "Sichtbarer Zweck der Eingabe im Kontaktformular."
+      }
+    },
+    "motion": [
+      {
+        "name": "Schaltflächenfarben",
+        "value": "background-color 150ms, color 150ms",
+        "purpose": "Farbwechsel an gefüllten und transparenten Schaltflächen."
+      },
+      {
+        "name": "Seitenanker",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Übergang zum angesprungenen Abschnitt."
+      },
+      {
+        "name": "Reduzierte Bewegung",
+        "value": "transition: none; animation: none; scroll-behavior: auto",
+        "purpose": "Direkte Zustandswechsel und unmittelbare Ankersprünge bei prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Hauptnavigation",
+        "value": "920px"
+      },
+      {
+        "name": "Schmaler Einstieg",
+        "value": "700px"
+      },
+      {
+        "name": "Kompakter Seitenrand",
+        "value": "640px"
+      },
+      {
+        "name": "Kleinster Seitenrand",
+        "value": "359px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hauptaktion",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Rechteckige gefüllte Standardaktion.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Vorhaben besprechen</button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 15px 22px; border: 1px solid transparent; border-radius: 0; background: #ff796f; color: #251514; font: 750 17px/1.3 Hanken, Arial, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-primary:hover { background: #ff796f; } .ds-primary:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 640px) { .ds-primary { min-height: 48px; padding: 13px 18px; } } @media (max-width: 359px) { .ds-primary { font-size: 15px; } } @media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
+    },
+    {
+      "name": "Aktion im Gesprächseinstieg",
+      "kind": "button",
+      "refersTo": "button-starter",
+      "description": "Übernimmt die eigene Beschreibung in das Kontaktformular.",
+      "html": "<button type=\"button\" class=\"ds-starter-button\">Lass uns quatschen</button>",
+      "css": ".ds-starter-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 20px; border: 1px solid transparent; border-radius: 4px; background: #ff796f; color: #251514; font: 750 15px/1.3 Hanken, Arial, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-starter-button:hover { background: #ff796f; } .ds-starter-button:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 359px) { .ds-starter-button { font-size: 14px; } } @media (prefers-reduced-motion: reduce) { .ds-starter-button { transition: none; } }"
+    },
+    {
+      "name": "Direktversand",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "Primäre Aktion des Kontaktformulars. Die laufende Anfrage sperrt die Aktion.",
+      "html": "<button type=\"button\" class=\"ds-send\">Nachricht senden</button>",
+      "css": ".ds-send { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 15px 22px; border: 1px solid transparent; border-radius: 28px; background: #ff796f; color: #251514; font: 750 17px/1.3 Hanken, Arial, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-send:hover { background: #ff796f; } .ds-send:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } .ds-send:disabled { opacity: .65; cursor: wait; } @media (max-width: 640px) { .ds-send { min-height: 48px; padding: 13px 18px; } } @media (max-width: 359px) { .ds-send { font-size: 15px; } } @media (prefers-reduced-motion: reduce) { .ds-send { transition: none; } }"
+    },
+    {
+      "name": "Transparente Kopieraktion",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Umrandete Aktion für den E-Mail-Entwurf.",
+      "html": "<button type=\"button\" class=\"ds-quiet\">Kopieren</button>",
+      "css": ".ds-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 15px 22px; border: 1px solid #6d7b90; border-radius: 28px; background: transparent; color: #f7f5f1; font: 750 17px/1.3 Hanken, Arial, sans-serif; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-quiet:hover { background: #202936; } .ds-quiet:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 640px) { .ds-quiet { min-height: 48px; padding: 13px 18px; } } @media (max-width: 359px) { .ds-quiet { font-size: 15px; } } @media (prefers-reduced-motion: reduce) { .ds-quiet { transition: none; } }"
+    },
+    {
+      "name": "Themenwahl",
+      "kind": "chip",
+      "refersTo": "starter-choice",
+      "description": "Optionale Gesprächseinstiege, deren Auswahl Koralle markiert.",
+      "html": "<div class=\"ds-choices\" role=\"group\" aria-label=\"Einstieg für deine Beschreibung\"><button type=\"button\" class=\"ds-choice\" aria-pressed=\"false\">Weniger Büroarbeit</button><button type=\"button\" class=\"ds-choice\" aria-pressed=\"true\">Meine Website</button></div>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; gap: 8px; } .ds-choice { min-height: 44px; padding: 9px 13px; border: 1px solid #6d7b90; border-radius: 30px; background: transparent; color: #f7f5f1; font: 400 13px/1.3 Hanken, Arial, sans-serif; white-space: nowrap; cursor: pointer; } .ds-choice[aria-pressed=\"true\"] { background: #ff796f; color: #251514; border-color: #ff796f; } .ds-choice:hover { border-color: #ff796f; } .ds-choice:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 1050px) { .ds-choices { gap: 7px; } .ds-choice { padding-inline: 11px; font-size: 12px; } } @media (max-width: 359px) { .ds-choice { padding-inline: 9px; font-size: 11px; } }"
+    },
+    {
+      "name": "Kontaktfeld",
+      "kind": "input",
+      "refersTo": "contact-field",
+      "description": "Beschriftetes Eingabefeld mit schmaler Kontur und deutlich sichtbarem Fokus.",
+      "html": "<label class=\"ds-field\">E-Mail (Pflichtfeld)<input class=\"ds-field-input\" type=\"email\" autocomplete=\"email\" maxlength=\"160\" required></label>",
+      "css": ".ds-field { display: grid; gap: 7px; color: #f7f5f1; font: 650 14px/1.55 Hanken, Arial, sans-serif; } .ds-field-input { box-sizing: border-box; min-width: 0; width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid #6d7b90; border-radius: 8px; background: #151a23; color: #f7f5f1; font: 400 17px/1.55 Hanken, Arial, sans-serif; } .ds-field-input:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; }"
+    },
+    {
+      "name": "Hauptnavigation",
+      "kind": "nav",
+      "description": "Textnavigation mit sichtbarem Fokus und Unterstreichung beim Überfahren.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Hauptnavigation\"><a class=\"ds-nav-link\" href=\"#zusammenarbeit\">Zusammenarbeit</a><a class=\"ds-nav-link\" href=\"#leistungen\">Leistungen</a><a class=\"ds-nav-link\" href=\"#beispiele\">Beispiele</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: clamp(16px, 2.7vw, 38px); } .ds-nav-link { display: flex; align-items: center; min-height: 44px; color: #f7f5f1; font: 620 14px/1.55 Hanken, Arial, sans-serif; text-decoration: none; text-underline-offset: .28em; } .ds-nav-link:hover { text-decoration: underline; } .ds-nav-link:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 1050px) { .ds-nav { gap: 18px; } .ds-nav-link { font-size: 13px; } } @media (max-width: 920px) { .ds-nav { flex-wrap: wrap; gap: 12px 24px; } } @media (max-width: 820px) { .ds-nav-link { font-size: 16px; } }"
+    },
+    {
+      "name": "Assistenzfläche",
+      "kind": "card",
+      "refersTo": "assist-panel",
+      "description": "Flache Inhaltsgruppe mit eigener Schieferfläche und dünner Linie.",
+      "html": "<aside class=\"ds-assist\" aria-label=\"KI für Chat und Telefon\"><h3 class=\"ds-assist-title\">Chat &amp; Telefon.<br>Mit KI.</h3><div class=\"ds-assist-copy\"><p class=\"ds-assist-line\"><strong>KI-Chat.</strong> Häufige Fragen beantworten und Anfragen aufnehmen.</p><a class=\"ds-assist-link\" href=\"#kontakt\">Meine Möglichkeiten besprechen</a></div></aside>",
+      "css": ".ds-assist { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 42px; padding: 28px; border: 1px solid #6d7b90; border-radius: 5px; background: #202936; color: #f7f5f1; } .ds-assist-title { margin: 0; font: 400 32px/1.04 Georgia, 'Times New Roman', serif; letter-spacing: -.03em; text-wrap: balance; } .ds-assist-copy { display: grid; gap: 9px; color: #c3cbd6; font: 400 15px/1.55 Hanken, Arial, sans-serif; } .ds-assist-line { margin: 0; } .ds-assist-line strong { color: #f7f5f1; font-weight: 650; } .ds-assist-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; color: #ff796f; font-size: 14px; font-weight: 680; text-underline-offset: .28em; } .ds-assist-link:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 700px) { .ds-assist { grid-template-columns: 1fr; gap: 18px; padding: 24px; } .ds-assist-title { font-size: 30px; } }"
+    },
+    {
+      "name": "Beispielauswahl",
+      "kind": "custom",
+      "refersTo": "example-selector-selected",
+      "description": "Rechteckige Auswahl für die dargestellten Alltagssituationen.",
+      "html": "<div class=\"ds-example-controls\" role=\"group\" aria-label=\"Alltagssituation wählen\"><button class=\"ds-example-choice\" type=\"button\" aria-pressed=\"true\">Daten übertragen</button><button class=\"ds-example-choice\" type=\"button\" aria-pressed=\"false\">Excel ordnen</button><button class=\"ds-example-choice\" type=\"button\" aria-pressed=\"false\">Anfragen beantworten</button></div>",
+      "css": ".ds-example-controls { display: flex; flex-wrap: wrap; border: 1px solid #6d7b90; background: #151a23; } .ds-example-choice { flex: 1; min-width: 0; min-height: 58px; padding: 12px 18px; border: 0; border-radius: 0; background: transparent; color: #c3cbd6; font: 650 17px/1.55 Hanken, Arial, sans-serif; cursor: pointer; } .ds-example-choice[aria-pressed=\"true\"] { background: #ff796f; color: #251514; } .ds-example-choice:hover { text-decoration: underline; text-underline-offset: .3em; } .ds-example-choice:focus-visible { outline: 3px solid #ff796f; outline-offset: 5px; } @media (max-width: 700px) { .ds-example-controls { display: grid; grid-template-columns: 1fr; } .ds-example-choice { min-height: 49px; } } @media (max-width: 640px) { .ds-example-choice { padding: 10px 6px; font-size: 13px; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Schiefer, Koralle und das persönliche Gespräch",
+    "overview": "Das dunkle Schieferfeld bildet den ruhigen Rahmen. Serifenüberschriften sprechen die Besucher direkt an. Hanken führt durch Beispiele, Navigation und Formulare. Das bereitgestellte Porträt mit warmen Lichtlinien erhält durch den Kreis und die feine Korallenkontur einen klaren Platz neben dem Gesprächseinstieg.",
+    "keyCharacteristics": [
+      "Dunkle Schieferflächen mit Koralle für Aktionen, Auswahl und Fokus.",
+      "Große Georgia-Überschriften und lokal geladene Hanken Grotesk für Text und Bedienung.",
+      "Dünne Trennlinien, flache Flächen und ein kreisförmiger Bildausschnitt."
+    ],
+    "rules": [
+      {
+        "name": "Akzent mit Funktion",
+        "body": "Koralle zeigt eine Aktion, Auswahl, Textbetonung oder den aktuellen Fokus an. Eine Fehlermeldung benennt den Fehler zusätzlich in Worten.",
+        "section": "colors"
+      },
+      {
+        "name": "Überschriften führen",
+        "body": "Beginne einen Abschnitt mit der aussagekräftigen Überschrift. Einordnende Hinweise wie „Anwendungsbeispiel“ benennen die Funktion eines Inhalts.",
+        "section": "typography"
+      },
+      {
+        "name": "Flächen über Tonwerte",
+        "body": "Schiefer, das hellere Panel und dünne Linien ordnen die Inhalte. Den Einstieg heben die abweichende Fläche und ihre Kontur hervor. Der schmale Ring hält das Porträt visuell zusammen.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do Stelle in schmalen Einstiegen die beschriftete Hauptaktion vor das Bild.",
+      "Do Setze Georgia für die großen, direkt formulierten Überschriften und Hanken für Text und Bedienung ein.",
+      "Do Nutze Flächentöne und dünne Linien zur Gliederung und zeige den Tastaturfokus sichtbar."
+    ],
+    "donts": [
+      "Don't Ergänze dekorative Oberzeilen, generische Pfeile an Aktionen oder Statushinweise ohne Informationswert.",
+      "Don't Verwende Schattenstufen für gewöhnliche Inhaltsflächen oder eine Eintrittsanimation als Voraussetzung für sichtbare Inhalte."
+    ]
+  }
+}

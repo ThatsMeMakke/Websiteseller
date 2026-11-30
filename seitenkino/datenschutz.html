@@ -5,47 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz · SeitenKino</title>
 <meta name="robots" content="noindex, follow">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#060c1a">
-<style>
-@font-face{font-family:"Unbounded";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/Unbounded.woff2") format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url("assets/fonts/HankenGrotesk.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/IBMPlexMono.woff2") format("woff2")}
-:root{--canvas:#060c1a;--panel:#0c1730;--accent:#e7c98f;--line:#5fe1ff;--border:rgba(140,190,230,.22);--text-secondary:#a9badb;--text-primary:#eef3fb;color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{background:var(--canvas)}
-body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#0b1a38 0%,var(--canvas) 60%) fixed,var(--canvas);color:var(--text-primary);font:1.0625rem/1.65 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--line)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px);border-bottom:1px solid rgba(140,190,230,.1)}
-.brand{font-family:"Unbounded",system-ui,sans-serif;font-size:1.15rem;text-decoration:none;color:var(--text-primary)}
-.brand b{color:var(--accent)}
-.back{font-size:.95rem;color:var(--text-secondary);text-decoration:none}
-.back:hover{color:var(--text-primary)}
-main{width:min(46rem,100% - 32px);margin:0 auto;padding:clamp(48px,8vh,96px) 0 80px}
-.kicker{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--line)}
-h1{overflow-wrap:break-word;hyphens:auto;font-family:"Unbounded",system-ui,sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:12px 0 36px;text-wrap:balance}
-h2{font-family:"Unbounded",system-ui,sans-serif;font-size:1.15rem;line-height:1.3;margin:44px 0 12px}
-h3{font-size:1.02rem;margin:26px 0 8px}
-p,li,address{color:var(--text-secondary);max-width:68ch}
-address{font-style:normal}
-ul{padding-left:1.2em}
-.box{padding:22px 24px;border:1px solid var(--border);border-radius:18px;background:rgba(12,23,48,.55)}
-.ph{color:var(--accent)}
-.stand{margin-top:48px;font-size:.9rem}
-footer{border-top:1px solid rgba(140,190,230,.1);padding:28px clamp(16px,4vw,48px);color:var(--text-secondary);font-size:.9rem;display:flex;gap:20px;flex-wrap:wrap}
-footer a{color:var(--text-secondary)}
-</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#151a23">
+<link rel="stylesheet" href="/assets/site.css?v=20261130a">
 </head>
-<body>
+<body class="version-04 legal-page">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header>
-  <a class="brand" href="index.html">Seiten<b>Kino</b></a>
-  <a class="back" href="index.html">Zurück zur Startseite</a>
+  <a class="brand" href="/" aria-label="SeitenKino zur Startseite">
+    <span class="brand-name">SeitenKino<i>.</i></span>
+    <span class="brand-sub">by MaJeMiLu Design</span>
+  </a>
+  <a class="back" href="/">Zur Startseite</a>
 </header>
 <main id="main">
 <!-- Text am besten von einer Fachperson oder einem Datenschutz-Generator gegenprüfen lassen. Vorlage, keine Rechtsberatung. -->
-<span class="kicker">Rechtliches</span>
 <h1>Datenschutz&shy;erklärung</h1>
 
 <h2>1. Wer ist verantwortlich?</h2>
@@ -62,10 +37,9 @@ E-Mail: <a href="mailto:Info@SeitenKino.de">Info@SeitenKino.de</a>
 
 <h2>2. Das Wichtigste in Kürze</h2>
 <ul>
-<li>Statistik- und Werbedienste laden wir <strong>nur mit deiner Einwilligung</strong>. Derzeit sind keine solchen Dienste aktiv.</li>
-<li>Schriften, Bilder und Video werden von unserem eigenen Speicherplatz geladen. Es werden dafür keine Verbindungen zu Google oder anderen Drittanbietern aufgebaut.</li>
-<li>Nur für den Spam-Schutz im Kontaktformular wird Cloudflare Turnstile geladen, und zwar erst, wenn du zum Formular scrollst (siehe Abschnitt 8).</li>
-<li>Personenbezogene Daten fallen nur an, wenn du die Seite aufrufst (technisch notwendige Server-Daten) oder uns kontaktierst.</li>
+<li>Auf unserer Startseite sind keine Analyse- oder Werbedienste eingebunden.</li>
+<li>Schriften und Bilder der Startseite werden von unserer eigenen Website geladen.</li>
+<li>Der Spam-Schutz Cloudflare Turnstile wird erst geladen, wenn du das Kontaktformular mit gültigen Pflichtangaben absenden möchtest (siehe Abschnitt 8).</li>
 </ul>
 
 <h2>3. Hosting</h2>
@@ -77,25 +51,23 @@ E-Mail: <a href="mailto:Info@SeitenKino.de">Info@SeitenKino.de</a>
 <h2>4. SSL- bzw. TLS-Verschlüsselung</h2>
 <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennst du am „https://“ und am Schloss-Symbol in der Adresszeile deines Browsers.</p>
 
-<h2>5. Cookies, Einwilligung, Analyse und Werbung</h2>
-<p>Beim ersten Besuch fragen wir dich in unserem „Vorprogramm“, ob du Statistik- und Werbediensten zustimmst. Deine Auswahl speichern wir im lokalen Speicher deines Browsers (Local Storage), damit wir dich nicht bei jedem Besuch erneut fragen. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. c und f DSGVO).</p>
-<p>Statistik- und Werbedienste, zum Beispiel Google Analytics oder Google Ads (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), laden wir ausschließlich nach deiner Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Ohne Einwilligung werden diese Dienste nicht geladen und es werden keine Cookies dafür gesetzt. <strong>Derzeit sind keine solchen Dienste aktiv.</strong> Sobald wir einen Dienst einsetzen, ergänzen wir ihn hier mit allen Einzelheiten.</p>
-<p>Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft ändern oder widerrufen, über den Link <a href="index.html#cookies">„Cookie-Einstellungen“</a> unten auf der Startseite.</p>
+<h2>5. Analyse und Werbung</h2>
+<p>Die Startseite nutzt keine Analyse- oder Werbedienste. Sie speichert für diese Zwecke auch keine Informationen in deinem Browser. Den Spam-Schutz für das Kontaktformular erläutern wir in Abschnitt 8.</p>
 
 <h2>6. Schriftarten</h2>
 <p>Die auf dieser Website verwendeten Schriftarten sind lokal auf unserem Server eingebunden. Beim Aufruf der Seite wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern hergestellt.</p>
 
-<h2>7. Kontakt per E-Mail und Kontaktformular</h2>
+<h2 id="kontaktformular">7. Kontakt per E-Mail und Kontaktformular</h2>
 <p>Wenn du uns per E-Mail schreibst, verarbeiten wir die Angaben aus deiner Nachricht (zum Beispiel Name, Firma, E-Mail-Adresse, Telefonnummer und Inhalt), um deine Anfrage zu bearbeiten.</p>
-<p>Wenn du das Kontaktformular auf unserer Startseite nutzt, werden deine Angaben verschlüsselt an unseren Server (Cloudflare, siehe Abschnitt 3) übertragen und von dort als E-Mail an unser Postfach weitergeleitet. Für den Versand dieser E-Mail nutzen wir den Dienst Brevo (Sendinblue SAS, Paris, Frankreich). Brevo verarbeitet die Formularangaben nur, um die E-Mail zuzustellen, und speichert Versandprotokolle für begrenzte Zeit. Die Verarbeitung erfolgt in der EU. Mit Brevo besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Auf unserem Server selbst werden die Formularangaben nicht gespeichert.</p>
-<p>Wenn du im Formular einen Wunschtermin für einen Call auswählst, speichern wir deine Angaben und den Termin zusätzlich bei Cloudflare (Cloudflare Workers KV, siehe Abschnitt 3), damit wir den Termin bestätigen oder absagen können und der Zeitraum nicht doppelt vergeben wird. Du erhältst dazu E-Mails über Brevo. Diese gespeicherten Angaben werden spätestens 60 Tage nach dem Termin automatisch gelöscht. Für einen Call ist deine Telefonnummer erforderlich.</p>
-<p>Sollte der direkte Versand einmal nicht funktionieren, öffnet sich stattdessen dein eigenes E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Erst wenn du diese E-Mail selbst absendest, erhalten wir deine Angaben.</p>
+<p>Beim Absenden des Kontaktformulars werden deine Kontaktdaten und deine Nachricht verschlüsselt an unsere Anwendung bei Cloudflare übertragen (Abschnitt 3). Nach der Spam-Prüfung leitet Brevo (BREVO SAS, Paris, Frankreich) die Anfrage als E-Mail an unser Postfach weiter. Brevo verarbeitet Versandprotokolle und kann abhängig von den Einstellungen Nachrichtenvorschauen speichern. Mit Brevo besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Die Anwendung legt für diese Anfragen keinen eigenen Datensatz an. Weitere Informationen findest du in der <a href="https://www.brevo.com/de/legal/privacypolicy/">Datenschutzerklärung von Brevo</a>.</p>
+<p>Bereits erfasste Terminwünsche aus der separaten Terminbuchung werden in Cloudflare Workers KV verarbeitet, damit wir Anfragen bestätigen oder absagen und Doppelbelegungen vermeiden können. Die gespeicherten Angaben werden spätestens 60 Tage nach dem Termin automatisch gelöscht.</p>
+<p>Bei einer Störung kannst du selbst entscheiden, ob du deine Anfrage kopierst oder als Entwurf in deinem E-Mail-Programm öffnest. Über diesen Weg erhält unser Postfach deine Angaben erst, wenn du die E-Mail selbst absendest.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der Beantwortung deiner Anfrage.</p>
 <p>Wir speichern deine Daten, bis deine Anfrage erledigt ist. Gesetzliche Aufbewahrungsfristen, zum Beispiel für Geschäftsbriefe und Rechnungen, bleiben unberührt. Unser E-Mail-Postfach wird bereitgestellt von IONOS SE, Elgendorfer Straße 57, 56410 Montabaur, Deutschland.</p>
 
 <h2>8. Spam-Schutz mit Cloudflare Turnstile</h2>
 <p>Um unser Kontaktformular vor automatisierten Anfragen (Spam-Bots) zu schützen, nutzen wir Cloudflare Turnstile. Anbieter ist die Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA.</p>
-<p>Turnstile wird erst geladen, wenn du zum Kontaktformular scrollst. Dabei prüft Turnstile anhand technischer Merkmale deines Browsers und deiner Verbindung (zum Beispiel IP-Adresse, Browser- und Geräteinformationen), ob die Anfrage von einem Menschen stammt. Turnstile setzt dabei keine Cookies zu Werbe- oder Trackingzwecken und nutzt die Daten nach Angaben von Cloudflare nicht für Werbung.</p>
+<p>Turnstile wird erst geladen, wenn du das Kontaktformular mit gültigen Pflichtangaben absenden möchtest. Cloudflare wertet technische Merkmale deiner Verbindung und deines Browsers aus, etwa die IP-Adresse und Browserinformationen. Unsere Anwendung übermittelt Cloudflare das daraus erzeugte Prüftoken und die IP-Adresse zur Prüfung auf automatisierte Anfragen. Einzelheiten stehen in den <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Datenschutzhinweisen zu Turnstile</a>.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, unser Postfach und unsere Website vor Missbrauch und Spam zu schützen. Für Übermittlungen in die USA gilt das in Abschnitt 3 Gesagte (EU-US Data Privacy Framework, Vertrag zur Auftragsverarbeitung).</p>
 
 <h2>9. Deine Rechte</h2>
@@ -122,8 +94,12 @@ E-Mail: <a href="mailto:Info@SeitenKino.de">Info@SeitenKino.de</a>
 <h2>11. Änderungen dieser Datenschutzerklärung</h2>
 <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
 
-<p class="stand">Stand: 17. Oktober 2026</p>
+<p class="stand">Stand: 30. November 2026</p>
 </main>
-<footer><span>© 2026 SeitenKino</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<footer>
+  <span>© 2026 SeitenKino</span>
+  <a href="/impressum.html">Impressum</a>
+  <a href="/datenschutz.html" aria-current="page">Datenschutz</a>
+</footer>
 </body>
 </html>

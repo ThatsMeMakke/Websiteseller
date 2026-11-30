@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "designstudien/seitenkino-upgrade-2026-11-08/assets/vorher.html"
+        ],
+        "createdAt": "2026-11-08T22:15:38.124Z",
+        "reason": "Agent: absichtlich alt gestaltetes, rein illustratives Vorher-Vergleichsbild; die bedienbare SeitenKino-Oberfläche verwendet größere Schrift."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designstudien/seitenkino-upgrade-2026-11-08/index.html"
+        ],
+        "createdAt": "2026-11-08T22:15:38.190Z",
+        "reason": "Agent: falsche Treffer bei randfüllenden Bildschirmen und Sektionshüllen; die inneren Textcontainer haben 45 bis 95 px Blockabstand, die Akkordeonzeilen mindestens 67 px Höhe. Im Browser geprüft."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "designstudien/seitenkino-upgrade-2026-11-08/assets/vorher.html"
+        ],
+        "createdAt": "2026-11-08T22:21:11.999Z",
+        "reason": "Agent: Arial gehört ausschließlich zur absichtlich alten, fiktiven Vergleichsansicht. Die eigentliche Studie nutzt die vorhandene selbst gehostete Hanken-Schrift."
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "designstudien/seitenkino-upgrade-2026-11-08/assets/vorher.html"
+        ],
+        "createdAt": "2026-11-08T22:21:12.065Z",
+        "reason": "Agent: die kleine Firmenunterzeile ist Teil eines bewusst alt gestalteten Vergleichsbilds ohne bedienbare Elemente; die tatsächlichen Bedienelemente sind größer."
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "files": [
+          "designstudien/seitenkino-agentur-entwuerfe/style.css"
+        ],
+        "createdAt": "2026-11-16T17:57:29.386Z",
+        "reason": "Designentscheidung des Agenten: Fraunces wird in der Studio-Variante bewusst aus der vorhandenen RankTastisch-Beispielwebsite übernommen. Studiotitel und Anzeigenmotiv greifen damit dieselbe Typografie auf. Die Schriftwahl wurde in der lokalen Mobil- und Desktopvorschau geprüft."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designstudien/seitenkino-agentur-lokal/index.html"
+        ],
+        "createdAt": "2026-11-16T19:08:19.151Z",
+        "reason": "Agent: fünf im Browser nachgemessene Fehlmeldungen bei 320, 390 und 1440 px. Abstand zur unteren Kopfzeilenkante 13 bis 19 px, im Einstieg mindestens 37 px zur unteren Linie, bei Leistungen und Kontakt mindestens 21 px seitlich und 48 px vertikal. FAQ-Text hat 14 bis 19 px Abstand zu den horizontalen Trennlinien. Die Abstände entstehen durch die ausgerichteten oder eingerückten inneren Elemente."
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "seitenkino/index.html"
+        ],
+        "createdAt": "2026-11-19T19:53:30.427Z",
+        "reason": "Agent review: intentionally hidden end-poster is revealed only on video failure at the final scroll phase; reveal elements appear through the existing observer. Local desktop/mobile screenshots show the active poster clearly. Preserve existing cinema sequence."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/index.html"
+        ],
+        "createdAt": "2026-11-30T21:50:29.932Z",
+        "reason": "Agent review: full-page captures at DOM widths 1440,390,320 confirm 46-78px section padding, inner wrap side gutters and padded disclosure summaries. Detector does not resolve the shared linked stylesheet and variable-driven inner layout; material spacing reviewed in release-20261130/round1."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/website-fuer-handwerker/index.html"
+        ],
+        "createdAt": "2026-11-30T21:59:58.440Z",
+        "reason": "Agent finish review: card padding clamp(16px,3vw,24px), browser computed 16px at320px and visible inset gutters in round2 mobile and desktop captures. Full-width section wrappers use inner wrap gutters; detector does not resolve linked CSS. No horizontal overflow."
+      }
+    ]
+  }
+}
