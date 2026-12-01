@@ -19,6 +19,10 @@ git diff --check
 
 Die Prüfungen decken lokale Links und Ressourcen, Indexierung und das Verhalten des Kontaktformulars mit simulierten Antworten ab.
 
+## Lokale Auffindbarkeit
+
+Der Arbeitsstand für Rhede, Bocholt und Umgebung steht in [SEO.md](SEO.md). Die vier Leistungsseiten nutzen das bestehende Design und führen zum gemeinsamen Kontaktformular. Die Sitemap führt die sechs öffentlichen Haupt- und Leistungsseiten; bewusst nicht indexierbare Beispielseiten bleiben außerhalb.
+
 ## Veröffentlichung
 
 Cloudflare Pages baut das Projekt `seitenkino` aus diesem GitHub-Repository. Produktionsbranch ist `live`, das Projektverzeichnis ist `seitenkino/`. Buildbefehl und separates Ausgabeverzeichnis sind leer. Andere Branches lösen Vorschau-Deployments aus. Der Formularversand benötigt Umgebungsvariablen, die aktuell nur in Produktion hinterlegt sind.

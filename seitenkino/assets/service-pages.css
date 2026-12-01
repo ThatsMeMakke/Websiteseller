@@ -1,0 +1,148 @@
+.service-page .service-shell {
+  width: min(50rem, calc(100% - var(--space) * 2));
+  margin-inline: auto;
+}
+
+.service-header,
+.service-footer {
+  padding-block: 18px;
+}
+
+.service-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.service-footer {
+  border-top: 1px solid var(--line);
+}
+
+.service-header .service-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.service-header .brand {
+  min-height: 44px;
+  justify-content: center;
+}
+
+.service-page a.service-link {
+  color: var(--accent);
+}
+
+.service-page .skip-link:focus {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.service-main {
+  padding-block: 14px clamp(48px, 8vw, 88px);
+}
+
+.service-breadcrumb ol,
+.service-footer ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+.service-breadcrumb ol {
+  gap: 0 10px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.service-intro {
+  padding-block: clamp(24px, 5vw, 52px) clamp(36px, 6vw, 64px);
+}
+
+.service-main h1,
+.service-main h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.1;
+  hyphens: auto;
+}
+
+.service-main h1 {
+  max-width: 22ch;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+.service-main h2 {
+  font-size: clamp(1.7rem, 4vw, 2.45rem);
+}
+
+.service-main p,
+.service-steps {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.service-main p {
+  margin-block: 14px;
+}
+
+.service-main .service-lead {
+  color: var(--text);
+  max-width: 56ch;
+  margin-block: 18px 22px;
+  font-size: clamp(1.13rem, 2.3vw, 1.32rem);
+}
+
+.service-section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(28px, 5vw, 44px);
+}
+
+.service-steps {
+  max-width: 62ch;
+  margin-top: 16px;
+  padding-inline-start: 1.4em;
+}
+
+.service-steps li + li {
+  margin-top: 10px;
+}
+
+.service-steps strong {
+  color: var(--text);
+}
+
+.service-faq h2 {
+  margin-bottom: 12px;
+}
+
+.service-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.service-faq summary {
+  min-height: 44px;
+  padding-block: 12px;
+  font-weight: 650;
+}
+
+.service-faq summary::marker {
+  color: var(--accent);
+}
+
+.service-faq details p {
+  margin-block: 0 15px;
+}
+
+.service-contact {
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.service-footer a[aria-current='page'] {
+  color: var(--accent);
+}

@@ -38,6 +38,21 @@ typography:
     fontSize: "14px"
     fontWeight: 650
     lineHeight: 1.55
+  service-display:
+    fontFamily: "Georgia, 'Times New Roman', serif"
+    fontSize: "clamp(2.4rem, 6vw, 4.5rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+  service-headline:
+    fontFamily: "Georgia, 'Times New Roman', serif"
+    fontSize: "clamp(1.7rem, 4vw, 2.45rem)"
+    fontWeight: 400
+    lineHeight: 1.1
+  service-lead:
+    fontFamily: "Hanken, Arial, sans-serif"
+    fontSize: "clamp(1.13rem, 2.3vw, 1.32rem)"
+    fontWeight: 400
+    lineHeight: 1.65
 rounded:
   square: "0"
   starter-button: "4px"
@@ -154,6 +169,8 @@ Georgia mit Times New Roman als Rückfall trägt den Gesprächseinstieg und die 
 **Überschriften führen.** Beginne einen Abschnitt mit der aussagekräftigen Überschrift. Einordnende Hinweise wie „Anwendungsbeispiel“ benennen die Funktion eines Inhalts.
 
 ## Layout
+
+Die Leistungsseiten verwenden eine ruhige Lesespalte bis `50rem`, dieselbe Wortmarke, Schrift und Palette sowie die Service-Typografietokens. Abschnittstrenner haben `28–44px` Innenabstand. Native FAQ-Zeilen behalten mindestens `44px` Höhe, `12px` vertikalen Innenabstand und Abstand nach einer geöffneten Antwort. Die Seiten verlinken auf das gemeinsame Kontaktformular.
 
 Die Startseite arbeitet mit einem mittigen Inhaltsbereich bis `1280px` und variablen Seitenrändern. Diese betragen bis 640 px `22px` und bis 359 px `18px`. Die großen Abschnitte behalten den Rhythmus aus dem Section-Token. Bis 700 px liegen je `45px` ober- und unterhalb des Inhalts. Impressum und Datenschutz begrenzen die Lesespalte auf `50rem`.
 

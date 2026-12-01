@@ -17,6 +17,12 @@ Besucher verstehen das Angebot und können eine konkrete Anfrage direkt senden. 
 ## Operating Context
 Der bestehende Cloudflare-Produktionszweig ist `live`, Websitewurzel `seitenkino/`. Das Kontaktformular verwendet die vorhandenen Pages Functions, Turnstile und Brevo. Neue Infrastruktur und erfundene Leistungszusagen sind nicht erforderlich. Das E-Mail-Programm ist ein ausdrücklich wählbarer Störungs-Ausweichweg, kein Ersatz für den geforderten Direktversand.
 
+## Local Discovery
+
+Lokaler Schwerpunkt ist Rhede, Bocholt und Umgebung; Geschäftssitz ist ausschließlich Bocholt. Persönliche Termine bei Kunden im Kreis Borken sind nach Absprache möglich. Vier Leistungsseiten erklären KI-Beratung, Büroautomatisierung/Excel, Webdesign und Werbeinhalte mit eigenen Inhalten. Die Handwerker-Unterseite bleibt ein deutschlandweites Branchenangebot. Keine erfundenen Niederlassungen, Öffnungszeiten, Kundenbelege oder Rankings.
+
+Das bestehende Google-Unternehmensprofil heißt SeitenKino, Hauptkategorie Webdesigner. Sein öffentlicher Place-Verweis verwendet die ID `831647719686395348`. SEO, Maps und ChatGPT-Auffindbarkeit werden mit tatsächlichen Indexierungs-/Profilnachweisen geführt. Suchmaschinenzugriff und Modelltraining sind verschiedene Zwecke; bestehende Trainingssperren werden nicht für Suchsichtbarkeit entfernt.
+
 ## Capabilities and Constraints
 - Nutzereingaben bleiben bei fehlgeschlagenem Versand erhalten. Ein sichtbarer Erfolg setzt eine erfolgreiche Serverantwort voraus.
 - Keine fingierten Kunden, Ergebnisse, Bewertungen oder Preise. Bestehende Website-Pakete und gesetzliche Anbieterangaben nicht eigenmächtig ändern.

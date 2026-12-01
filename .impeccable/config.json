@@ -83,6 +83,69 @@
         ],
         "createdAt": "2026-11-30T21:59:58.440Z",
         "reason": "Agent finish review: card padding clamp(16px,3vw,24px), browser computed 16px at320px and visible inset gutters in round2 mobile and desktop captures. Full-width section wrappers use inner wrap gutters; detector does not resolve linked CSS. No horizontal overflow."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/ki-beratung/index.html"
+        ],
+        "createdAt": "2026-12-01T16:36:59.771Z",
+        "reason": "Agent review: local Edge captures at390,320,1440px and computed CSS confirm28-44px section padding,12px summary padding and15px answer bottom margin. Linked CSS logical padding/margins are not resolved by detector; measured in output/seitenkino-seo-2026-11-30."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/bueroautomatisierung-excel/index.html"
+        ],
+        "createdAt": "2026-12-01T16:36:59.821Z",
+        "reason": "Agent review: local Edge captures at390,320,1440px and computed CSS confirm28-44px section padding,12px summary padding and15px answer bottom margin. Linked CSS logical padding/margins are not resolved by detector; measured in output/seitenkino-seo-2026-11-30."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/webdesign/index.html"
+        ],
+        "createdAt": "2026-12-01T16:36:59.871Z",
+        "reason": "Agent review: local Edge captures at390,320,1440px and computed CSS confirm28-44px section padding,12px summary padding and15px answer bottom margin. Linked CSS logical padding/margins are not resolved by detector; measured in output/seitenkino-seo-2026-11-30."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "seitenkino/werbung-inhalte/index.html"
+        ],
+        "createdAt": "2026-12-01T16:36:59.921Z",
+        "reason": "Agent review: local Edge captures at390,320,1440px and computed CSS confirm28-44px section padding,12px summary padding and15px answer bottom margin. Linked CSS logical padding/margins are not resolved by detector; measured in output/seitenkino-seo-2026-11-30."
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "12px",
+        "files": [
+          "seitenkino/website-fuer-handwerker/index.html"
+        ],
+        "createdAt": "2026-12-01T16:36:59.969Z",
+        "reason": "Agent review: existing handwerker cards use12px radius intentionally and are visually verified. SEO change preserves this incumbent page design."
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "1.65rem",
+        "files": [
+          "seitenkino/website-fuer-handwerker/index.html"
+        ],
+        "createdAt": "2026-12-01T16:37:00.018Z",
+        "reason": "Agent review: existing readable handwerker section-heading clamp preserved during SEO work; no typography redesign requested."
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "1.1rem",
+        "files": [
+          "seitenkino/website-fuer-handwerker/index.html"
+        ],
+        "createdAt": "2026-12-01T16:37:00.069Z",
+        "reason": "Agent review: existing handwerker lead text is readable and preserved during SEO work; no typography redesign requested."
       }
     ]
   }
