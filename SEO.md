@@ -7,7 +7,7 @@ Arbeitsstand: 01.12.2026. Zielgebiet: Bocholt, Rhede, Borken, Südlohn, Vreden, 
 | Seite | Suchabsicht und wichtige Begriffe | Inhalt |
 | --- | --- | --- |
 | `/` | SeitenKino; KI-Hilfe und digitale Unterstützung für Betriebe in Rhede/Bocholt | Angebot einordnen, Kontakt aufnehmen und passende Leistung wählen |
-| `/ki-beratung/` | KI-Beratung Bocholt/Rhede; KI im Betrieb einführen; KI einrichten und nutzen | Konkrete Einstiegsaufgaben, Einrichtung, Kontrolle und Datenfragen |
+| `/ki-beratung/` | KI-Beratung Bocholt/Rhede; KI-Beratung für Unternehmen; KI-Unternehmensberatung; KI im Unternehmen einführen | Konkrete Einstiegsaufgaben, Einrichtung, Kontrolle und Datenfragen |
 | `/bueroautomatisierung-excel/` | Büroautomatisierung Bocholt/Rhede; Excel-Hilfe; Excel-Automatisierung; Outlook-Abläufe | Listen, Datenübernahme, wiederkehrende Büroarbeit und Schnittstellengrenzen |
 | `/webdesign/` | Webdesign Bocholt/Rhede; Website erstellen lassen; Website-Betreuung | Neue und vorhandene Websites, Kontaktwege und Betreuung |
 | `/werbung-inhalte/` | Werbemotive Bocholt/Rhede; Werbevideos; Inhalte für kleine Betriebe | Einzelne Motive, kurze Clips und regelmäßige Inhalte |
@@ -37,11 +37,29 @@ Istkosten: **0,1068 USD** (0,09 USD Suchvolumen und 14 × 0,0012 USD SERP). Der 
 
 Rohdaten, Aufgaben-IDs, Kosten, Begriffs-CSV und Messprotokoll: `../output/seo-regionen-2026-12-01/`. Kein wiederkehrender kostenpflichtiger Abruf eingerichtet.
 
-## Regionaler Ausbau: nur lokal vorbereitet
+## Regionaler Ausbau: am 01.12.2026 veröffentlicht
 
-Branch `codex/seitenkino-regional-seo-2026-12-01`, Ausgangscommit `3bf54cd88035173eb9138ab317b561966f1bf602`. Auf `/webdesign/` sind Neuerstellung und Überarbeitung im Einstieg deutlicher; ein kurzer Abschnitt erklärt die Zusammenarbeit in allen sieben Zielorten. `/ki-beratung/` ergänzt die konkrete Aufgabe einer KI-Agentur, einen Verweis auf Büroautomatisierung und das gleiche reale Arbeitsgebiet. Die beiden Service-Entitäten beschreiben dieselben sieben Städte. Standort und Anbieterreferenz bleiben Bocholt. Persönliche Termine nur nach Absprache im Kreis Borken, Emmerich/Wesel per Telefon oder Video; keine zusätzlichen Filialen.
+Der geprüfte Branch `codex/seitenkino-regional-seo-2026-12-01` wurde nach eigener Freigabe mit Commit `3d2adbb7db7d2319bcd1777384e5eed4041435ea` am 01.12.2026 um 22:30:10 Uhr MEZ veröffentlicht. Auf `/webdesign/` sind Neuerstellung und Überarbeitung im Einstieg deutlicher; ein kurzer Abschnitt erklärt die Zusammenarbeit in allen sieben Zielorten. `/ki-beratung/` ergänzt die konkrete Aufgabe einer KI-Agentur, einen Verweis auf Büroautomatisierung und das gleiche reale Arbeitsgebiet. Die beiden Service-Entitäten beschreiben dieselben sieben Städte. Standort und Anbieterreferenz bleiben Bocholt. Persönliche Termine nur nach Absprache im Kreis Borken, Emmerich/Wesel per Telefon oder Video; keine zusätzlichen Filialen.
 
-46 bestehende Inhalts-, Formular- und IndexNow-Prüfungen bestanden. Echte Edge-Prüfung bei 320/390/1440 Pixeln: kein horizontaler Überlauf, neue FAQ per Tastatur, verlinkte Büroautomatisierung und Kontaktweg funktionieren. Keine Konsolenfehler. Mobilgrößen sind Browseremulation, kein Test an einem physischen Telefon. Die lokale Vorschau sendet keine E-Mail. Die Veröffentlichung dieser Ergänzungen benötigt eine eigene Freigabe.
+46 bestehende Inhalts-, Formular- und IndexNow-Prüfungen bestanden. Echte lokale Edge-Prüfung bei 320/390/1440 Pixeln: kein horizontaler Überlauf, neue FAQ per Tastatur, verlinkte Büroautomatisierung und Kontaktweg funktionieren. Danach 11/11 öffentliche HTTPS-Prüfungen und Live-Browserprüfung bei 390/1440 Pixeln bestanden. Keine Konsolenfehler. Mobilgrößen sind Browseremulation, kein Test an einem physischen Telefon. Keine weitere echte Testmail. Genau die zwei geänderten URLs wurden mit HTTP 200 über IndexNow angenommen. Nachweise: `../output/seo-regionen-2026-12-01/VEROEFFENTLICHUNG.md`.
+
+## KI-Unternehmensberatung: gesonderter lokaler Folgeentwurf
+
+Auf die anschließende Nutzerfrage zu AI-Unternehmensberatung wurden weitere 42 Begriffe für 0,09 USD mit Google Ads/Deutschland/Deutsch geprüft. Gesamtkosten DataForSEO nun **0,1968 USD**, verifiziertes Restguthaben **3,13427 USD**. Die untenstehenden Werte sind durchschnittliche monatliche Suchvolumina; Monatsdaten November 2025 bis Oktober 2026. Sie stammen nicht ausschließlich von Unternehmern und sind keine regionalen Suchvolumina.
+
+| Begriff | Suchvolumen Deutschland | Verwendung |
+| --- | ---: | --- |
+| KI-Beratung | 1.900 | Vorheriger Abruf, bestehender Hauptbegriff |
+| AI Consulting | 1.300 | Einmal natürlich als englische Bezeichnung erklären |
+| KI-Beratung für Unternehmen | 170 | Angebot im Einstieg und Metadaten präzisieren |
+| KI-Beratung Mittelstand | 140 | Nur im tatsächlich betreuten Umfang; kein Großprojektversprechen |
+| KI-Implementierung | 110 | Konkrete Einrichtung vorhandener Werkzeuge beschreiben |
+| KI-Unternehmensberatung | 90 | Passt zur praktischen Beratung zu Büroaufgaben |
+| KI-Prozessautomatisierung | 90 | Passende betriebliche Automatisierungsaufgaben |
+| KI im Unternehmen einführen | 70 | Handlungsabsicht im vorhandenen Ablauf beantworten |
+| AI-Unternehmensberatung | keine Daten | Nicht als nachfragelos oder als primären Zielbegriff ausgeben |
+
+Branch `codex/seitenkino-ki-beratung-suchbegriffe-2026-12-01` ergänzt lokal vier Textstellen: Meta/OG-Beschreibung, Ablaufüberschrift und die vorhandene Agentur-FAQ. Die Überschrift lautet nun „KI im Unternehmen einführen“; der FAQ-Text erklärt „KI-Unternehmensberatung (AI Consulting)“ anhand einer konkreten Büroaufgabe. H1, Seitentitel, Schritte, Preise und strukturierte Daten bleiben erhalten. Keine zusätzliche Seite, kein neues Leistungsversprechen und keine erneute Veröffentlichung ohne eigene Freigabe. Rohdaten: `../output/seo-regionen-2026-12-01/dataforseo-ki-unternehmensberatung.json`; bestätigter Budgetstand: `AI-BUDGETSTAND.json` im selben Nachweisordner.
 
 ## Bestätigte Unternehmensdaten
 
