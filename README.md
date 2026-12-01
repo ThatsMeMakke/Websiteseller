@@ -21,7 +21,7 @@ Die Prüfungen decken lokale Links und Ressourcen, Indexierung und das Verhalten
 
 ## Lokale Auffindbarkeit
 
-Der Arbeitsstand für Rhede, Bocholt und Umgebung steht in [SEO.md](SEO.md). Die vier Leistungsseiten nutzen das bestehende Design und führen zum gemeinsamen Kontaktformular. Die Sitemap führt die sechs öffentlichen Haupt- und Leistungsseiten; bewusst nicht indexierbare Beispielseiten bleiben außerhalb.
+Der Arbeitsstand für Bocholt, Rhede, Borken, Südlohn, Vreden, Emmerich und Wesel steht in [SEO.md](SEO.md), einschließlich der ersten bezahlten Suchbegriffs- und Platzierungsmessung. Die vier Leistungsseiten nutzen das bestehende Design und führen zum gemeinsamen Kontaktformular. Die Sitemap führt die sechs öffentlichen Haupt- und Leistungsseiten; bewusst nicht indexierbare Beispielseiten bleiben außerhalb.
 
 ## Veröffentlichung
 

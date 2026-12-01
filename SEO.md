@@ -1,6 +1,6 @@
 # SeitenKino: lokale Auffindbarkeit und KI-Suche
 
-Arbeitsstand: 01.12.2026. Schwerpunkt: passende Anfragen von kleinen Betrieben aus Rhede, Bocholt und Umgebung. Geschäftssitz ist Bocholt. Diese Datei ist das gemeinsame Nachschlagewerk; sie ersetzt keine Messung tatsächlicher Rankings.
+Arbeitsstand: 01.12.2026. Zielgebiet: Bocholt, Rhede, Borken, Südlohn, Vreden, Emmerich und Wesel. Schwerpunkt sind passende Anfragen kleiner Betriebe. Geschäftssitz ist ausschließlich Bocholt. Diese Datei ist das gemeinsame Nachschlagewerk; veröffentlichte und nur lokal vorbereitete Änderungen werden getrennt geführt.
 
 ## Seiten und Suchabsichten
 
@@ -13,7 +13,35 @@ Arbeitsstand: 01.12.2026. Schwerpunkt: passende Anfragen von kleinen Betrieben a
 | `/werbung-inhalte/` | Werbemotive Bocholt/Rhede; Werbevideos; Inhalte für kleine Betriebe | Einzelne Motive, kurze Clips und regelmäßige Inhalte |
 | `/website-fuer-handwerker/` | Website für Handwerker erstellen lassen | Deutschlandweites Branchenangebot; vorhandene Preise und Beispiele |
 
-Die Begriffe sind begründete Zielbegriffe aus dem tatsächlichen Angebot. Suchvolumina, Wettbewerb und Positionen wurden nicht bezahlt erhoben. Ortsvarianten führen zu denselben hilfreichen Leistungsseiten. Es gibt keine erfundenen Rheder Niederlassungen oder austauschbaren Städtekopien.
+Die Begriffe passen zum tatsächlichen Angebot. Der ausdrücklich beauftragte Astra-Rat empfiehlt bestehende Leistungsseiten statt austauschbarer Stadtseiten. Ortsvarianten führen zu denselben hilfreichen Leistungen. Die erste bezahlte Messung und ihre Grenzen stehen unten; erfundene Niederlassungen und Leistungsversprechen entfallen.
+
+## Suchbegriffe und Google-Platzierungen: Ausgangsmessung vom 01.12.2026
+
+Über den verbundenen DataForSEO-Zugang wurden 160 Begriffe einmal mit Google-Ads-Suchvolumen für Deutschland/Deutsch abgefragt. Die gelieferten Monatsdaten reichen von November 2025 bis Oktober 2026. Ortsnamen im Suchtext bedeuten keine Beschränkung auf Einwohner dieses Orts. Ähnliche Schreibvarianten nicht addieren; fehlende Werte (`null`) sind keine belegte Nullnachfrage. Anzeigenwettbewerb ist keine organische SEO-Schwierigkeit.
+
+| Suchbegriff | Ausgewiesenes monatliches Suchvolumen Deutschland | Einordnung |
+| --- | ---: | --- |
+| Webdesign Bocholt | 70 | Schwerpunkt mit lokaler Kaufabsicht |
+| Webdesign Borken | 320 | NRW/Hessen lassen sich aus diesem Volumen nicht trennen |
+| Webdesign Wesel | 20 | Lokale Ergänzung |
+| Webdesign Vreden / Webdesign Emmerich | je 10 | Kleine ausgewiesene Nachfrage |
+| Webdesign Rhede / Webdesign Südlohn | keine Daten | Weiter im echten Leistungsgebiet berücksichtigen |
+| Website erstellen lassen | 3.600 | Allgemeiner Kaufbegriff, kein lokales Volumen |
+| KI-Beratung / KI-Agentur | 1.900 / 1.000 | Echte Beratungs- und Einrichtungsleistung erklären |
+| AI Agency | 8.100 | Gemischte Agentur- und Gründungs-/Lernabsicht; kein Grund für eine neue englische Seite |
+| Excel-Hilfe | 390 | Erste Treffer vor allem Microsoft, Anleitungen und Foren; betriebliche Hilfe konkret beschreiben |
+
+14 mobile Google-Erstseiten wurden mit verifizierten Standorten in NRW erhoben: siebenmal `webdesign`; aus Bocholt zusätzlich `website erstellen lassen`, `ki agentur`, `excel hilfe`, `werbevideo erstellen lassen`, `webdesign bocholt`, `ai agency`; aus Borken zusätzlich `webdesign borken`. Jeweils `google.de`, Deutsch, Android/Mobil, eine Seite und zehn organische Treffer. Abfragezeitraum 20:33–20:34 UTC. SeitenKino erschien in keiner dieser 14 Stichproben unter den zehn organischen Treffern oder den gelieferten lokalen Kartentreffern. Es wurde keine tiefere Position gemessen. Der frühere einzelne Markenfund ist damit nicht widerlegt; er betrifft eine andere Suchanfrage.
+
+Istkosten: **0,1068 USD** (0,09 USD Suchvolumen und 14 × 0,0012 USD SERP). Der Connector ergänzte `resolve_poisoned_results: true`, wodurch die SERP-Aufgaben gegenüber dem zunächst erwarteten Grundpreis doppelt berechnet wurden. Bei künftigen Abrufen diese kostenpflichtige Option ausdrücklich auf `false` setzen, sofern sie nicht benötigt wird. Die Kontodifferenz bestätigt die Gesamtkosten. Das genehmigte erste Budget von 1 USD wurde eingehalten; weitere Ausgaben sind derzeit nicht begründet. Keine Anzeigen gebucht.
+
+Rohdaten, Aufgaben-IDs, Kosten, Begriffs-CSV und Messprotokoll: `../output/seo-regionen-2026-12-01/`. Kein wiederkehrender kostenpflichtiger Abruf eingerichtet.
+
+## Regionaler Ausbau: nur lokal vorbereitet
+
+Branch `codex/seitenkino-regional-seo-2026-12-01`, Ausgangscommit `3bf54cd88035173eb9138ab317b561966f1bf602`. Auf `/webdesign/` sind Neuerstellung und Überarbeitung im Einstieg deutlicher; ein kurzer Abschnitt erklärt die Zusammenarbeit in allen sieben Zielorten. `/ki-beratung/` ergänzt die konkrete Aufgabe einer KI-Agentur, einen Verweis auf Büroautomatisierung und das gleiche reale Arbeitsgebiet. Die beiden Service-Entitäten beschreiben dieselben sieben Städte. Standort und Anbieterreferenz bleiben Bocholt. Persönliche Termine nur nach Absprache im Kreis Borken, Emmerich/Wesel per Telefon oder Video; keine zusätzlichen Filialen.
+
+46 bestehende Inhalts-, Formular- und IndexNow-Prüfungen bestanden. Echte Edge-Prüfung bei 320/390/1440 Pixeln: kein horizontaler Überlauf, neue FAQ per Tastatur, verlinkte Büroautomatisierung und Kontaktweg funktionieren. Keine Konsolenfehler. Mobilgrößen sind Browseremulation, kein Test an einem physischen Telefon. Die lokale Vorschau sendet keine E-Mail. Die Veröffentlichung dieser Ergänzungen benötigt eine eigene Freigabe.
 
 ## Bestätigte Unternehmensdaten
 
@@ -45,6 +73,10 @@ Im bestehenden Google-Unternehmensprofil wurden am 30.11.2026 der zuvor fehlende
 
 Am 01.12.2026 wurde die tatsächliche 403-Ursache an der Sitemap gefunden: Cloudflares Trainingssperre traf auch den gemischt verwendeten Googlebot. Die ausdrücklich genehmigte Änderung von Training = Block auf Disallow wurde gespeichert, Search/Agents = Allow und Bot Preference Sync = an blieben bestehen. Anschließend bestätigten Google Search Console **Erfolgreich, sechs erkannte Seiten** und Bing Webmaster Tools **Successfully processed, sechs erkannte URLs** für die Sitemap. Damit ist der konkrete Abruffehler behoben. Erfolgreicher Sitemap-Abruf und abgeschlossene Indexierung bleiben verschiedene Nachweise.
 
+Die spätere Prüfung am selben Abend umfasst jede der sechs öffentlichen URLs einzeln. Keine war im gespeicherten Google-Index aufgenommen: Startseite mit altem 403-Crawl vom 30.11.2026 um 23:21:44 (vor der Cloudflare-Korrektur), KI/Büroautomatisierung/Handwerker gefunden, aber noch nicht indexiert; Webdesign/Werbeinhalte noch unbekannt. Der Webdesign-Live-Test vom 01.12.2026 um 21:33 MEZ bestätigte hingegen echte Google-Erreichbarkeit, zulässige Indexierung und einen gültigen Navigationspfad. Danach wurden die vier Leistungsseiten und die Handwerkerseite einmal einzeln angemeldet. Die Startseite wurde nach der inzwischen korrigierten Sperre einmal erneut angemeldet. **Alle sechs Anträge wurden von Google mit der Aufnahme in die bevorzugte Crawling-Warteschlange bestätigt.** Anträge sind keine abgeschlossene Indexierung.
+
+Der Leistungsbericht für 08.10.–29.11.2026 enthält null Klicks, null Impressionen und keine Suchanfragen. Die angezeigte Durchschnittsposition 0 ist bei fehlenden Daten keine echte Position. Der allgemeine Indexbericht hat weiterhin Stand 27.11.2026 und ist deshalb nicht als aktuelle Gesamtzählung zu behandeln. Aktuelle Einzelbefunde und Google-Bestätigungen: `../output/seo-regionen-2026-12-01/google-*.txt`.
+
 ## ChatGPT: Registrierung
 
 Markus hat die Registrierung, die Business-Hub-Bedingungen und den zusätzlichen DNS-TXT-Nachweis ausdrücklich freigegeben. Der vorhandene Entwurf wurde am 01.12.2026 fortgesetzt; kein doppeltes Profil angelegt. Der TXT-Nachweis wurde über das bereits angemeldete Cloudflare-Dashboard angelegt und von ChatGPT akzeptiert. Der API-Zugang allein hatte keine DNS-Rechte; seine Rechte wurden nicht erweitert.
@@ -57,7 +89,7 @@ Der öffentliche Cloudflare-`robots.txt`-Stand vom 01.12.2026 nach der freigegeb
 
 Einzelne HTTP-200-Antworten mit nachgestelltem Googlebot-User-Agent beweisen keinen Zugriff von Googles tatsächlicher Infrastruktur. Die erfolgreichen echten Sitemap-Abrufe sind der stärkere Nachweis. Außer der ausdrücklich freigegebenen Trainingsrichtlinie wurden WAF und Bot-Management nicht verändert.
 
-## IndexNow: zusätzliche Suchmaschinenmeldung lokal vorbereitet
+## IndexNow: veröffentlicht und sechs Seiten gemeldet
 
 `review/submit-indexnow.mjs` liest die sechs öffentlichen Sitemap-URLs. Ohne Option läuft es ausschließlich lokal und sendet nichts:
 
@@ -66,23 +98,23 @@ node review/submit-indexnow.mjs
 node --test review/indexnow-check.mjs review/release-content-check.mjs review/seitenkino-contact-check.mjs
 ```
 
-46 Tests bestanden, davon acht mit simulierten IndexNow-Antworten. Die öffentliche Bestätigungsdatei liegt lokal im Website-Stamm und enthält ausschließlich den eigens erzeugten IndexNow-Schlüssel. Es sind keine neuen Laufzeitabhängigkeiten, Tracking-Skripte oder Änderungen an der Oberfläche nötig.
+46 Tests bestanden, davon acht mit simulierten IndexNow-Antworten. Die öffentliche Bestätigungsdatei enthält ausschließlich den eigens erzeugten IndexNow-Schlüssel. Keine neuen Laufzeitabhängigkeiten, Tracking-Skripte oder Änderungen an der Oberfläche waren nötig. Nach eigener Freigabe wurde Commit `3bf54cd88035173eb9138ab317b561966f1bf602` erfolgreich veröffentlicht und die sechs Sitemap-URLs gemeldet. Die abschließende Empfangsprüfung lieferte HTTP 200. Nachweise: `../output/seitenkino-seo-2026-11-30/INDEXNOW-ABSCHLUSSPRUEFUNG.txt` und `ABSCHLUSS.md`.
 
-Erst nach eigener Veröffentlichungsfreigabe und erfolgreichem Deployment der Bestätigungsdatei darf `node review/submit-indexnow.mjs --submit` genutzt werden. Der Ablauf prüft zuerst ihren tatsächlichen öffentlichen Inhalt und sendet anschließend genau eine Anfrage mit den Sitemap-URLs an `https://api.indexnow.org/indexnow`. Fremde Hosts, Query-Zugänge, API- und Beispielseiten werden abgewiesen. Keine automatischen Wiederholungen und keine zeitgesteuerte Routine.
+Für eine weitere Meldung nach relevanten, freigegebenen Änderungen prüft `node review/submit-indexnow.mjs --submit` zuerst den tatsächlichen öffentlichen Inhalt der Bestätigungsdatei und sendet anschließend genau eine Anfrage mit den Sitemap-URLs an `https://api.indexnow.org/indexnow`. Fremde Hosts, Query-Zugänge, API- und Beispielseiten werden abgewiesen. Keine automatischen Wiederholungen und keine zeitgesteuerte Routine.
 
 HTTP 200 bedeutet Empfang bestätigt; HTTP 202 bedeutet Empfang mit ausstehender Schlüsselprüfung. Beides ist kein Indexierungs- oder Rankingbeweis. Die Meldungen werden zwischen teilnehmenden Suchmaschinen geteilt; Google wird dadurch nicht pauschal bedient. [IndexNow-Protokoll](https://www.indexnow.org/documentation), [FAQ](https://www.indexnow.org/faq).
 
 ## Weitere organische Präsenz und Messung
 
-1. Nach den erfolgreichen Sitemap-Abrufen tatsächliche Indexierung und Suchanfragen messen. IndexNow ist eine vorbereitete zusätzliche Meldung, keine Platzierungsgarantie.
+1. Nach erfolgreicher Indexierung die gleiche regionale Ausgangsmessung sinnvoll erneut vergleichen. IndexNow bestätigt Empfang, keine Platzierung. Im nächsten ausreichenden Search-Console-Zeitraum auch echte Anfragen und Zielseiten auswerten.
 2. Den begonnenen ChatGPT-Eintrag nach der persönlichen Ausweisprüfung prüfen. Bing Places wurde unter SeitenKino und MaJeMiLu gesucht; ein unpassendes Kino wurde ausdrücklich nicht beansprucht. Nach eigener Freigabe wurde SeitenKino als Web-Designer angelegt, Listing-ID `1a0ff501-4959-4632-b264-e2c457fb2111`. Die gespeicherte Anschrift stimmt mit der Website überein. Bing lehnt ihre Verifizierung jedoch ab und sperrt Kernfelder bis zur Bestätigung. Kein erfolgreicher PIN-Versand oder veröffentlichter Maps-Eintrag ist bestätigt; Supportklärung steht aus. Apple Maps weiter nur bei nachgewiesen geeignetem Kundenstandort erwägen.
 3. Echte Projekterfahrungen und mit Kunden freigegebene Beispiele ergänzen, sobald sie vorliegen. Neue Inhalte sollen konkrete Fragen zu den angebotenen Leistungen beantworten.
 4. Echte Kunden können nach erledigter Leistung um eine ehrliche Rezension gebeten werden. Keine erfundenen oder gekauften Bewertungen, keine ungefragten Massennachrichten.
 5. Für einen Auswertungszeitraum von 28 Tagen Search-Console-Impressionen, Klicks, Suchanfragen und Zielseiten sowie verfügbare Google-Profil-Kontaktaktionen festhalten. KI-Erwähnungen und echte Websitebesuche getrennt betrachten. Ohne Daten keine Traffic- oder Umsatzsteigerung behaupten.
 
-Es sind keine Werbeausgaben, kostenpflichtigen Tools oder wiederkehrenden Automationen eingerichtet. Weitere Verifikationen und neue rechtliche Bedingungen brauchen die jeweils konkrete Entscheidung. Sichtbarkeit hängt auch von Suchmaschinen, Standort, Konkurrenz und realen externen Belegen ab.
+Es sind keine Werbeausgaben oder wiederkehrenden Automationen eingerichtet. Die oben dokumentierte einmalige DataForSEO-Messung nutzte vorhandenes Guthaben nach ausdrücklicher Budgetfreigabe. Weitere Verifikationen und neue rechtliche Bedingungen brauchen die jeweils konkrete Entscheidung. Sichtbarkeit hängt auch von Suchmaschinen, Standort, Konkurrenz und realen externen Belegen ab.
 
-Ein möglicher weiterer Verzeichnisweg ist der [DTM-Grundeintrag](https://www.dtme.de/ihr-eintrag/firma-kostenlos-eintragen/) für Gelbe Seiten, Das Örtliche und Das Telefonbuch. Der Anbieter dokumentiert die zeitlich unbefristete kostenlose Grundlage. Seine [AGB](https://www.dtme.de/agb/) verlangen für Gewerbeeinträge als Gegenleistung jedoch die Weitergabe der Kontaktdaten an den zuständigen Partnerverlag und die Einwilligung in dessen Werbekontakte (Ziffern 2.3/4.1). Diese konkrete Folge vor einer Freigabe erklären. Vor einer Neuanlage den Bestand direkt prüfen und die ausdrückliche Freigabe für Firmendaten, Veröffentlichungsauftrag und AGB einholen. Ein solcher Auftrag wurde noch nicht gesendet. Keine kostenpflichtigen Zusatzpakete oder erfundenen Öffnungszeiten eintragen.
+Der kostenlose [DTM-Grundeintrag](https://www.dtme.de/ihr-eintrag/firma-kostenlos-eintragen/) für Gelbe Seiten, Das Örtliche und Das Telefonbuch wurde am 01.12.2026 nach ausdrücklicher Freigabe einschließlich [AGB](https://www.dtme.de/agb/) und Werbeeinwilligung beauftragt. Die Bestandsprüfung zur Vermeidung von Dubletten wurde im Antrag ausdrücklich verlangt. Die Formularseite bestätigte den Versand; Markus bestätigte den E-Mail-Link. Veröffentlichung in den drei Verzeichnissen bleibt ausstehend und ist nicht belegt. Keine kostenpflichtigen Zusatzpakete oder erfundenen Öffnungszeiten beauftragt.
 
 ## Offizielle Grundlagen
 
