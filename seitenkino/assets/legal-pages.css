@@ -1,0 +1,50 @@
+.legal-page header {
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.legal-page header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.legal-page header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Gemeinsames Layout der deutschen und niederländischen Handwerkerseite. */
+.handwerk-page main { width: min(66rem, calc(100% - var(--space) * 2)); }
+.handwerk-page h1 { max-width: 20ch; line-height: 1.08; margin: 12px 0 20px; }
+.handwerk-page h2 { font-family: Georgia, serif; font-size: clamp(1.65rem, 3.5vw, 2.45rem); font-weight: 400; margin-top: 58px; }
+.handwerk-page h3 { margin: 0 0 8px; line-height: 1.25; }
+.handwerk-page .lead { color: var(--text); font-size: clamp(1.1rem, 2vw, 1.3rem); max-width: 56ch; }
+.handwerk-page .button { color: var(--accent-ink); margin-top: 8px; }
+.handwerk-page .grid, .handwerk-page .posters, .handwerk-page .price {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.handwerk-page .card, .handwerk-page .poster, .handwerk-page .cta {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.handwerk-page .card, .handwerk-page .poster .info { padding: clamp(16px, 3vw, 24px); }
+.handwerk-page .card p, .handwerk-page .poster p { margin: 0; }
+.handwerk-page .poster { display: block; overflow: hidden; color: var(--text); text-decoration: none; }
+.handwerk-page .poster:hover h3,
+.handwerk-page .poster:focus-visible h3 { text-decoration: underline; }
+.handwerk-page .poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.handwerk-page .genre { display: block; margin-bottom: 6px; color: var(--accent); font-size: .85rem; }
+.handwerk-page .note { font-size: .9rem; }
+.handwerk-page .price b { display: block; color: var(--accent); font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 400; }
+.handwerk-page ol { padding-left: 1.25rem; }
+.handwerk-page ol li { margin: 6px 0; color: var(--muted); }
+.handwerk-page details { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.handwerk-page summary { padding: 10px 0; min-height: 44px; font-weight: 650; }
+.handwerk-page .cta { margin-top: 56px; padding: clamp(20px, 4vw, 36px); }
+.handwerk-page .cta h2 { margin-top: 0; }

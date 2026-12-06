@@ -1,19 +1,37 @@
 # SeitenKino: lokale Auffindbarkeit und KI-Suche
 
-Arbeitsstand: 01.12.2026. Zielgebiet: Bocholt, Rhede, Borken, Südlohn, Vreden, Emmerich und Wesel. Schwerpunkt sind passende Anfragen kleiner Betriebe. Geschäftssitz ist ausschließlich Bocholt. Diese Datei ist das gemeinsame Nachschlagewerk; veröffentlichte und nur lokal vorbereitete Änderungen werden getrennt geführt.
+Arbeitsstand: 06.12.2026, nach ausdrücklicher Neuausrichtung auf Marketing und Websites. Zielgebiet: Bocholt, Rhede und das deutsch-niederländische Grenzgebiet. Geschäftssitz ist ausschließlich Bocholt. Ältere Prüf-, Mess- und Veröffentlichungsstände weiter unten sind historische Belege und keine aktuelle Angebotsdefinition.
+
+## Freigegebener Veröffentlichungsstand der neuen DE/NL-Website
+
+Marketing, Werbung, Websites und laufende Betreuung sind das Angebot. Büroautomatisierung, Excel-Lösungen und allgemeine KI-Einrichtung entfallen. KI ist ein mögliches Werkzeug für Werbeinhalte, keine eigenständige Beratungsposition. Die am 06.12.2026 bereitgestellte Vorlage `SeitenKino_02_Marketing_DE_NL.html` bestimmt die neue Startseite. Sie verbindet die vier Leistungen mit einem frühen Direktkontaktformular und dem vorhandenen Porträt.
+
+Die Startseite, Marketing, Webdesign, Werbeinhalte und das Handwerkerangebot sind vollständig auf Deutsch und Niederländisch vorhanden: zehn öffentliche Sitemap-URLs mit eigenen Canonicals und wechselseitigem `de`, `nl` und `x-default`. Die niederländischen Routen stehen unter `/nl/`, mit `/nl/reclame-content/` und `/nl/website-voor-vakbedrijven/` als übersetzten Leistungsadressen. Impressum und Datenschutz sind ebenfalls übersetzt und bleiben außerhalb der Sitemap auf `noindex, follow`.
+
+`/ki-beratung/` und `/bueroautomatisierung-excel/` bleiben verständliche Angebotswechsel-Hinweise mit `noindex, follow`, ohne Service-Angebotsdaten oder aktive Leistungslinks. Sie werden nicht per robots.txt gesperrt, damit Suchcrawler die noindex-Regel lesen können. Keine pauschale Weiterleitung auf eine fachlich andere Leistung. Die drei fiktiven Handwerker-Beispiele bleiben über das Branchenangebot erreichbar; ihre Rücklinks führen jetzt zu dessen Beispielsammlung.
+
+Veröffentlichung dieser Website und genau eine gekennzeichnete Testmail über das neue Formular sind ausdrücklich beauftragt. Die Prüfung umfasst Inhalte, Sprachrouten, Links, strukturierte Daten, IndexNow-Simulationen, Frontend/API-Verhalten und mobile/weite Edge-Ansichten. Produktive Freischaltung, eindeutiger Commit/Deployment-Abgleich, die einmalige Testmail und IndexNow-Annahme werden erst nach Ausführung unter `../output/seitenkino-veroeffentlichung-2026-12-06/` belegt. Ein lokaler Test bestätigt weder einen Google-Rang noch eine Mailzustellung.
+
+## Wie es jetzt weitergeht
+
+1. Den konkret freigegebenen Stand nach Abschlussprüfung veröffentlichen. Danach tatsächliches Deployment, alle zehn öffentlichen URLs und Direktkontakt prüfen; IndexNow erst mit erreichbaren öffentlichen URLs aufrufen.
+2. Nach gesonderter Accountfreigabe vorhandene Unternehmensprofile auf Marketing/Webdesign ausrichten und alte Büroleistungen entfernen. Keine Dubletten oder erfundenen Niederlassungen.
+3. Vorhandene eigene Webprojekte als solche zeigen; passende Werbemittelbeispiele ergänzen. Keine fremden Kundenresultate, Empfehlungen oder garantierten Neukunden behaupten.
+4. Deutsche und niederländische Inhalte gemeinsam pflegen. Neue Sprachverweise nur auf wirklich vorhandene vollständige Gegenstücke setzen.
+5. Organische passende Anfragen, Angebote und Aufträge beobachten. Kein allgemeiner KI-Blog, keine Excel-Inhalte und keine massenhaften Ortskopien.
+6. Konkrete regionale Kooperationen vorbereiten; ohne Versand-/Accountfreigabe nur lokale Entwürfe. Der Aufbau von Nachfrage ist eine laufende Arbeit, kein durch Metadaten abgeschlossener Vorgang.
 
 ## Seiten und Suchabsichten
 
 | Seite | Suchabsicht und wichtige Begriffe | Inhalt |
 | --- | --- | --- |
-| `/` | SeitenKino; KI-Hilfe und digitale Unterstützung für Betriebe in Rhede/Bocholt | Angebot einordnen, Kontakt aufnehmen und passende Leistung wählen |
-| `/ki-beratung/` | KI-Beratung Bocholt/Rhede; KI-Beratung für Unternehmen; KI-Unternehmensberatung; KI im Unternehmen einführen | Konkrete Einstiegsaufgaben, Einrichtung, Kontrolle und Datenfragen |
-| `/bueroautomatisierung-excel/` | Büroautomatisierung Bocholt/Rhede; Excel-Hilfe; Excel-Automatisierung; Outlook-Abläufe | Listen, Datenübernahme, wiederkehrende Büroarbeit und Schnittstellengrenzen |
+| `/` | SeitenKino; Marketingagentur und Webdesign für kleine Unternehmen | Angebot einordnen, Kontakt aufnehmen und passende Leistung wählen |
+| `/marketing/` | Marketingagentur Bocholt/Rhede; Werbeagentur; Marketing für kleine Unternehmen; Kampagnen | Zielgruppe, Botschaft, Umfang, Freigabe und laufende Marketingbegleitung |
 | `/webdesign/` | Webdesign Bocholt/Rhede; Website erstellen lassen; Website-Betreuung | Neue und vorhandene Websites, Kontaktwege und Betreuung |
 | `/werbung-inhalte/` | Werbemotive Bocholt/Rhede; Werbevideos; Inhalte für kleine Betriebe | Einzelne Motive, kurze Clips und regelmäßige Inhalte |
 | `/website-fuer-handwerker/` | Website für Handwerker erstellen lassen | Deutschlandweites Branchenangebot; vorhandene Preise und Beispiele |
 
-Die Begriffe passen zum tatsächlichen Angebot. Der ausdrücklich beauftragte Astra-Rat empfiehlt bestehende Leistungsseiten statt austauschbarer Stadtseiten. Ortsvarianten führen zu denselben hilfreichen Leistungen. Die erste bezahlte Messung und ihre Grenzen stehen unten; erfundene Niederlassungen und Leistungsversprechen entfallen.
+Die Begriffe sind Arbeitscluster zum aktuellen Angebot, keine neu gemessenen Suchvolumina. Ortsvarianten führen zu denselben hilfreichen Leistungen. Frühere bezahlte Messungen stehen historisch unten und werden nicht erneut kostenpflichtig abgefragt. Für die früheren Büro-/KI-Themen wird keine neue Suchreichweite aufgebaut.
 
 ## Suchbegriffe und Google-Platzierungen: Ausgangsmessung vom 01.12.2026
 
@@ -43,7 +61,19 @@ Der geprüfte Branch `codex/seitenkino-regional-seo-2026-12-01` wurde nach eigen
 
 46 bestehende Inhalts-, Formular- und IndexNow-Prüfungen bestanden. Echte lokale Edge-Prüfung bei 320/390/1440 Pixeln: kein horizontaler Überlauf, neue FAQ per Tastatur, verlinkte Büroautomatisierung und Kontaktweg funktionieren. Danach 11/11 öffentliche HTTPS-Prüfungen und Live-Browserprüfung bei 390/1440 Pixeln bestanden. Keine Konsolenfehler. Mobilgrößen sind Browseremulation, kein Test an einem physischen Telefon. Keine weitere echte Testmail. Genau die zwei geänderten URLs wurden mit HTTP 200 über IndexNow angenommen. Nachweise: `../output/seo-regionen-2026-12-01/VEROEFFENTLICHUNG.md`.
 
-## KI-Unternehmensberatung: gesonderter lokaler Folgeentwurf
+## KI-Unternehmensberatung: am 01.12.2026 veröffentlicht
+
+Statuskorrektur vom 06.12.2026: Der spätere Veröffentlichungsnachweis `../output/seo-regionen-2026-12-01/KI-VEROEFFENTLICHUNG.md` bestätigt Commit `32753dc30411f89244483a3154b92cb9100dc757` als produktiv. Die frühere Bezeichnung als nur lokaler Folgeentwurf ist überholt. Die untenstehenden Mess- und Indexstände vom 01.12. bleiben historische Nachweise.
+
+## Aktueller SEO-/GEO-Abgleich und lokale Folgerunde vom 06.12.2026
+
+Die sechs gespeicherten Google-URL-Einzelprüfungen vom 06.12. bestätigten alle sechs Sitemap-URLs als indexiert. Der verzögerte Sammelbericht mit Datenstand 30.11. ist keine aktuelle Null-Index-Aussage. Zeitraum 07.11.–04.12., ohne Länderfilter: 0 Klicks, 7 Impressionen; generative Google-KI-Funktionen 0/0. Diese Unterberichtswerte nicht zu Gesamtwerten addieren. Die Beobachtung ist keine laufende automatische Kontrolle.
+
+Neu lokal: bestehende KI-/Büroablaufseiten erklären die optionale Begleitung nach der Einrichtung; Büroabläufe werden nicht auf Excel beschränkt. Keine neuen Preise oder Reaktionszeiten zugesagt. Sitemap-Daten folgen echten Inhaltsänderungen: die vier Leistungsseiten stammen mindestens aus dem belegten Ausbau vom 01.12.; nur die heute inhaltlich geänderten Seiten erhalten 06.12. Keine tägliche Datumsaktualisierung und keine IndexNow-Meldung ausgelöst.
+
+Accountarbeiten, kostenpflichtige Dienste und Veröffentlichungen sind für diese Runde ausdrücklich nicht freigegeben. Keine Kontakte versendet. Einführungskonditionen nicht an Google-Rezensionen koppeln. Messvorlagen, Praxisbelege und Kooperationsentwürfe werden lokal vorbereitet; Kundenresultate nicht erfinden.
+
+## Historische Begriffsmessung zur KI-Unternehmensberatung
 
 Auf die anschließende Nutzerfrage zu AI-Unternehmensberatung wurden weitere 42 Begriffe für 0,09 USD mit Google Ads/Deutschland/Deutsch geprüft. Gesamtkosten DataForSEO nun **0,1968 USD**, verifiziertes Restguthaben **3,13427 USD**. Die untenstehenden Werte sind durchschnittliche monatliche Suchvolumina; Monatsdaten November 2025 bis Oktober 2026. Sie stammen nicht ausschließlich von Unternehmern und sind keine regionalen Suchvolumina.
 

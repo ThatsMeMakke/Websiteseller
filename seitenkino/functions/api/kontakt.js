@@ -5,7 +5,7 @@
 //   fuer die Terminbuchung zusaetzlich: KV-Bindung TERMINE, TERMIN_SECRET
 //   optional: MAIL_TO (Standard info@seitenkino.de), MAIL_FROM (Standard formular@seitenkino.de)
 
-import { json, clean, esc, sendMail, validSlot, labelDate, getDay, putDay, isFree, reqTtl, sign } from './termin.js';
+import { json, clean, esc, sendMail, sendMailWithStatus, validSlot, labelDate, getDay, putDay, isFree, reqTtl, sign } from './termin.js';
 
 // Das Formular holt sich hier den oeffentlichen Turnstile-Schluessel.
 export const onRequestGet = ({ env }) =>
@@ -16,16 +16,28 @@ export async function onRequestPost({ request, env }) {
 
   let f;
   try { f = await request.json(); } catch { return json({ ok: false, error: 'bad-request' }, 400); }
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return json({ ok: false, error: 'bad-request' }, 400);
+
+  // The new homepage requires acknowledgement. Keep unversioned appointment clients compatible.
+  const versionedForm = Object.hasOwn(f, 'formVersion') || Object.hasOwn(f, 'privacyAcknowledged');
+  if (versionedForm) {
+    if (f.formVersion !== 'marketing-home-v1') return json({ ok: false, error: 'bad-request' }, 400);
+    if (f.privacyAcknowledged !== true) return json({ ok: false, error: 'privacy' }, 422);
+    if (![f.name, f.email, f.nachricht].every(value => typeof value === 'string')) {
+      return json({ ok: false, error: 'invalid' }, 422);
+    }
+  }
 
   // Bot-Falle: echte Menschen sehen dieses Feld nie.
   if (clean(f.website, 200)) return json({ ok: true });
 
-  const name = clean(f.name, 120), firma = clean(f.firma, 160), email = clean(f.email, 200);
+  const name = clean(f.name, 120), firma = clean(f.firma, 160), email = clean(f.email, 254);
   const tel = clean(f.tel, 60), nachricht = clean(f.nachricht, 5000);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: 'invalid' }, 422);
 
   const date = clean(f.termin_datum, 10), time = clean(f.termin_zeit, 5), dur = Number(f.termin_dauer) || 0;
   const wantsSlot = Boolean(date || time);
+  if (!nachricht && (versionedForm || !wantsSlot)) return json({ ok: false, error: 'invalid' }, 422);
   if (wantsSlot && (!validSlot(date, time, dur) || !tel)) return json({ ok: false, error: 'slot-invalid' }, 422);
 
   const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -44,8 +56,10 @@ export async function onRequestPost({ request, env }) {
 
   // Ohne Wunschtermin: einfache Anfrage wie bisher.
   if (!wantsSlot) {
-    const ok = await sendMail(env, { to: owner, replyTo: { email, name }, subject: `Erstgespräch: ${who}`, text: base });
-    return ok ? json({ ok: true }) : json({ ok: false, error: 'send' }, 502);
+    const delivery = await sendMailWithStatus(env, { to: owner, replyTo: { email, name }, subject: `Erstgespräch: ${who}`, text: base });
+    if (delivery === 'accepted') return json({ ok: true });
+    const error = versionedForm && delivery === 'unknown' ? 'send-unknown' : 'send';
+    return json({ ok: false, error }, 502);
   }
 
   const when = `${labelDate(date)}, ${time} Uhr (${dur} Min.)`;

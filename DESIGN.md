@@ -1,6 +1,6 @@
 ---
 name: SeitenKino
-description: "Schiefer und Koralle für den persönlichen Einstieg in digitale Arbeitshilfe."
+description: "Schiefer und Koralle für Marketing, Werbung und Websites in der deutsch-niederländischen Grenzregion."
 colors:
   slate: "#151a23"
   slate-panel: "#202936"
@@ -131,6 +131,14 @@ components:
 ---
 
 # Design System — SeitenKino
+
+## Aktuelle Startseite seit der Vorlage vom 06.12.2026
+
+Die ausdrücklich bereitgestellte Vorlage `SeitenKino_02_Marketing_DE_NL.html` ist die Gestaltungsreferenz für die Startseiten `/` und `/nl/`. Deren Hanken-Typografie, Korallakzente, Kreisausschnitt, Anordnung und zweisprachige Texte werden über `review/build-marketing-home.mjs` in `marketing-home.css` und beide HTML-Seiten übernommen. Die bisherige Georgia-Typografie weiter unten beschreibt die erhaltenen Leistungs-, Beispiel- und Rechtsseiten, nicht den neuen Startseiten-Hero.
+
+Die neue Startseite beginnt mit „Was hast du als Nächstes vor?“ und dem Porträt. Direkt darunter steht das Kontaktformular. Es behält den vorgesehenen Aufbau und ergänzt Direktversand, eine ungekreuzte Datenschutz-Lesebestätigung und benannte Fehler-/Versandzustände. Der Mailentwurf ist eine separate zweite Aktion. Sprachwechsel behalten bereits eingegebene Inhalte, statt sie in Speicher oder URLs zu schreiben. Telefonnummer, E-Mail, Leistungs- und Rechtsseiten sind im Fußbereich erreichbar.
+
+Mobil stehen Titel und Bild nebeneinander, längere Texte und Formular darunter; auf breiten Ansichten stehen die Kontaktüberschrift und Felder in zwei Spalten. Die lokale variable Hanken-Datei und das vorhandene Porträt sind bytegleich mit den eingebetteten Dateien der Vorlage. Schrift-Preload verhindert einen unnötigen anfänglichen Umbruch. Keine neuen Schriften oder Bilddienste.
 
 ## Overview
 

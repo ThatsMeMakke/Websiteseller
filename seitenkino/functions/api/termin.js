@@ -84,7 +84,7 @@ async function checkSig(id, sig, secret){
 }
 
 // ---------- Mailversand (Brevo) ----------
-export async function sendMail(env, { to, toName, replyTo, subject, text, html, attachment }){
+export async function sendMailWithStatus(env, { to, toName, replyTo, subject, text, html, attachment }){
   const body = {
     sender: { name: 'SeitenKino', email: env.MAIL_FROM || 'formular@seitenkino.de' },
     to: [{ email: to, ...(toName ? { name: toName } : {}) }],
@@ -97,7 +97,13 @@ export async function sendMail(env, { to, toName, replyTo, subject, text, html, 
     headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify(body),
   }).catch(() => null);
-  return Boolean(r && r.ok);
+  if (r?.ok) return 'accepted';
+  if (r && r.status >= 400 && r.status < 500 && r.status !== 408) return 'rejected';
+  return 'unknown';
+}
+
+export async function sendMail(env, mail){
+  return (await sendMailWithStatus(env, mail)) === 'accepted';
 }
 
 function ics(req){

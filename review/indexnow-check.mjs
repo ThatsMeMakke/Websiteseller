@@ -7,11 +7,15 @@ const endpoint = 'https://api.indexnow.org/indexnow';
 const key = '0123456789abcdef0123456789abcdef';
 const expectedUrls = [
   '/',
-  '/ki-beratung/',
-  '/bueroautomatisierung-excel/',
+  '/marketing/',
   '/webdesign/',
   '/werbung-inhalte/',
   '/website-fuer-handwerker/',
+  '/nl/',
+  '/nl/marketing/',
+  '/nl/webdesign/',
+  '/nl/reclame-content/',
+  '/nl/website-voor-vakbedrijven/',
 ].map((path) => origin + path);
 
 function sitemap(...urls) {
@@ -31,7 +35,7 @@ function mockFetch(...responses) {
   };
 }
 
-test('Standardlauf liest die sechs öffentlichen URLs und stellt keine Netzwerkanfrage', async () => {
+test('Standardlauf liest die zehn öffentlichen DE/NL-URLs und stellt keine Netzwerkanfrage', async () => {
   const { calls, fetchImpl } = mockFetch();
   const result = await runIndexNow({ fetchImpl });
   assert.deepEqual(result.urlList, expectedUrls);
@@ -99,7 +103,7 @@ test('Fehlerhafte, umgeleitete oder fehlende Live-Schlüsseldatei verhindert den
   }
 });
 
-test('Nach der Schlüsselprüfung geht genau ein POST mit sechs eindeutigen URLs raus', async () => {
+test('Nach der Schlüsselprüfung geht genau ein POST mit zehn eindeutigen URLs raus', async () => {
   const { calls, fetchImpl } = mockFetch(
     new Response(key),
     new Response(null, { status: 200 }),

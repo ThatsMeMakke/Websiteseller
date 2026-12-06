@@ -8,17 +8,30 @@ const site = fileURLToPath(new URL('../seitenkino/', import.meta.url));
 const origin = 'https://seitenkino.de';
 const examples = ['/beispiele/kfz-werkstatt/', '/beispiele/gartenbau/', '/beispiele/dachdecker/'];
 const servicePages = [
-  '/ki-beratung/',
-  '/bueroautomatisierung-excel/',
+  '/marketing/',
   '/webdesign/',
   '/werbung-inhalte/',
+  '/nl/marketing/',
+  '/nl/webdesign/',
+  '/nl/reclame-content/',
 ];
-const publicPages = ['/', '/website-fuer-handwerker/', ...servicePages];
+const languagePairs = [
+  ['/', '/nl/'],
+  ['/marketing/', '/nl/marketing/'],
+  ['/webdesign/', '/nl/webdesign/'],
+  ['/werbung-inhalte/', '/nl/reclame-content/'],
+  ['/website-fuer-handwerker/', '/nl/website-voor-vakbedrijven/'],
+  ['/impressum.html', '/nl/colofon/'],
+  ['/datenschutz.html', '/nl/privacy/'],
+];
+const retiredPages = ['/ki-beratung/', '/bueroautomatisierung-excel/'];
+const publicPages = languagePairs.slice(0, 5).flat();
 const supplementaryPages = [
-  '/impressum.html', '/datenschutz.html', '/404.html', '/website-fuer-handwerker/',
+  '/impressum.html', '/datenschutz.html', '/nl/colofon/', '/nl/privacy/', '/404.html',
+  '/website-fuer-handwerker/', '/nl/website-voor-vakbedrijven/',
 ];
 const pages = new Map(
-  [...new Set([...publicPages, ...supplementaryPages, ...examples])].map((route) => [
+  [...new Set([...publicPages, ...supplementaryPages, ...examples, ...retiredPages])].map((route) => [
     route,
     readFileSync(localFile(route), 'utf8'),
   ]),
@@ -39,7 +52,7 @@ function cssReferences(css) {
 
 function references(html) {
   const markup = cleanHtml(html);
-  const links = [...markup.matchAll(/\b(?:href|src|poster)=("|')([^"']+)\1/gi)].map((match) => match[2]);
+  const links = [...markup.matchAll(/\s(?:href|src|poster)=("|')([^"']+)\1/gi)].map((match) => match[2]);
   const images = [...markup.matchAll(/\bproperty="og:image"\s+content="([^"]+)"/g)].map((match) => match[1]);
   return new Set([...links, ...images, ...cssReferences(markup)]);
 }
@@ -73,7 +86,7 @@ function canonicalUrl(html) {
     const rel = link.match(/\brel\s*=\s*(['"])(.*?)\1/i)?.[2];
     return rel?.toLowerCase().split(/\s+/).includes('canonical');
   });
-  return tag?.match(/\bhref\s*=\s*(['"])(.*?)\1/i)?.[2] ?? null;
+  return tag?.match(/\shref\s*=\s*(['"])(.*?)\1/i)?.[2] ?? null;
 }
 
 function typeIncludes(entity, type) {
@@ -106,16 +119,15 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
   assert.ok(home.has('/datenschutz.html#kontaktformular'));
   assert.ok(home.has('/impressum.html'));
   assert.ok(home.has('/website-fuer-handwerker/'));
-  for (const route of servicePages) assert.ok(home.has(route), 'Startseite → ' + route);
+  for (const route of servicePages.filter((route) => !route.startsWith('/nl/'))) assert.ok(home.has(route), 'Startseite → ' + route);
   assert.ok(includesId(privacy, 'kontaktformular'));
   assert.ok(handwerk.has('/#kontakt'));
   assert.ok(references(pages.get('/404.html')).has('/#kontakt'));
   assert.match(pages.get('/website-fuer-handwerker/'), /ab 1\.499 €[\s\S]*129 € im Monat/);
 
   for (const route of examples) {
-    assert.ok(home.has(route), 'Startseite → ' + route);
     assert.ok([...handwerk].some((link) => new URL(link, origin + '/website-fuer-handwerker/').pathname === route));
-    assert.ok([...references(pages.get(route))].some((link) => new URL(link, origin + route).href === origin + '/#beispiele'));
+    assert.ok([...references(pages.get(route))].some((link) => new URL(link, origin + route).href === origin + '/website-fuer-handwerker/#beispiele'));
   }
 
   for (const route of ['/impressum.html', '/datenschutz.html']) {
@@ -193,8 +205,9 @@ test('JSON-LD der öffentlichen Seiten beschreibt nur belegte Standort- und Ange
   for (const route of servicePages) {
     const entities = entitiesByRoute.get(route);
     const canonical = origin + route;
-    const service = entities.find((entity) => entity['@id'] === canonical + '#leistung' && typeIncludes(entity, 'Service'));
-    assert.ok(service, route + ' hat die Service-Entität mit @id ' + canonical + '#leistung');
+    const fragment = route.startsWith('/nl/') ? '#dienst' : '#leistung';
+    const service = entities.find((entity) => entity['@id'] === canonical + fragment && typeIncludes(entity, 'Service'));
+    assert.ok(service, route + ' hat die Service-Entität mit @id ' + canonical + fragment);
     assert.equal(service.provider?.['@id'], origin + '/#firma', route + ' verweist auf die Startseitenfirma');
     const breadcrumb = entities.find((entity) => typeIncludes(entity, 'BreadcrumbList'));
     assert.ok(breadcrumb, route + ' enthält BreadcrumbList');
@@ -215,10 +228,33 @@ test('JSON-LD der öffentlichen Seiten beschreibt nur belegte Standort- und Ange
   }
 });
 
-test('Neue Leistungsseiten haben deutsche Sprache und genau eine H1', () => {
-  for (const route of servicePages) {
+test('Öffentliche Seiten haben ihre tatsächliche Sprache und genau eine H1', () => {
+  for (const route of publicPages) {
     const html = pages.get(route);
-    assert.match(html, /<html\b[^>]*\blang\s*=\s*(['"])de(?:-[A-Za-z0-9-]+)?\1/i, route + ' Sprache');
+    const language = route.startsWith('/nl/') ? 'nl' : 'de';
+    assert.match(html, new RegExp('<html\\b[^>]*\\blang\\s*=\\s*([\'"])' + language + '(?:-[A-Za-z0-9-]+)?\\1', 'i'), route + ' Sprache');
     assert.equal([...html.matchAll(/<h1\b/gi)].length, 1, route + ' H1-Anzahl');
+  }
+});
+
+test('DE/NL-Sprachfassungen haben vollständige, wechselseitige Sprachverweise und eigene Canonicals', () => {
+  for (const [de, nl] of languagePairs) {
+    for (const route of [de, nl]) {
+      const html = pages.get(route);
+      assert.equal(canonicalUrl(html), origin + route, route + ' Canonical');
+      if (!publicPages.includes(route)) {
+        const counterpart = route === de ? nl : de;
+        assert.ok(references(html).has(counterpart), route + ' hat eine bedienbare Sprachverknüpfung');
+        continue;
+      }
+      const alternate = new Map([...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => [
+        tag.match(/\bhreflang=["']([^"']+)["']/i)?.[1],
+        tag.match(/\shref=["']([^"']+)["']/i)?.[1],
+      ]));
+      assert.equal(alternate.get('de'), origin + de, route + ' DE');
+      assert.equal(alternate.get('nl'), origin + nl, route + ' NL');
+      assert.equal(alternate.get('x-default'), origin + de, route + ' fallback');
+    }
+    assert.notEqual(pages.get(de).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1], pages.get(nl).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1], nl + ' enthält übersetzte Inhalte');
   }
 });
