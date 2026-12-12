@@ -73,23 +73,35 @@
   dialog.onclick = e => { if (e.target === dialog || e.target.closest('button')) dialog.close(); };
 
   const invite = find('#invite');
-  const close = () => { invite.hidden = true; };
-  invite.querySelector('button').onclick = close;
+  const dismissedKey = 'sk-invite-dismissed';
+  const rootStyle = document.documentElement.style;
+  const noticeSize = new ResizeObserver(() => {
+    rootStyle.setProperty('--invite-height', `${invite.offsetHeight}px`);
+  });
+  const close = () => {
+    invite.hidden = true;
+    noticeSize.disconnect();
+    rootStyle.removeProperty('--invite-height');
+    try { sessionStorage.setItem(dismissedKey, '1'); } catch { /* Schließen funktioniert auch ohne Sitzungsspeicher. */ }
+  };
+  const dismiss = () => {
+    const hadFocus = invite.contains(document.activeElement);
+    close();
+    if (hadFocus) find('main').focus({preventScroll:true});
+  };
+  invite.querySelector('button').onclick = dismiss;
   invite.querySelector('a').onclick = () => {
     const pilot = find('#pilot');
     pilot.checked = true;
     pilot.dispatchEvent(new Event('input', {bubbles:true}));
     close();
-    find('#anfrage [name=name]').focus({preventScroll:true});
+    requestAnimationFrame(() => find('#anfrage [name=name]').focus({preventScroll:true}));
   };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  window.addEventListener('scroll', () => { if (scrollY > 120) close(); }, {passive:true});
-  setTimeout(() => {
-    if (location.hash || scrollY > 120 || dialog.open) return;
-    try {
-      if (sessionStorage.getItem('sk-invite')) return;
-      sessionStorage.setItem('sk-invite', 'shown');
-    } catch { /* Auch ohne Sitzungsspeicher nutzbar. */ }
-    invite.hidden = false;
-  }, 850);
+  invite.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dismiss();
+  });
+  if (location.hash) return;
+  try { if (sessionStorage.getItem(dismissedKey)) return; } catch { /* Ohne Sitzungsspeicher erneut anzeigen. */ }
+  invite.hidden = false;
+  noticeSize.observe(invite);
 })();

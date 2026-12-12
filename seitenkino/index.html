@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg?v=1">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
 <link rel="preload" href="/assets/fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/start/layout.css">
+<link rel="stylesheet" href="/start/layout.css?v=20261213">
 <script src="/start/main.js" defer></script>
 <link rel="canonical" href="https://seitenkino.de/">
 <link rel="alternate" hreflang="de" href="https://seitenkino.de/">
@@ -29,7 +29,13 @@
 <a class="btn" href="#kontakt"><span class="long">Projekt anfragen</span><span class="short">Anfragen</span><span>↗</span></a>
 <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü"><b></b><b></b></button>
 </header>
-<main>
+<aside id="invite" hidden aria-labelledby="invite-title">
+<h2 id="invite-title">2 Testbetriebe gesucht.</h2>
+<p>Wir bieten zwei Handwerksbetrieben Sonderkonditionen für ihren Auftritt. Im Gegenzug wünschen wir uns eine ehrliche Referenz.</p>
+<a href="#kontakt">Als Testbetrieb anfragen ↗</a>
+<button type="button" aria-label="Einladung schließen">×</button>
+</aside>
+<main tabindex="-1">
 <section class="hero">
 <video id="werk" muted playsinline loop preload="none" poster="/start/werk.webp" aria-hidden="true" data-src="/start/werk.mp4"></video>
 <div>
@@ -105,12 +111,6 @@
 </section>
 </main>
 <dialog id="zoom" aria-label="Großansicht"><button type="button" aria-label="Schließen">×</button><a target="_blank" rel="noopener" aria-label="Originalgröße öffnen"><img alt=""></a></dialog>
-<aside id="invite" hidden aria-labelledby="invite-title">
-<button type="button" aria-label="Einladung schließen">×</button>
-<h2 id="invite-title">2 Testbetriebe gesucht.</h2>
-<p>Wir bieten zwei Handwerksbetrieben Sonderkonditionen für ihren Auftritt. Im Gegenzug wünschen wir uns eine ehrliche Referenz.</p>
-<a href="#kontakt">Als Testbetrieb anfragen ↗</a>
-</aside>
-<script src="/start/auswahl.js" defer></script>
+<script src="/start/auswahl.js?v=20261213" defer></script>
 <div class="more"><a href="/marketing/">Marketing</a><a href="/webdesign/">Webdesign</a><a href="/werbung-inhalte/">Werbung</a><a href="/website-fuer-handwerker/">Handwerk &amp; Preise</a></div><footer><a class="logo" href="#oben"><img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="806" height="269"></a><span>Bocholt · Deutsch &amp; Niederländisch</span><a href="/nl/" lang="nl">Nederlands</a><a href="/ueber-uns/">Über uns</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 </body></html>
