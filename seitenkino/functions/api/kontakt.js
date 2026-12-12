@@ -28,6 +28,20 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  // Legacy forms may omit these values. No free-form URLs or calendar bookings.
+  const context = [];
+  if (versionedForm) {
+    const categories = { home: 'Startseite', trade: 'Handwerk', webdesign: 'Webdesign', marketing: 'Marketing', advertising: 'Werbeinhalte' };
+    if (f.language !== undefined && !['de', 'nl'].includes(f.language) ||
+        f.source !== undefined && (typeof f.source !== 'string' || !Object.hasOwn(categories, f.source)) ||
+        f.meetingWish !== undefined && (typeof f.meetingWish !== 'string' || f.meetingWish.length > 100 || /[\u0000-\u001f\u007f]/.test(f.meetingWish))) {
+      return json({ ok: false, error: 'invalid' }, 422);
+    }
+    if (f.language) context.push('Formularsprache: ' + f.language.toUpperCase());
+    if (f.source) context.push('Einstieg: ' + categories[f.source]);
+    if (f.meetingWish?.trim()) context.push('Terminwunsch (unbestätigt): ' + f.meetingWish.trim());
+  }
+
   // Bot-Falle: echte Menschen sehen dieses Feld nie.
   if (clean(f.website, 200)) return json({ ok: true });
 
@@ -56,7 +70,7 @@ export async function onRequestPost({ request, env }) {
 
   // Ohne Wunschtermin: einfache Anfrage wie bisher.
   if (!wantsSlot) {
-    const delivery = await sendMailWithStatus(env, { to: owner, replyTo: { email, name }, subject: `Erstgespräch: ${who}`, text: base });
+    const delivery = await sendMailWithStatus(env, { to: owner, replyTo: { email, name }, subject: `Erstgespräch: ${who}`, text: [...context, base].join('\n') });
     if (delivery === 'accepted') return json({ ok: true });
     const error = versionedForm && delivery === 'unknown' ? 'send-unknown' : 'send';
     return json({ ok: false, error }, 502);

@@ -62,3 +62,41 @@ h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}h1,h2,h3,h4{line-height:1.06;text-wrap
 .site-footer-links{display:flex;flex-wrap:wrap;column-gap:18px}
 .site-footer-links a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:470px){.mail-fallback{width:100%}}
+.hero-links{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:16px;grid-column:1/-1}
+.map-copy .hero-links .jump{margin:0;font-size:1rem}
+.compact-nav{display:none}
+.wish{margin-top:6px}
+.wish summary{min-height:44px;line-height:1.4;padding:10px 0;color:var(--coral);cursor:pointer;font-size:.95rem;font-weight:625}
+.wish summary:hover{color:var(--text)}
+.wish label{color:var(--muted);font-size:.875rem;display:block;margin-bottom:6px}
+.menu dt,.menu dd{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:560px){.menu{grid-template-columns:1fr}}
+@media(min-width:671px) and (max-width:755px){
+  .hero-links{gap:6px 12px}
+  .hero-links .cta,.map-copy .hero-links .jump{font-size:.94rem}
+  .hero-links .cta{padding-inline:12px}
+}
+@media(max-width:1000px){
+  .head .nav{display:none}
+  .head-inner{position:relative}
+  .compact-nav{display:block}
+  .compact-nav summary{display:flex;align-items:center;gap:7px;min-height:44px;list-style:none;font-size:.95rem;font-weight:650;cursor:pointer}
+  .compact-nav summary::-webkit-details-marker{display:none}
+  .compact-nav summary:after{content:"";display:block;width:8px;height:8px;border:solid var(--coral);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .compact-nav[open] summary:after{transform:translateY(2px) rotate(225deg)}
+  .compact-nav nav{position:absolute;z-index:5;inset:auto 0 auto auto;top:100%;width:min(100%,22rem);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 16px;box-shadow:0 10px 24px #0005}
+  .compact-nav a{min-height:48px;display:flex;align-items:center;text-decoration:none;font-weight:620}
+  .compact-nav a+a{border-top:1px solid var(--rule)}
+  .compact-nav a:focus-visible{outline-offset:-2px}
+}
+@media(max-width:670px){
+  .hero-links{margin:7px 0;gap:4px 14px}
+  .hero-links .cta,.map-copy .hero-links .jump{font-size:.94rem}
+  .hero-links .cta{padding-inline:13px}
+}
+@media(max-width:350px){
+  .brand{font-size:1.3rem}
+  .head-actions{gap:9px}
+  .hero-links .cta{padding-inline:9px}
+  .hero-links{column-gap:10px}
+}

@@ -222,7 +222,7 @@ test('Doppelklick sendet einmal, neue Eingaben bleiben beim bestätigten Versand
   assert.equal(app.requests.length, 2);
   assert.deepEqual(JSON.parse(app.requests[1].body), {
     name: 'Testnaam', email: 'test@example.com', nachricht: 'Bericht\nmet tekst', website: '',
-    privacyAcknowledged: true, formVersion: 'marketing-home-v1', token: 'mock-token',
+    privacyAcknowledged: true, formVersion: 'marketing-home-v1', language: 'nl', source: 'home', token: 'mock-token',
   });
   app.fields.nachricht.value += '\nNieuwe tekst';
   app.switchLanguage(0);

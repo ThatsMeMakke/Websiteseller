@@ -13,7 +13,13 @@ const source = (await readFile(resolve(root, sourceFile), 'utf8')).replaceAll('\
 
 const additions = {
   de: {
-    required: 'Alle Felder und die Bestätigung sind erforderlich.',
+    menu: 'Menü',
+    heroAction: 'Projekt anfragen',
+    heroLead: 'Wir gestalten Websites, Werbebilder und kurze Videos für kleine Betriebe. Vom ersten Text bis zur fertigen Kampagne, auf Deutsch und Niederländisch.',
+    examples: 'Beispiele & Preise',
+    wish: 'Terminwunsch (optional)',
+    wishHint: 'Wann passt es dir? Wir stimmen den Termin erst per E-Mail ab.',
+    required: 'Name, E-Mail, Nachricht und Bestätigung sind erforderlich.',
     send: 'Nachricht senden',
     sending: 'Wird gesendet …',
     privacyText: 'Ich habe die <a href="/datenschutz.html#kontaktformular">Datenschutzhinweise zur Kontaktaufnahme</a> gelesen.',
@@ -45,7 +51,13 @@ const additions = {
     deliveredWithEdits: 'Deine Nachricht wurde gesendet. Deine neueren Eingaben stehen noch im Formular.',
   },
   nl: {
-    required: 'Alle velden en de bevestiging zijn verplicht.',
+    menu: 'Menu',
+    heroAction: 'Plan bespreken',
+    heroLead: 'We maken websites, reclamebeelden en korte video’s voor kleine bedrijven. Van de eerste tekst tot de complete campagne, in het Nederlands en Duits.',
+    examples: 'Voorbeelden & prijzen',
+    wish: 'Voorkeursmoment (optioneel)',
+    wishHint: 'Wanneer schikt het je? We spreken eerst per e-mail een tijd af.',
+    required: 'Naam, e-mailadres, bericht en bevestiging zijn verplicht.',
     send: 'Bericht versturen',
     sending: 'Bezig met versturen …',
     privacyText: 'Ik heb de <a href="/nl/privacy/#contactformulier">privacyinformatie over het opnemen van contact</a> gelezen.',
@@ -190,6 +202,44 @@ const additionsCss = `
 .site-footer-links{display:flex;flex-wrap:wrap;column-gap:18px}
 .site-footer-links a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:470px){.mail-fallback{width:100%}}
+.hero-links{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;margin-top:16px;grid-column:1/-1}
+.map-copy .hero-links .jump{margin:0;font-size:1rem}
+.compact-nav{display:none}
+.wish{margin-top:6px}
+.wish summary{min-height:44px;line-height:1.4;padding:10px 0;color:var(--coral);cursor:pointer;font-size:.95rem;font-weight:625}
+.wish summary:hover{color:var(--text)}
+.wish label{color:var(--muted);font-size:.875rem;display:block;margin-bottom:6px}
+.menu dt,.menu dd{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:560px){.menu{grid-template-columns:1fr}}
+@media(min-width:671px) and (max-width:755px){
+  .hero-links{gap:6px 12px}
+  .hero-links .cta,.map-copy .hero-links .jump{font-size:.94rem}
+  .hero-links .cta{padding-inline:12px}
+}
+@media(max-width:1000px){
+  .head .nav{display:none}
+  .head-inner{position:relative}
+  .compact-nav{display:block}
+  .compact-nav summary{display:flex;align-items:center;gap:7px;min-height:44px;list-style:none;font-size:.95rem;font-weight:650;cursor:pointer}
+  .compact-nav summary::-webkit-details-marker{display:none}
+  .compact-nav summary:after{content:"";display:block;width:8px;height:8px;border:solid var(--coral);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  .compact-nav[open] summary:after{transform:translateY(2px) rotate(225deg)}
+  .compact-nav nav{position:absolute;z-index:5;inset:auto 0 auto auto;top:100%;width:min(100%,22rem);max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 16px;box-shadow:0 10px 24px #0005}
+  .compact-nav a{min-height:48px;display:flex;align-items:center;text-decoration:none;font-weight:620}
+  .compact-nav a+a{border-top:1px solid var(--rule)}
+  .compact-nav a:focus-visible{outline-offset:-2px}
+}
+@media(max-width:670px){
+  .hero-links{margin:7px 0;gap:4px 14px}
+  .hero-links .cta,.map-copy .hero-links .jump{font-size:.94rem}
+  .hero-links .cta{padding-inline:13px}
+}
+@media(max-width:350px){
+  .brand{font-size:1.3rem}
+  .head-actions{gap:9px}
+  .hero-links .cta{padding-inline:9px}
+  .hero-links{column-gap:10px}
+}
 `;
 
 const metadata = `
@@ -216,6 +266,11 @@ const metadata = `
 
 const languageLinks = `<a href="/" data-language="de" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="/nl/" data-language="nl" lang="nl" hreflang="nl" aria-label="Nederlands">NL</a>`;
 const contactActions = `
+<details class="entry wish" id="meeting-details">
+  <summary data-i18n="wish"></summary>
+  <label for="contact-wish" data-i18n="wishHint"></label>
+  <input id="contact-wish" name="meetingWish" type="text" maxlength="100" autocomplete="off">
+</details>
 <div class="privacy-row">
   <input type="checkbox" name="privacyAcknowledged" id="anfrage-datenschutz" data-error="datenschutz-fehler" required>
   <label for="anfrage-datenschutz" data-i18n-html="privacyText"></label>
@@ -251,6 +306,21 @@ function replaceSlot(markup, slot, replacement) {
 
 let template = source;
 for (const [slot, replacement] of [
+  [/<div class="head-actions">/, `<div class="head-actions">
+<details id="compact-menu" class="compact-nav">
+  <summary data-i18n="menu"></summary>
+  <nav data-i18n-aria-label="navLabel" aria-label="Seitennavigation">
+    <a data-i18n="examples" data-i18n-href="tradePage" href="/website-fuer-handwerker/"></a>
+    <a data-i18n="navServices" href="#leistungen"></a>
+    <a data-i18n="navPlans" href="#vorhaben"></a>
+    <a data-i18n="navTogether" href="#zusammenarbeit"></a>
+    <a data-i18n="navContact" href="#kontakt"></a>
+  </nav>
+</details>`],
+  [/<a data-i18n="heroAction"[^>]*>[^<]+<\/a>/, `<div class="hero-links">
+  <a data-i18n="heroAction" class="cta" href="#kontakt"></a>
+  <a data-i18n="examples" class="jump" data-i18n-href="tradePage" href="/website-fuer-handwerker/"></a>
+</div>`],
   [/<link rel="icon" href="data:,"><style>[\s\S]+?<\/style>/, metadata],
   [/<script>\s*const translations=[\s\S]+?<\/script>/, ''],
   [/data:image\/jpeg;base64,[\w+/=]+/, portrait],

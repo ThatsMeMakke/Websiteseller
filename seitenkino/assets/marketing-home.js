@@ -20,6 +20,47 @@ const fieldErrors = new Map([
 const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const routes = { de: '/', nl: '/nl/' };
 const languages = [...document.querySelectorAll('[data-language]')];
+// Only a service category leaves the page. Never forward a URL, query or fragment.
+const originCategory = (() => {
+  const sources = new Map([
+    ['/website-fuer-handwerker/', 'trade'], ['/nl/website-voor-vakbedrijven/', 'trade'],
+    ['/webdesign/', 'webdesign'], ['/nl/webdesign/', 'webdesign'],
+    ['/marketing/', 'marketing'], ['/nl/marketing/', 'marketing'],
+    ['/werbung-inhalte/', 'advertising'], ['/nl/reclame-content/', 'advertising'],
+  ]);
+  if (document.referrer) {
+    try {
+      const previous = new URL(document.referrer);
+      if (previous.origin === new URL(location.href).origin) return sources.get(previous.pathname) || 'home';
+    } catch { /* No usable referral; the form itself is on the home page. */ }
+  }
+  return 'home';
+})();
+const meeting = document.getElementById('meeting-details');
+const meetingWish = () => meeting?.open ? form.elements.meetingWish.value.trim() : '';
+meeting?.addEventListener('toggle', () => {
+  if (!preview.hidden) updateDraft();
+});
+
+const compact = document.getElementById('compact-menu');
+if (compact) {
+  const summary = compact.querySelector('summary');
+  compact.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compact.open) {
+      event.preventDefault();
+      compact.open = false;
+      summary.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!compact.contains(event.target) || event.target.closest('a')) compact.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (!compact.contains(event.target)) compact.open = false;
+  });
+  window.matchMedia('(max-width:1000px)').addEventListener?.('change', () => { compact.open = false; });
+}
+
 const contactUrl = '/api/kontakt';
 const contactEmail = 'Info@SeitenKino.de';
 const responseTimeout = 12_000;
@@ -80,7 +121,9 @@ function closeDraft() {
 }
 
 function updateDraft() {
-  const body = [t('mailGreeting'), '', nachricht.value.trim(), '', person.value.trim(), email.value.trim()].join('\n');
+  const body = [t('mailGreeting'), '', nachricht.value.trim(),
+    ...(meetingWish() ? ['', (locale === 'nl' ? 'Voorkeursmoment: ' : 'Terminwunsch: ') + meetingWish()] : []),
+    '', person.value.trim(), email.value.trim()].join('\n');
   const subject = encodeURIComponent(t('mailSubject'));
   draft.value = body;
   mailLink.href = 'mailto:' + contactEmail + '?subject=' + subject + '&body=' + encodeURIComponent(body.replaceAll('\n', '\r\n'));
@@ -212,7 +255,7 @@ async function verifyVisitor(sitekey) {
   }
 }
 
-const snapshot = () => [person.value, email.value, nachricht.value, privacy.checked, website.value];
+const snapshot = () => [person.value, email.value, nachricht.value, privacy.checked, website.value, meetingWish(), form.elements.meetingWish?.value];
 
 async function send(event) {
   event.preventDefault();
@@ -250,6 +293,9 @@ async function send(event) {
       website: website.value,
       privacyAcknowledged: privacy.checked,
       formVersion: 'marketing-home-v1',
+      language: locale,
+      source: originCategory,
+      ...(meetingWish() ? { meetingWish: meetingWish() } : {}),
     };
     posting = true;
     setStatus('sending');
@@ -263,6 +309,7 @@ async function send(event) {
       const unchanged = snapshot().every((value, index) => value === sentValues[index]);
       if (unchanged) {
         form.reset();
+        if (meeting) meeting.open = false;
         for (const field of fieldErrors.keys()) showFieldError(field, '');
       }
       setStatus(unchanged ? 'delivered' : 'deliveredWithEdits', 'success');
@@ -307,6 +354,7 @@ applyLocation();
 
 form.addEventListener('submit', send);
 form.addEventListener('input', ({ target }) => {
+  if (target === form.elements.meetingWish && !preview.hidden) updateDraft();
   if (!fieldErrors.has(target)) return;
   if (target.getAttribute('aria-invalid') && !checkField(target)) showFieldError(target, '');
   if (!preview.hidden) {

@@ -138,3 +138,20 @@ test('Alte Terminanfragen ohne Nachricht und unversionierte Kontaktanfragen funk
   assert.deepEqual(await plain.json(), { ok: true });
   assert.equal(calls.length, 4);
 });
+
+test('Optional request is context only, no slot or reservation', async context => {
+  const calls = stubNetwork(context);
+  const result = await request({ ...payload, language: 'nl', source: 'trade', meetingWish: 'maandagmiddag' });
+  assert.equal(result.status, 200);
+  assert.equal(calls.length, 2);
+  const mail = JSON.parse(calls[1].options.body);
+  assert.match(mail.textContent, /Formularsprache: NL\nEinstieg: Handwerk\nTerminwunsch \(unbestätigt\): maandagmiddag/);
+  assert.match(mail.textContent, /Hallo,\nik heb een vraag\.$/);
+});
+test('Reject unlisted origins, wrong languages and multiline or oversized wishes before delivery', async context => {
+  const calls = stubNetwork(context);
+  for (const extra of [{ source: 'https://example.test/' }, { source: 'constructor' }, { language: 'xyz' }, { meetingWish: 'one\ntwo' }, { meetingWish: 'x'.repeat(101) }]) {
+    assert.equal((await request({ ...payload, ...extra })).status, 422);
+  }
+  assert.equal(calls.length, 0);
+});
