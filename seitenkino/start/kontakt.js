@@ -119,7 +119,7 @@ direct.onclick=async()=>{
   const token=await verifyVisitor(cfg.sitekey);
   if(!form.reportValidity()){status.textContent='';return}
   const data=new FormData(form), topics=data.getAll('thema').join(', ');
-  const payload={token,language:'de',source:originCategory,meetingWish:document.querySelector('#meeting-details').open?data.get('meetingWish').trim():'',name:data.get('name').trim(),email:data.get('email').trim(),
+  const payload={token,language:'de',source:document.querySelector('#intro')?'trade':originCategory,meetingWish:document.querySelector('#meeting-details')?.open?data.get('meetingWish').trim():'',name:data.get('name').trim(),email:data.get('email').trim(),
    nachricht:(topics?'Interesse an '+topics+'\n\n':'')+data.get('nachricht').trim(),
    privacyAcknowledged:data.has('privacyAcknowledged'),website:data.get('website'),formVersion:'marketing-home-v1'};
   const values=()=>JSON.stringify([...new FormData(form)]);
@@ -129,8 +129,8 @@ direct.onclick=async()=>{
   const {response,result}=await requestContact({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
   if(response.ok&&result?.ok===true&&!payload.website){
    if(sent!==values())return setStatus('deliveredWithEdits');
-   form.reset();document.querySelector('#meeting-details').open=false;
-   document.querySelector('#entwurf').hidden=true;
+   form.reset();if(document.querySelector('#meeting-details'))document.querySelector('#meeting-details').open=false;
+   if(document.querySelector('#entwurf').tagName==='DIV')document.querySelector('#entwurf').hidden=true;
    setStatus('delivered');
   }else setStatus(result?.error==='captcha'?'securityFailed':'deliveryUnknown');
  }catch{setStatus(posting?'deliveryUnknown':'securityFailed')}

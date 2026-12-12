@@ -8,58 +8,70 @@
 <meta name="description" content="Ein Kampagnenentwurf für Bauunternehmen. Kunden, Azubis und Fachkräfte erreichen. Sieh dir den Kurzfilm, das Werbeplakat und die Bewerbungsseite an.">
 <link rel="icon" href="/favicon.svg?v=1">
 <link rel="stylesheet" href="../kampagne.css">
-<script src="../kampagne.js" defer></script>
+<link rel="stylesheet" href="../ziele.css">
+<script src="../ziele.js" defer></script>
+<script type="module" src="/start/kontakt.js"></script>
 </head>
 <body class="bauunternehmer">
-<header><a class="brand" href="/"><img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="806" height="269"></a><a href="/#kontakt">Kontakt ↗</a></header>
+<header><a class="brand" href="/"><img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="806" height="269"></a><a href="#kontakt">Kontakt ↗</a></header>
 <main>
-<section class="cinema">
+<section class="cinema"><div class="copy">
   <div class="path"><a href="/#beispiele">Beispiele</a> / Kampagnenentwurf Bauunternehmen</div>
   <h1>Bau, was<br><em>bleibt.</em></h1>
   <p>Wer baut das nächste Haus mit dir? Wir zeigen Bauherren eure Projekte und nehmen Azubis und Fachkräfte mit auf die Baustelle.</p>
-  <a class="cta" href="assets/spot.mp4" data-open="film"><span aria-hidden="true">▶</span> Spot ansehen · 12 Sek.</a>
+  <a class="cta" href="#kontakt">Projekt anfragen ↗</a>
+  </div>
+  <video id="intro" controls playsinline muted autoplay loop poster="assets/film-klein.webp" aria-label="Werbespot für Bauunternehmen" src="assets/spot.mp4"></video>
 </section>
 <section class="band">
   <div><h2>Vom Film zur Bewerbung</h2><p>Im Film und auf dem Plakat sprichst du beide Gruppen an. Auf der Website wählen sie zwischen Ausbildung und Einstieg als Fachkraft. Für den ersten Kontakt reichen Name und Telefonnummer.</p></div>
   <a href="assets/plakat.webp" data-open="plakat">Werbeplakat <span>↗</span></a>
   <a href="assets/seite.webp" data-open="seite">Bewerbungsseite <span>↗</span></a>
 </section>
-<section class="brief" id="ziel">
+<section id="kontakt">
+<div><h2>Dein Betrieb <em>im Bild.</em></h2><p>Was möchtest du zeigen? Schreib uns kurz, was du vorhast. Wir melden uns per E-Mail.</p></div>
+<form id="anfrage" method="post" action="/api/kontakt">
+<label>Dein Name<input autocomplete="name" name="name" required maxlength="100" pattern=".*\S.*"></label>
+<label>E-Mail<input type="email" autocomplete="email" name="email" required maxlength="254"></label>
+<label class="wide">Deine Nachricht<textarea name="nachricht" rows="2" required maxlength="1600" placeholder="Wir möchten …"></textarea></label>
+<input type="hidden" name="thema" value="Beispielprojekt Bauunternehmen">
+<input type="text" name="website" value="" hidden tabindex="-1" autocomplete="off">
+<label class="consent"><input type="checkbox" required name="privacyAcknowledged"><span>Ich habe die <a target="_blank" rel="noopener" href="/datenschutz.html#kontaktformular">Datenschutzhinweise</a> gelesen.</span></label>
+<button class="cta" id="direct" type="submit" hidden>Anfrage senden ↗</button>
+<div class="wide" id="spam"></div><div class="wide" id="result" role="status"></div>
+<a id="entwurf" href="mailto:Info@SeitenKino.de">Alternativ per E-Mail ↗</a>
+</form>
+</section>
+<div class="journey"><section class="brief" id="ziel">
   <div>
     <div class="meta">Dein Betrieb</div>
     <h2>Was willst du<br><em>erreichen?</em></h2>
-    <p>Bauherren wollen sehen, was ihr schon gebaut habt. Wer bei dir arbeiten will, möchte wissen, mit wem. Wähle dein Ziel.</p>
-    <nav aria-label="Dein Ziel">
-      <a href="#projekt" aria-current="true">Mehr Anfragen bekommen</a>
-      <a href="#plakat">Stellen vor Ort bewerben</a>
-      <a href="#seite">Azubis gewinnen</a>
-      <a href="#film">Fachkräfte finden</a>
-    </nav>
+    <nav aria-label="Dein Ziel"><a href="#projekt" aria-current="true">Mehr Anfragen bekommen<small>Zeig, wie ihr Häuser und Anbauten plant und umsetzt. Direkt beim Projektfoto können Interessenten einen Rückruf zum eigenen Vorhaben anfragen.</small></a>
+<a href="#plakat" aria-current="false">Stellen vor Ort bewerben<small>Am Bauzaun erreicht das Plakat Menschen aus der Nähe. Ein QR-Code kann direkt zur Bewerbung führen.</small></a>
+<a href="#seite" aria-current="false">Azubis gewinnen<small>Wer zeigt mir die ersten Handgriffe? Stell deine Ausbilder vor und lade zum Schnuppertag ein. Auf der Beispielseite gibt es dafür einen eigenen Einstieg.</small></a>
+<a href="#film" aria-current="false">Fachkräfte finden<small>Lass Fachkräfte im Kurzfilm einen Blick in euren Alltag werfen. Über den Link unter dem Reel kommen sie direkt zur Bewerbung.</small></a></nav>
+<a class="skip" href="#abschluss">Zur Anfrage ↓</a>
   </div>
-  <div class="preview" aria-live="polite">
+  <div class="preview" aria-label="Beispiele">
     <article id="projekt">
       <a href="assets/projekt.webp" data-open="projekt"><img src="assets/projekt-klein.webp" width="900" height="675" loading="lazy" alt="Modernes Wohnhaus mit Backsteinfassade">Projektfoto vergrößern <span>↗</span></a>
-      <p>Was habt ihr an diesem Haus gebaut? Neben das Foto gehören eure Leistungen, vom Fundament bis zum Mauerwerk. Für die erste Anfrage genügen Ort und Bauvorhaben sowie eine Rückrufnummer.</p>
     </article>
     <article id="seite">
       <a href="assets/seite.webp" data-open="seite"><img src="assets/seite.webp" width="1800" height="1160" loading="lazy" alt="Website mit eigener Auswahl für Ausbildung, Fachkräfte und Projektanfragen">Bewerbungsseite vergrößern <span>↗</span></a>
-      <p>Wie ziehe ich meine erste Mauer hoch? Wer erklärt mir den Bauplan? Auf deiner Ausbildungsseite stellen wir die Menschen vor, die das zeigen. Wer neugierig ist, kann direkt nach einem Schnuppertag fragen.</p>
     </article>
     <article id="plakat">
       <a href="assets/plakat.webp" data-open="plakat"><img src="assets/plakat-klein.webp" width="640" height="800" loading="lazy" alt="Bauteam im Abendlicht auf dem Plakat für Azubis und Fachkräfte">Werbeplakat vergrößern <span>↗</span></a>
-      <p>Ein Motiv, eine Botschaft und ein klarer nächster Schritt. Hier geht es um eine offene Stelle. Bei dir könnte es die neue Treppe nach Maß sein.</p>
     </article>
     <article id="film">
       <a href="assets/spot.mp4" data-open="film"><img src="assets/film-klein.webp" width="480" height="853" loading="lazy" alt="Arbeiten im Rohbau im Kurzfilm">Kurzfilm abspielen <span>▶</span></a>
-      <p>Vom Erdaushub bis zum Rohbau. Der Spot zeigt Fachkräften, was sie bei dir erwartet. Im Online-Marketing führt ein Link unter dem Reel oder in der Story direkt zur Bewerbungsseite.</p>
     </article>
   </div>
 </section>
-<section class="contact"><div><div class="meta">Bocholt · Deutsch & Niederländisch</div>
+</div><section class="contact" id="abschluss"><div><div class="meta">Bocholt · Deutsch & Niederländisch</div>
 <h2>Wen willst du erreichen?</h2>
 <p>Hochbau ist ein Beispiel. Wir gestalten Websites, Werbeplakate und Kurzfilme für alle Gewerke.</p>
-<p id="question">Was wünschst du dir für deinen Betrieb?</p></div>
-<div><a class="cta" href="/#kontakt">Projekt anfragen ↗</a><a id="email" href="mailto:Info@SeitenKino.de">Info@SeitenKino.de</a></div></section>
+<p id="question">Möchtest du neue Kunden gewinnen, Fachkräfte finden oder Azubis für deinen Betrieb begeistern?</p></div>
+<div><a class="cta" href="#kontakt">Projekt anfragen ↗</a><a id="email" href="mailto:Info@SeitenKino.de?subject=Projektanfrage%20SeitenKino">Info@SeitenKino.de</a></div></section>
 </main>
 <footer><a href="/#beispiele">← Alle Handwerksbeispiele</a><a href="/nl/website-voor-vakbedrijven/#voorbeelden" lang="nl">Voorbeelden voor vakbedrijven</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <dialog aria-label="Kampagnenbeispiel">
