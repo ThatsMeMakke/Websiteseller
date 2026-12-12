@@ -38,7 +38,15 @@
 .handwerk-page .poster { display: block; overflow: hidden; color: var(--text); text-decoration: none; }
 .handwerk-page .poster:hover h3,
 .handwerk-page .poster:focus-visible h3 { text-decoration: underline; }
-.handwerk-page .poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.handwerk-page .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1050px) {
+  .handwerk-page .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .handwerk-page .posters { grid-template-columns: 1fr; }
+}
+.handwerk-page .poster img[width="640"] { aspect-ratio: 4 / 5; }
+.handwerk-page .poster img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; background: #080c10; }
 .handwerk-page .genre { display: block; margin-bottom: 6px; color: var(--accent); font-size: .85rem; }
 .handwerk-page .note { font-size: .9rem; }
 .handwerk-page .price b { display: block; color: var(--accent); font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 400; }

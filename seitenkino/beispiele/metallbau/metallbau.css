@@ -1,0 +1,62 @@
+@font-face{font-family:Hanken;src:url(/assets/fonts/HankenGrotesk.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{--pad:5.5vw;--accent:#ff9067;--line:#ffffff33;margin:0;color:#faf6ef;background:#0b0e15;font:18px/1.45 Hanken,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,footer,.band,.contact{display:flex;align-items:center;justify-content:space-between;gap:3vw;padding:3.5vw var(--pad)}
+header{padding-block:14px;font-weight:650;font-size:16px}
+header a,footer a,#email{display:inline-flex;align-items:center;min-height:44px}
+.brand{font-size:29px;font-weight:850;letter-spacing:-1.6px}
+span,em{color:var(--accent)}
+.brand img{display:block;width:clamp(120px,13vw,188px);height:auto}
+.cinema{padding:6vw var(--pad);min-height:68svh;background:linear-gradient(90deg,#090b10 1%,#080b10cc 31%,#090b1000 78%),url(assets/28852847.webp) center 52%/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.meta{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.15em;font-weight:750;text-transform:uppercase}
+.meta::before{content:'';width:30px;height:2px;background:var(--accent)}
+h1,h2,p{margin:0}
+.path{font-size:15px;line-height:1.5}
+.path a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.contact .meta{text-transform:none;letter-spacing:.03em;font-size:15px}
+h1,.brief h2{font-size:clamp(44px,5.6vw,114px);letter-spacing:-.035em;line-height:1.04;margin:22px 0 30px}
+em{font:italic 1.05em/.97 Georgia;letter-spacing:-.035em}
+p{color:#c0c3cd;font-size:clamp(17px,1.35vw,24px);max-width:45ch;line-height:1.48;text-wrap:pretty}
+.cinema p{color:#f4efe9;max-width:35ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:17px 23px;border-radius:5px;background:var(--accent);color:#0b0e15;font-size:17px;font-weight:700}
+.cta span{color:inherit}
+.cinema .cta{margin-top:32px}
+.band h2,.contact h2{font-size:clamp(26px,2.1vw,43px);letter-spacing:-.042em;line-height:1.08;margin-bottom:18px}
+.band a,.preview a{font-weight:650;font-size:clamp(17px,1.3vw,23px);display:block;min-width:18vw;padding:14px 0;border-bottom:1px solid var(--line)}
+.band span,.preview span{float:right;margin-left:12px}
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:clamp(54px,5.5vw,120px) var(--pad);background:radial-gradient(ellipse at 80% 30%,#222b39,transparent 58%)}
+nav{counter-reset:goals;margin-top:25px}
+nav a{display:block;color:#c0c3cd;font-size:clamp(19px,1.7vw,32px);font-weight:600;padding:21px 0;border-bottom:1px solid var(--line);counter-increment:goals}
+nav a::before{content:'0' counter(goals);font-size:13px;margin-right:18px}
+nav a::after{content:'↗';float:right}
+nav [aria-current=true]{color:var(--accent)}
+.preview img{display:block;margin:0 auto 20px;width:auto;max-width:100%;height:auto;max-height:50svh}
+.preview p{margin:20px 0}
+.contact{background:#161b25;padding-block:6vw}
+.contact h2{margin-top:20px;font-size:clamp(34px,4vw,70px)}
+.contact #question{margin-top:14px;color:inherit}
+.contact .cta{white-space:nowrap}
+#email{display:flex;justify-content:center;margin-top:8px}
+footer{flex-wrap:wrap;font-size:16px;gap:8px 24px;padding-block:24px}
+dialog{background:#090a0d;color:#fff;border:0;padding:0;max-width:94vw;max-height:94svh}
+dialog::backdrop{background:#06090ded}
+dialog button{position:absolute;right:9px;top:9px;border-radius:50%;font-size:32px;width:48px;height:48px;background:#111d;color:white;cursor:pointer;border:1px solid #fff5;z-index:2}
+dialog img,dialog video{display:block;max-height:90svh;max-width:94vw}
+dialog img{cursor:zoom-in}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:800px){
+ .brief{grid-template-columns:1fr;gap:22px}
+ .cinema{padding:44px var(--pad);min-height:65svh;background-position:60% center;background-image:linear-gradient(90deg,#090b10ea,#090b1059),url(assets/28852847.webp)}
+ .cinema p{max-width:26ch}
+ .band,.contact{padding:38px var(--pad);display:block}
+ .band>div,.contact>div:first-child{margin-bottom:20px}
+ .contact .cta{width:100%}
+ h1,.brief h2{font-size:clamp(39px,10.5vw,70px)}
+ .path{font-size:14px}
+ nav a{padding:15px 0}
+ .preview img{max-height:53svh}
+}

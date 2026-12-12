@@ -1,0 +1,10 @@
+@import url("./metallbau/metallbau.css");
+.gartenbau{--accent:#d9e987;--motiv:url(gartenbau/assets/hero.webp)}
+.bauunternehmer{--accent:#ffb34e;--motiv:url(bauunternehmer/assets/hero.webp)}
+.cinema{background-image:linear-gradient(90deg,#090b10f7,#080b10cc 30%,transparent 77%),var(--motiv)}
+#projekt img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:800px){
+ .cinema{background-image:linear-gradient(90deg,#090b10f2,#090b10a6 62%,#090b1033),var(--motiv)}
+ .bauunternehmer .cinema{background-position:17% center}
+ .cinema p{max-width:29ch}
+}
