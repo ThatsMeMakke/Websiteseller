@@ -4,7 +4,7 @@ Statische Website in `seitenkino/`. Den Direktversand des Kontaktformulars über
 
 ## Lokal ansehen und prüfen
 
-Die Startseiten auf `/` und `/nl/` werden aus der freigegebenen zweisprachigen Vorlage erzeugt. Gestaltung und Marketingtexte stammen aus `designstudien/seitenkino-02-marketing-de-nl-2026-12-06/SeitenKino_02_Marketing_DE_NL.html`. Die Ausgabe und lokalen Assets werden eingecheckt; Cloudflare benötigt keinen Buildschritt.
+Die Startseite auf `/` wird direkt in `seitenkino/index.html` gepflegt. Die niederländische Startseite auf `/nl/` und ihre Assets werden aus der freigegebenen Vorlage `designstudien/seitenkino-02-marketing-de-nl-2026-12-06/SeitenKino_02_Marketing_DE_NL.html` und den Ergänzungen im Generator erzeugt. Cloudflare liefert die eingecheckten Dateien ohne Buildschritt aus.
 
 ```sh
 node review/build-marketing-home.mjs
