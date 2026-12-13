@@ -1,0 +1,32 @@
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-language {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  font-size: 15px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .header-actions { gap: 8px; margin-left: auto; }
+}
+
+@media (max-width: 480px) {
+  .header-actions .short { display: inline; }
+  .header-actions .long { display: none; }
+}
+
+@media (max-width: 359px) {
+  header:has(.header-actions) > .logo img { width: min(100px, 26vw); }
+  .header-actions { gap: 4px; }
+  .header-actions a.btn { padding-inline: 8px; }
+}
