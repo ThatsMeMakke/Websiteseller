@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const site = fileURLToPath(new URL('../seitenkino/', import.meta.url));
 const origin = 'https://seitenkino.de';
-const examples = ['/beispiele/kfz-werkstatt/', '/beispiele/gartenbau/', '/beispiele/dachdecker/'];
+const legacyExamples = ['/beispiele/kfz-werkstatt/', '/beispiele/dachdecker/'];
+const campaigns = ['metallbau', 'gartenbau', 'bauunternehmer'];
+const examples = campaigns.map((trade) => '/beispiele/' + trade + '/');
+const dutchExamples = campaigns.map((trade) => '/nl/voorbeelden/' + trade + '/');
 const servicePages = [
   '/marketing/',
   '/webdesign/',
@@ -25,13 +28,15 @@ const languagePairs = [
   ['/datenschutz.html', '/nl/privacy/'],
 ];
 const retiredPages = ['/ki-beratung/', '/bueroautomatisierung-excel/'];
-const publicPages = languagePairs.slice(0, 5).flat();
+const offeringPages = languagePairs.slice(0, 5).flat();
+const aboutPages = ['/ueber-uns/', '/nl/over-ons/'];
+const publicPages = [...offeringPages, ...aboutPages];
 const supplementaryPages = [
   '/impressum.html', '/datenschutz.html', '/nl/colofon/', '/nl/privacy/', '/404.html',
   '/website-fuer-handwerker/', '/nl/website-voor-vakbedrijven/',
 ];
 const pages = new Map(
-  [...new Set([...publicPages, ...supplementaryPages, ...examples, ...retiredPages])].map((route) => [
+  [...new Set([...publicPages, ...supplementaryPages, ...legacyExamples, ...examples, ...dutchExamples, ...retiredPages])].map((route) => [
     route,
     readFileSync(localFile(route), 'utf8'),
   ]),
@@ -52,9 +57,15 @@ function cssReferences(css) {
 
 function references(html) {
   const markup = cleanHtml(html);
-  const links = [...markup.matchAll(/\s(?:href|src|poster)=("|')([^"']+)\1/gi)].map((match) => match[2]);
+  const links = [...markup.matchAll(/\s(?:href|src|data-src|poster)=("|')([^"']+)\1/gi)].map((match) => match[2]);
   const images = [...markup.matchAll(/\bproperty="og:image"\s+content="([^"]+)"/g)].map((match) => match[1]);
   return new Set([...links, ...images, ...cssReferences(markup)]);
+}
+
+function anchorUrls(route) {
+  const markup = cleanHtml(pages.get(route));
+  const links = [...markup.matchAll(/<a\b[^>]*\shref=(["'])([^"']+)\1/gi)].map((match) => match[2]);
+  return links.map((link) => new URL(link, origin + route));
 }
 
 function includesId(html, id) {
@@ -125,9 +136,15 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
   assert.ok(references(pages.get('/404.html')).has('/#kontakt'));
   assert.match(pages.get('/website-fuer-handwerker/'), /ab 1\.499 €[\s\S]*129 € im Monat/);
 
-  for (const route of examples) {
+  for (const route of [...legacyExamples, ...examples]) {
     assert.ok([...handwerk].some((link) => new URL(link, origin + '/website-fuer-handwerker/').pathname === route));
-    assert.ok([...references(pages.get(route))].some((link) => new URL(link, origin + route).href === origin + '/website-fuer-handwerker/#beispiele'));
+  }
+  for (const route of legacyExamples) {
+    assert.ok(anchorUrls(route).some((link) => link.href === origin + '/website-fuer-handwerker/#beispiele'), route + ' verlinkt das Angebot');
+  }
+  for (const route of examples) {
+    assert.ok(anchorUrls('/').some((link) => link.origin === origin && link.pathname === route), 'DE-Startseite → ' + route);
+    assert.ok(anchorUrls(route).some((link) => link.href === origin + '/#beispiele'), route + ' verlinkt die DE-Beispiele');
   }
 
   for (const route of ['/impressum.html', '/datenschutz.html']) {
@@ -135,6 +152,24 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
     assert.ok([...links].some((link) => link.toLowerCase() === 'mailto:info@seitenkino.de'));
     assert.ok(links.has('tel:+491723041218'));
   }
+});
+
+test('NL-Startseite, Kampagnen, Über-uns und Kontakt sind miteinander verknüpft', () => {
+  const links = anchorUrls('/nl/');
+  for (const route of [...dutchExamples, ...servicePages.filter((route) => route.startsWith('/nl/')), '/nl/over-ons/']) {
+    assert.ok(links.some((link) => link.origin === origin && link.pathname === route), 'NL-Startseite → ' + route);
+  }
+  const tradeLinks = anchorUrls('/nl/website-voor-vakbedrijven/');
+  for (const route of [...dutchExamples, '/nl/over-ons/']) {
+    assert.match(pages.get(route), /<html\b[^>]*\blang="nl"/, route + ' Sprache');
+    assert.ok(anchorUrls(route).some((link) => link.href === origin + '/nl/#kontakt' || (
+      link.href === origin + route + '#kontakt' && includesId(pages.get(route), 'kontakt')
+    )), route + ' hat einen nutzbaren NL-Kontaktweg');
+  }
+  for (const route of dutchExamples) {
+    assert.ok(tradeLinks.some((link) => link.origin === origin && link.pathname === route), 'NL-Angebot → ' + route);
+  }
+  assert.ok(anchorUrls('/nl/over-ons/').some((link) => link.origin === origin && link.pathname === '/nl/'));
 });
 
 test('Unterseiten laden gemeinsame Gestaltung und lokale Schriftdateien', () => {
@@ -186,7 +221,7 @@ test('Neue Leistungsseiten laden gemeinsames CSS und bleiben lokal verknüpft', 
 test('JSON-LD der öffentlichen Seiten beschreibt nur belegte Standort- und Angebotsdaten', () => {
   const entitiesByRoute = new Map(publicPages.map((route) => {
     const documents = jsonLdDocuments(pages.get(route));
-    assert.ok(documents.length > 0, route + ' enthält JSON-LD');
+    if (offeringPages.includes(route)) assert.ok(documents.length > 0, route + ' enthält JSON-LD');
     return [route, documents.flatMap(jsonLdEntities)];
   }));
 

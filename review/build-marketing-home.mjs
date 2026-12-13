@@ -1,9 +1,9 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
-// Generate the Dutch homepage from the approved bilingual mockup.
-// The German homepage has its own layout in seitenkino/index.html.
+// Keep the assets from the approved bilingual mockup reproducible.
+// Both homepages are maintained separately and are never generator outputs.
 // Run with --check to verify the checked-in static outputs without writing files.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://seitenkino.de';
@@ -247,130 +247,9 @@ const additionsCss = `
 }
 `;
 
-const metadata = `
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" data-i18n-href="canonical" href="/">
-<link rel="alternate" hreflang="de" href="${origin}/">
-<link rel="alternate" hreflang="nl" href="${origin}/nl/">
-<link rel="alternate" hreflang="x-default" href="${origin}/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SeitenKino">
-<meta property="og:title" data-i18n-content="title" content="SeitenKino">
-<meta property="og:description" data-i18n-content="description" content="SeitenKino">
-<meta property="og:url" data-i18n-content="canonical" content="/">
-<meta property="og:locale" data-i18n-content="locale" content="de_DE">
-<meta property="og:locale:alternate" data-i18n-content="otherLocale" content="nl_NL">
-<meta property="og:image" content="${origin + portrait}">
-<meta property="og:image:alt" data-i18n-content="faceAlt" content="SeitenKino">
-<link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/marketing-home.css">
-<script type="application/ld+json" id="home-structured-data"></script>
-<script type="module" src="/assets/marketing-home.js"></script>
-`;
-
-const languageLinks = `<a href="/" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="/nl/" data-language="nl" lang="nl" hreflang="nl" aria-label="Nederlands">NL</a>`;
-const contactActions = `
-<details class="entry wish" id="meeting-details">
-  <summary data-i18n="wish"></summary>
-  <label for="contact-wish" data-i18n="wishHint"></label>
-  <input id="contact-wish" name="meetingWish" type="text" maxlength="100" autocomplete="off">
-</details>
-<div class="privacy-row">
-  <input type="checkbox" name="privacyAcknowledged" id="anfrage-datenschutz" data-error="datenschutz-fehler" required>
-  <label for="anfrage-datenschutz" data-i18n-html="privacyText"></label>
-  <p class="error" id="datenschutz-fehler" hidden></p>
-</div>
-<div class="turnstile-widget" id="kontakt-spampruefung"></div>
-<div class="form-actions">
-  <button data-i18n="send" class="cta prepare" type="submit"></button>
-  <button data-i18n="prepare" id="entwurf-vorbereiten" class="quiet mail-fallback" type="button" aria-controls="mailentwurf" aria-expanded="false"></button>
-</div>
-</fieldset>
-<p class="form-status" role="status" id="kontakt-status"></p>
-<p data-i18n-html="noScript" class="contact-alternative" id="kontakt-alternative"></p>
-`;
-
-const footerLinks = `
-<nav class="site-footer-links" data-i18n-aria-label="servicesLabel" aria-label="Leistungen">
-  <a data-i18n="marketingLink" data-i18n-href="marketingPage" href="/marketing/"></a>
-  <a data-i18n="webdesignLink" data-i18n-href="webdesignPage" href="/webdesign/"></a>
-  <a data-i18n="advertisingLink" data-i18n-href="advertisingPage" href="/werbung-inhalte/"></a>
-  <a data-i18n="tradeLink" data-i18n-href="tradePage" href="/website-fuer-handwerker/"></a>
-</nav>
-<div class="site-footer-links">
-  <a data-i18n="legal" data-i18n-href="legalPage" href="/impressum.html"></a>
-  <a data-i18n="privacy" data-i18n-href="privacyPage" href="/datenschutz.html"></a>
-</div>`;
-
-// Only rewrite the well-defined slots in the supplied, self-contained template.
-function replaceSlot(markup, slot, replacement) {
-  if (!markup.match(slot)) throw new Error('Erwarteter Vorlagenbereich fehlt: ' + slot);
-  return markup.replace(slot, () => replacement);
-}
-
-let template = source;
-for (const [slot, replacement] of [
-  [/SeitenKino<i>\.<\/i><\/a>/, '<img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="124" height="41"></a>'],
-  [/<div class="head-actions">/, `<div class="head-actions">
-<details id="compact-menu" class="compact-nav">
-  <summary data-i18n="menu"></summary>
-  <nav data-i18n-aria-label="navLabel" aria-label="Seitennavigation">
-    <a data-i18n="examples" data-i18n-href="tradePage" href="/website-fuer-handwerker/"></a>
-    <a data-i18n="navServices" href="#leistungen"></a>
-    <a data-i18n="navPlans" href="#vorhaben"></a>
-    <a data-i18n="navTogether" href="#zusammenarbeit"></a>
-    <a data-i18n="navContact" href="#kontakt"></a>
-  </nav>
-</details>`],
-  [/<a data-i18n="heroAction"[^>]*>[^<]+<\/a>/, `<div class="hero-links">
-  <a data-i18n="heroAction" class="cta" href="#kontakt"></a>
-  <a data-i18n="examples" class="jump" data-i18n-href="tradePage" href="/website-fuer-handwerker/"></a>
-</div>`],
-  [/<link rel="icon" href="data:,"><style>[\s\S]+?<\/style>/, metadata],
-  [/<script>\s*const translations=[\s\S]+?<\/script>/, ''],
-  [/data:image\/jpeg;base64,[\w+/=]+/, portrait],
-  [/<button type="button" data-language="de"[\s\S]+?<\/button><button type="button" data-language="nl"[\s\S]+?<\/button>/, languageLinks],
-  [/<div class="form-actions">[\s\S]+?<\/noscript>/, contactActions],
-  [/<form class="early-form" id="kontaktformular"/, '<form action="/api/kontakt" method="post" class="early-form" id="kontaktformular"'],
-  [/name="message" required/, 'name="nachricht" required'],
-  [/<p data-i18n="draftTo">[^<]*<\/p>/, '<p data-i18n="draftTo"></p><p data-i18n="mailNote"></p>'],
-  [/(<span data-i18n="footerRegion">[^<]+<\/span>)/, '<span data-i18n="footerRegion"></span>' + footerLinks],
-]) {
-  template = replaceSlot(template, slot, replacement);
-}
-template = template.replaceAll(/aria-describedby="([\w-]+-fehler)"/g, 'data-error="$1"');
-template = template.replace('</fieldset>', '<input type="text" name="website" value="" hidden tabindex="-1" autocomplete="off"></fieldset>');
-template = template.replace(/^<!doctype html>/i, '<!doctype html>\n<!-- Generated by review/build-marketing-home.mjs. -->');
-
-const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const escapeAttribute = text => escapeText(text).replaceAll('"', '&quot;');
 const serializeJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-function render(lang) {
-  const copy = translations[lang];
-  const lookup = key => {
-    if (!Object.hasOwn(copy, key)) throw new Error('Übersetzung fehlt: ' + lang + '/' + key);
-    return copy[key];
-  };
-  return template
-    .replace('<html lang="de">', '<html lang="' + lang + '">')
-    .replace('data-language="' + lang + '"', 'data-language="' + lang + '" aria-current="page"')
-    .replace(/(<([\w-]+)\b[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)[\s\S]*?(<\/\2>)/g,
-      (_full, opening, _tag, key, closing) => opening + lookup(key) + closing)
-    .replace(/(<([\w-]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g,
-      (_full, opening, _tag, key, closing) => opening + escapeText(lookup(key)) + closing)
-    .replace(/<[^<>]+\bdata-i18n-(?:aria-label|alt|content|href)="[^"]+"[^<>]*>/g, tag => {
-      for (const [, attribute, key] of tag.matchAll(/\bdata-i18n-(aria-label|alt|content|href)="([^"]+)"/g)) {
-        tag = tag.replace(new RegExp('(\\s' + attribute + '=")[^"]*"'), (_original, prefix) => prefix + escapeAttribute(lookup(key)) + '"');
-      }
-      return tag;
-    })
-    .replace('id="home-structured-data"></script>', 'id="home-structured-data">' + serializeJson(graphs[lang]) + '</script>');
-}
-
 const output = {
-  'seitenkino/nl/index.html': render('nl'),
   'seitenkino/assets/marketing-home.css': '/* Generated by review/build-marketing-home.mjs. */\n' + productionCss + '\n' + additionsCss,
   'seitenkino/assets/marketing-home-content.js': '/* Generated by review/build-marketing-home.mjs. */\n' +
     'export const translations = ' + serializeJson(translations) + ';\n' +
@@ -378,7 +257,6 @@ const output = {
 };
 
 const check = process.argv.includes('--check');
-if (!check) await mkdir(resolve(root, 'seitenkino/nl'), { recursive: true });
 for (const [file, content] of Object.entries(output)) {
   const target = resolve(root, file);
   if (check) {
@@ -387,4 +265,4 @@ for (const [file, content] of Object.entries(output)) {
     await writeFile(target, content);
   }
 }
-console.log(check ? 'Erzeugte Dateien stimmen mit der Vorlage überein.' : 'Niederländische Startseite und zugehörige Assets erzeugt.');
+console.log(check ? 'Erzeugte Dateien stimmen mit der Vorlage überein.' : 'Assets der bisherigen zweisprachigen Vorlage erzeugt.');

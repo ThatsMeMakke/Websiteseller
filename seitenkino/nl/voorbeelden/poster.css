@@ -1,0 +1,81 @@
+.poster-page {
+  width: min(96%, 700px);
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 40px);
+}
+
+.poster-page h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  margin: 0 0 14px;
+}
+
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.poster-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.poster-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+}
+
+.poster-page figure {
+  margin: 0;
+}
+
+.poster-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poster-page figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@media print {
+  html, body {
+    background: white;
+  }
+
+  .poster-page {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .poster-page h1,
+  .poster-actions,
+  .poster-page figcaption {
+    display: none;
+  }
+
+  .poster-page img {
+    width: auto;
+    max-width: 100%;
+    max-height: 280mm;
+    margin: auto;
+    break-inside: avoid;
+  }
+}

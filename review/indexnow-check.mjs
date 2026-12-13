@@ -16,6 +16,8 @@ const expectedUrls = [
   '/nl/webdesign/',
   '/nl/reclame-content/',
   '/nl/website-voor-vakbedrijven/',
+  '/ueber-uns/',
+  '/nl/over-ons/',
 ].map((path) => origin + path);
 
 function sitemap(...urls) {
@@ -35,10 +37,10 @@ function mockFetch(...responses) {
   };
 }
 
-test('Standardlauf liest die zehn öffentlichen DE/NL-URLs und stellt keine Netzwerkanfrage', async () => {
+test('Standardlauf liest die zwölf öffentlichen DE/NL-URLs und stellt keine Netzwerkanfrage', async () => {
   const { calls, fetchImpl } = mockFetch();
   const result = await runIndexNow({ fetchImpl });
-  assert.deepEqual(result.urlList, expectedUrls);
+  assert.deepEqual([...result.urlList].sort(), [...expectedUrls].sort());
   assert.equal(result.status, null);
   assert.match(result.message, /Trockenlauf/);
   assert.deepEqual(calls, []);
@@ -103,7 +105,7 @@ test('Fehlerhafte, umgeleitete oder fehlende Live-Schlüsseldatei verhindert den
   }
 });
 
-test('Nach der Schlüsselprüfung geht genau ein POST mit zehn eindeutigen URLs raus', async () => {
+test('Nach der Schlüsselprüfung geht genau ein POST mit zwölf eindeutigen URLs raus', async () => {
   const { calls, fetchImpl } = mockFetch(
     new Response(key),
     new Response(null, { status: 200 }),

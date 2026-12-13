@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Metaalbouw · Staal, geen bureaubaan · SeitenKino</title>
+<meta name="description" content="Een campagnevoorbeeld voor metaalbedrijven. Bekijk de korte film, vacatureposter en sollicitatiepagina.">
+<link rel="canonical" href="https://seitenkino.de/nl/voorbeelden/metallbau/">
+<link rel="icon" href="/favicon.svg?v=1">
+<link rel="stylesheet" href="/beispiele/metallbau/metallbau.css">
+<link rel="stylesheet" href="/beispiele/ziele.css">
+<link rel="stylesheet" href="/nl/voorbeelden/contact.css">
+<script src="/nl/voorbeelden/doelen.js" defer></script>
+<script type="module" src="/assets/marketing-home.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/nl/"><img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="806" height="269"></a><a href="#kontakt">Contact ↗</a></header>
+<main>
+<section class="cinema"><div class="copy">
+  <div class="path"><a href="/nl/#beispiele">Voorbeelden</a> / Fictief campagnevoorbeeld</div>
+  <h1>Staal, geen <br><em>bureaubaan.</em></h1>
+  <p>Hoe trek je vakmensen naar je werkplaats? Laat zien wat ze bij jou kunnen maken.</p>
+  <a class="cta" href="#kontakt">Project bespreken ↗</a>
+  </div>
+  <video id="intro" controls playsinline muted loop preload="none" poster="assets/film-klein.webp" aria-label="Vacaturefilm voor metaalbewerkers" src="assets/spot.mp4">
+    <track kind="captions" src="assets/ondertitels.vtt" srclang="nl" label="Nederlands" default>
+  </video>
+</section>
+<section class="band">
+  <div><h2>Van film naar sollicitatie</h2><p>De poster sluit aan op de film. Op de sollicitatiepagina volstaan naam en telefoonnummer voor een eerste gesprek.</p></div>
+  <a href="poster/">Vacatureposter bekijken en afdrukken <span>↗</span></a>
+  <a href="assets/seite.webp" data-open="seite">Sollicitatiepagina <span>↗</span></a>
+</section>
+<section id="kontakt">
+<div><h2>Jouw bedrijf <em>in beeld.</em></h2><p>Wat wil je laten zien? Vertel kort wat je van plan bent. We reageren per e-mail.</p></div>
+<form id="kontaktformular" method="post" action="/api/kontakt" data-contact-only data-contact-source="trade" data-contact-topic="Voorbeeldproject Metaalbouw">
+<fieldset id="anfrage-felder" disabled>
+<div id="anfrage">
+<label>Je naam<input autocomplete="name" name="name" required maxlength="100" data-error="naam-fout"><small class="form-error" id="naam-fout" hidden></small></label>
+<label>E-mailadres<input type="email" autocomplete="email" name="email" required maxlength="254" data-error="email-fout"><small class="form-error" id="email-fout" hidden></small></label>
+<label class="wide">Je bericht<textarea name="nachricht" rows="2" required maxlength="1600" placeholder="We willen graag …" data-error="bericht-fout"></textarea><small class="form-error" id="bericht-fout" hidden></small></label>
+<label class="wide consent"><input type="checkbox" required name="privacyAcknowledged" data-error="privacy-fout"><span>Ik heb de <a target="_blank" rel="noopener" href="/nl/privacy/#contactformulier">privacyverklaring over contact opnemen</a> gelezen.</span></label>
+<p class="wide form-error" id="privacy-fout" hidden></p>
+<input type="text" name="website" value="" hidden tabindex="-1" autocomplete="off">
+<div class="wide" id="kontakt-spampruefung"></div>
+<button class="cta" id="direct" type="submit">Bericht versturen ↗</button>
+<button type="button" class="draft-button" id="entwurf-vorbereiten" aria-controls="mailentwurf" aria-expanded="false">Conceptmail maken</button>
+</div>
+</fieldset>
+<p id="kontakt-status" role="status"></p>
+<div id="mailentwurf" hidden tabindex="-1">
+<label>Je conceptmail<textarea id="entwurf-inhalt" rows="5" readonly></textarea></label>
+<a id="entwurf-oeffnen" href="mailto:Info@SeitenKino.de">Open je e-mailprogramma ↗</a>
+</div>
+<p id="kontakt-alternative"><a href="mailto:Info@SeitenKino.de">Mail naar Info@SeitenKino.de ↗</a></p>
+</form>
+</section>
+<div class="journey"><section class="brief" id="ziel">
+  <div>
+    <div class="meta">Jouw bedrijf</div>
+    <h2>Wat wil je<br><em>bereiken?</em></h2>
+    <nav aria-label="Kies je doel"><a href="#projekt" aria-current="true">Meer aanvragen krijgen<small>Laat zien hoe jullie balustrades en trappen ontwerpen en maken. Bij de projectfoto kunnen geïnteresseerden vragen of je ze terugbelt over hun plannen.</small></a>
+<a href="#plakat" aria-current="false">Lokaal personeel werven<small>Bij de werkplaats bereik je met een poster mensen uit de buurt. Via een QR-code kunnen zij meteen naar de sollicitatiepagina.</small></a>
+<a href="#seite" aria-current="false">Leerlingen aantrekken<small>Wie leert mij het vak? Stel je praktijkbegeleiders voor en nodig leerlingen uit voor een meeloopdag. Op de voorbeeldpagina kun je daar een aparte ingang voor toevoegen.</small></a>
+<a href="#film" aria-current="false">Vakmensen vinden<small>Geef vakmensen in een korte film een kijkje in jullie werk. Via de link bij de video kunnen ze direct solliciteren.</small></a></nav>
+<a class="skip" href="#abschluss">Naar de aanvraag ↓</a>
+  </div>
+  <div class="preview" aria-label="Campagnevoorbeelden">
+    <article id="projekt">
+      <a href="/beispiele/metallbau/assets/28852847.webp" data-open="projekt"><img src="/beispiele/metallbau/assets/28852847.webp" loading="lazy" decoding="async" alt="Laswerk aan een stalen frame">Werkplaatsfoto vergroten <span>↗</span></a>
+    </article>
+    <article id="seite">
+      <a href="assets/seite.webp" data-open="seite"><img src="assets/seite.webp" width="1800" height="1160" loading="lazy" decoding="async" alt="Voorbeeld van een sollicitatiepagina voor metaalbouwers">Sollicitatiepagina vergroten <span>↗</span></a>
+    </article>
+    <article id="plakat">
+      <a href="assets/plakat.webp" data-open="plakat"><img src="assets/plakat-klein.webp" width="640" height="800" loading="lazy" decoding="async" alt="Metaalbewerker met een laskap op de vacatureposter">Vacatureposter vergroten <span>↗</span></a>
+    </article>
+    <article id="film">
+      <a href="assets/spot.mp4" data-open="film"><img src="assets/film-klein.webp" width="480" height="853" loading="lazy" decoding="async" alt="Vonken in de werkplaats">Korte film afspelen <span>▶</span></a>
+    </article>
+  </div>
+</section>
+</div><section class="contact" id="abschluss"><div><div class="meta">Bocholt · Nederlands en Duits</div>
+<h2>Wie wil je bereiken?</h2>
+<p>Dit is een fictief voorbeeld. We maken websites, posters en korte films voor allerlei vakbedrijven.</p>
+<p id="question">Wil je nieuwe klanten bereiken, vakmensen vinden of leerlingen enthousiast maken voor jouw vak?</p></div>
+<div><a class="cta" href="#kontakt">Project bespreken ↗</a><a id="email" href="mailto:Info@SeitenKino.de?subject=Projectbespreking%20SeitenKino">Info@SeitenKino.de</a></div></section>
+</main>
+<footer><a href="/nl/#beispiele">← Alle campagnevoorbeelden</a><a href="/nl/website-voor-vakbedrijven/#voorbeelden">Websites voor vakbedrijven</a><a href="/beispiele/metallbau/" lang="de" hreflang="de" data-confirm-language>Deutsch</a><a href="/nl/colofon/">Colofon</a><a href="/nl/privacy/">Privacyverklaring</a></footer>
+<dialog aria-label="Campagnevoorbeeld">
+  <button type="button" aria-label="Sluiten">×</button>
+  <a hidden target="_blank" rel="noopener" aria-label="Afbeelding op ware grootte openen"><img src="assets/seite.webp" loading="lazy" alt="Voorbeeld van een sollicitatiepagina voor metaalbouwers"></a>
+  <video hidden controls playsinline muted preload="none" aria-label="Vacaturefilm voor metaalbewerkers">
+    <track kind="captions" src="assets/ondertitels.vtt" srclang="nl" label="Nederlands" default>
+  </video>
+</dialog>
+</body></html>

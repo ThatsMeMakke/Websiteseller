@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
@@ -37,6 +39,7 @@ const ready = response({ ready: true, sitekey: 'test-sitekey' });
 
 function setup({
   href = 'https://seitenkino.test/',
+  contactOnly = false,
   configure = () => ready,
   load = (script, window, turnstile) => { window.turnstile = turnstile; window.seitenKinoTurnstileReady(); },
   challenge = options => options.callback('mock-token'),
@@ -64,6 +67,7 @@ function setup({
   const status = node();
   const widget = node();
   const form = node({
+    dataset: contactOnly ? { contactOnly: '' } : {},
     elements: fields,
     querySelector() { return submit; },
     reset() {
@@ -148,26 +152,108 @@ function setup({
   };
 }
 
-test('Geprüfte Vorlage erzeugt zwei vollständige HTML-Seiten und lokale Assets', async () => {
+test('Builder erzeugt lokale Assets ohne die eigenständigen DE- und NL-Startseiten zu überschreiben', async (context) => {
   const builder = new URL('./build-marketing-home.mjs', import.meta.url);
   execFileSync(process.execPath, [fileURLToPath(builder), '--check']);
+  const project = await mkdtemp(join(tmpdir(), 'seitenkino-home-builder-'));
+  context.after(() => rm(project, { recursive: true, force: true }));
+  const inputs = [
+    'review/build-marketing-home.mjs',
+    'designstudien/seitenkino-02-marketing-de-nl-2026-12-06/SeitenKino_02_Marketing_DE_NL.html',
+    'seitenkino/assets/fonts/HankenGrotesk.woff2',
+    'seitenkino/assets/ki-gesicht-20261130.jpg',
+  ];
+  for (const input of inputs) {
+    const target = join(project, input);
+    await mkdir(dirname(target), { recursive: true });
+    await copyFile(fileURLToPath(new URL('../' + input, import.meta.url)), target);
+  }
+  const homepages = [
+    ['seitenkino/index.html', '<!doctype html><html lang="de"><title>DE bleibt</title>'],
+    ['seitenkino/nl/index.html', '<!doctype html><html lang="nl"><title>NL blijft</title>'],
+  ];
+  for (const [file, contents] of homepages) {
+    const target = join(project, file);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, contents);
+  }
+  const fixtureBuilder = join(project, 'review/build-marketing-home.mjs');
+  execFileSync(process.execPath, [fixtureBuilder]);
+  execFileSync(process.execPath, [fixtureBuilder, '--check']);
+  for (const [file, contents] of homepages) {
+    assert.equal(await readFile(join(project, file), 'utf8'), contents, file);
+  }
+  assert.match(await readFile(join(project, 'seitenkino/assets/marketing-home-content.js'), 'utf8'), /export const translations\b/);
+});
+
+test('Eigenständige Startseiten haben SEO-Angaben, lokale Assets und bedienbare Kontaktformulare', async () => {
   const pages = [
-    { lang: 'de', file: 'index.html', route: '/', alternative: '/nl/', privacy: '/datenschutz.html#kontaktformular' },
-    { lang: 'nl', file: 'nl/index.html', route: '/nl/', alternative: '/', privacy: '/nl/privacy/#contactformulier' },
+    { lang: 'de', file: 'index.html', alternative: '/nl/', alternateLang: 'nl', privacy: '/datenschutz.html#kontaktformular', formId: 'anfrage' },
+    { lang: 'nl', file: 'nl/index.html', alternative: '/', alternateLang: 'de', privacy: '/nl/privacy/#contactformulier', formId: 'kontaktformular' },
   ];
   for (const page of pages) {
     const html = await readFile(new URL('../seitenkino/' + page.file, import.meta.url), 'utf8');
     assert.ok(html.includes('<html lang="' + page.lang + '">'));
-    assert.ok(html.includes('href="https://seitenkino.de' + page.route + '"'));
-    assert.ok(html.includes('href="https://seitenkino.de' + page.alternative + '"'));
     assert.ok(html.includes('hreflang="x-default" href="https://seitenkino.de/"'));
     assert.ok(html.includes('href="' + page.privacy + '"'));
-    assert.match(html, /<input type="checkbox" name="privacyAcknowledged"[^>]+ required>/);
-    assert.doesNotMatch(html, /<input type="checkbox"[^>]*\bchecked\b/);
-    assert.ok(html.includes(translations[page.lang].contactTitle));
-    assert.ok(html.includes(translations[page.lang].faq5Body));
+    assert.match(html, /<meta\b(?=[^>]*\bname="description")(?=[^>]*\bcontent="[^"]+")[^>]*>/);
+    assert.match(html, /<link\b[^>]*\bhref="\/start\/layout\.css(?:\?[^"]*)?"/);
+    assert.match(html, /<img\b[^>]*\bsrc="\/assets\/logo-v1-(?:Hell|Dunkel)\.svg"/);
+    const contact = html.match(new RegExp('<form\\b(?=[^>]*\\bid="' + page.formId + '")[\\s\\S]*?<\\/form>'))?.[0];
+    assert.ok(contact, page.lang + ' Kontaktformular');
+    assert.match(contact, /<form\b[^>]*\baction="\/api\/kontakt"/);
+    const privacy = contact.match(/<input\b(?=[^>]*\bname="privacyAcknowledged")(?=[^>]*\btype="checkbox")[^>]*>/)?.[0];
+    assert.ok(privacy, page.lang + ' Datenschutzhinweis');
+    assert.match(privacy, /\srequired(?=\s|>|=)/);
+    assert.doesNotMatch(privacy, /\schecked(?=\s|>|=)/);
+    assert.match(contact, /<textarea\b(?=[^>]*\bname="nachricht")(?=[^>]*\srequired(?=\s|>|=))[^>]*>/);
+    const languageLink = [...html.matchAll(/<a\b[^>]*>/g)].find(([tag]) => (
+      tag.includes('href="' + page.alternative + '"') && tag.includes('lang="' + page.alternateLang + '"')
+    ));
+    assert.ok(languageLink, page.lang + ' Sprachwechsel');
+    assert.doesNotMatch(languageLink[0], /\bdata-language\b/);
+    if (page.lang === 'nl') {
+      assert.match(contact, /<form\b[^>]*\sdata-contact-only(?=\s|>|=)/);
+      assert.match(html, /<script\b[^>]*\bsrc="\/assets\/marketing-home\.js(?:\?[^"]*)?"/);
+      assert.doesNotMatch(html, /\bid="invite"/);
+    } else {
+      assert.match(html, /\bid="invite"/);
+    }
     assert.doesNotMatch(html, /data:(?:font|image)\/|<style>|<script>/);
   }
+});
+
+test('Alle NL-Kontaktformulare haben die vom Kontaktmodul verwendeten Elemente', async () => {
+  const pages = ['nl', ...['metallbau', 'gartenbau', 'bauunternehmer'].map(name => 'nl/voorbeelden/' + name)];
+  const requiredIds = ['kontaktformular', 'anfrage-felder', 'kontakt-status', 'kontakt-spampruefung',
+    'entwurf-vorbereiten', 'mailentwurf', 'entwurf-inhalt', 'entwurf-oeffnen', 'kontakt-alternative'];
+  for (const page of pages) {
+    const html = await readFile(new URL('../seitenkino/' + page + '/index.html', import.meta.url), 'utf8');
+    const contact = html.match(/<form\b[^>]*\bid="kontaktformular"[\s\S]*?<\/form>/)?.[0];
+    assert.ok(contact, page);
+    const ids = [...contact.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    for (const id of requiredIds) assert.equal(ids.filter(value => value === id).length, 1, page + ': ' + id);
+    for (const [, id] of contact.matchAll(/\sdata-error="([^"]+)"/g)) assert.ok(ids.includes(id), page + ': ' + id);
+    assert.match(contact, /<textarea\b[^>]*\bid="entwurf-inhalt"[^>]*\breadonly\b/);
+  }
+});
+
+test('NL-Kontaktmodus bewahrt HTML und Sprachroute und sendet simuliert auf Niederländisch', async () => {
+  const app = setup({ href: 'https://seitenkino.test/nl/?bron=voorbeeld#kontakt', contactOnly: true });
+  await advance();
+  await app.switchLanguage(0);
+  assert.equal(app.headline.textContent, '');
+  assert.deepEqual(app.historyCalls, []);
+  assert.equal(app.location.href, 'https://seitenkino.test/nl/?bron=voorbeeld#kontakt');
+  await app.submitForm();
+  assert.equal(app.renderOptions[0].language, 'nl');
+  const [submitted] = app.requests.filter((request) => request.method === 'POST');
+  assert.ok(submitted);
+  const payload = JSON.parse(submitted.body);
+  assert.equal(payload.language, 'nl');
+  assert.equal(payload.privacyAcknowledged, true);
+  assert.equal(payload.nachricht, 'Bericht\nmet tekst');
+  assert.equal(app.status.textContent, translations.nl.delivered);
 });
 
 test('Konfigurationsstatus lädt beim Start, Pflichtfelder blockieren die Spam-Prüfung', async () => {

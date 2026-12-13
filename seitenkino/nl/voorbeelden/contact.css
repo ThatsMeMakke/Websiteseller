@@ -1,0 +1,52 @@
+#anfrage-felder {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+#kontaktformular [hidden] {
+  display: none;
+}
+
+#kontakt-spampruefung:empty,
+#kontakt-status:empty {
+  display: none;
+}
+
+#kontakt-status,
+#mailentwurf {
+  margin-top: 16px;
+}
+
+#mailentwurf a,
+#kontakt-alternative a,
+.draft-button {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.draft-button {
+  border: 0;
+  background: none;
+  padding: 12px 4px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-error,
+#kontakt-status[data-state="error"] {
+  color: #ffb6a4;
+}
+
+.form-error {
+  margin-top: 4px;
+  font-size: .9rem;
+}
+
+[aria-invalid="true"] {
+  outline: 2px solid #ffb6a4;
+  outline-offset: 1px;
+}

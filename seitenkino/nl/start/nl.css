@@ -1,0 +1,17 @@
+.hero h1{font-size:min(6.6vw,120px)}
+.hero .regio{margin-top:-.6em;font-size:clamp(16px,1.1vw,20px)}
+.nl-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#anfrage-felder{display:block}
+#kontakt #anfrage p{margin:5px 0 0}
+#kontakt #anfrage .nl-error:empty,#kontakt-spampruefung:empty{display:none}
+#kontakt #anfrage #kontakt-status{margin:0}
+#anfrage .nl-error,#kontakt-status[data-state=error]{color:#ffb6ae}
+#anfrage [aria-invalid=true]{outline:2px solid #ffb6ae;outline-offset:3px}
+#anfrage #meeting-details{margin:0}
+#anfrage #mailentwurf{border-top:1px solid #77808c;padding-top:16px}
+#anfrage #mailentwurf button{min-height:44px;padding-inline:12px}
+#anfrage #entwurf-vorbereiten{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.nl-skip{position:absolute;z-index:3;top:8px;left:8px;padding:.65rem 1rem;background:var(--cream)}
+.nl-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+@media(max-width:760px){.hero h1{font-size:clamp(34px,10.6vw,69px)}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}

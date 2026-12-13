@@ -13,10 +13,21 @@ test('The homepage offer catalogue and metadata agree with marketing and website
   const business=graph.find(x=>x['@type']==='LocalBusiness');
   assert.deepEqual(business.hasOfferCatalog.itemListElement.map(x=>x.itemOffered.url),['https://seitenkino.de/marketing/','https://seitenkino.de/webdesign/','https://seitenkino.de/werbung-inhalte/']);
   assert.doesNotMatch(JSON.stringify(graph),/Excel|Büroautomatisierung|KI-Beratung/);
-  assert.match(html,/<title[^>]*>[^<]*Marketing/);
+  assert.match(html,/<title[^>]*>[^<]*Websites[^<]*Werbung[^<]*Bocholt/i);
   assert.match(html,/<textarea\b[^>]*name="nachricht"[^>]*required/);
   assert.match(html,/<input\b[^>]*name="privacyAcknowledged"[^>]*required/);
   assert.doesNotMatch(html,/<option>[^<]*(?:Excel|KI-Beratung)/);
+});
+test('NL-Suchangaben behalten den Grenzregionbezug und das Einsatzgebiet des Handwerkerangebots', () => {
+  const homepage = read('nl/index.html');
+  assert.match(homepage, /<title[^>]*>[^<]*Websites[^<]*reclame[^<]*vakbedrijven[^<]*Bocholt/i);
+  assert.match(homepage, /<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="[^"]*Duits-Nederlandse grensregio[^"]*"/i);
+  const tradePage = read('nl/website-voor-vakbedrijven/index.html');
+  assert.match(tradePage, /<title[^>]*>[^<]*vakbedrijven[^<]*Duitsland/i);
+  const structuredData = tradePage.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
+  assert.ok(structuredData, 'Strukturierte Daten zum Angebot');
+  const service = JSON.parse(structuredData[1])['@graph'].find((node) => node['@type'] === 'Service');
+  assert.equal(service?.areaServed?.name, 'Duitsland');
 });
 test('Retired offer pages remain crawlable noindex notices without Service claims',()=>{
   const sitemap=read('sitemap.xml'),robots=read('robots.txt');

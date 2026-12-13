@@ -4,7 +4,7 @@ Statische Website in `seitenkino/`. Den Direktversand des Kontaktformulars über
 
 ## Lokal ansehen und prüfen
 
-Die Startseite auf `/` wird direkt in `seitenkino/index.html` gepflegt. Die niederländische Startseite auf `/nl/` und ihre Assets werden aus der freigegebenen Vorlage `designstudien/seitenkino-02-marketing-de-nl-2026-12-06/SeitenKino_02_Marketing_DE_NL.html` und den Ergänzungen im Generator erzeugt. Cloudflare liefert die eingecheckten Dateien ohne Buildschritt aus.
+Die Startseiten auf `/` und `/nl/` werden direkt in `seitenkino/index.html` und `seitenkino/nl/index.html` gepflegt. Der Generator reproduziert die gemeinsamen Assets der früheren zweisprachigen Vorlage, einschließlich der Kontaktübersetzungen. Er schreibt keine Startseite. Cloudflare liefert die eingecheckten Dateien ohne Buildschritt aus.
 
 ```sh
 node review/build-marketing-home.mjs
@@ -17,18 +17,18 @@ Die Vorschau startet mit Node.js aus dem Repository.
 node review/release-preview.mjs
 ```
 
-Die Vorschau läuft unter [127.0.0.1:8821](http://127.0.0.1:8821/). Der lokale Formularendpunkt simuliert eine nicht verfügbare Versandkonfiguration. Der E-Mail-Entwurf lässt sich dort ohne Versand prüfen.
+Die Vorschau läuft unter [127.0.0.1:8821](http://127.0.0.1:8821/). Die [NL-Fassung](http://127.0.0.1:8821/nl/) öffnet die lokalisierten Filme, Poster und Beispielseiten. Der lokale Formularendpunkt simuliert eine nicht verfügbare Versandkonfiguration. Der E-Mail-Entwurf lässt sich dort ohne Versand prüfen.
 
 ```sh
 node --test review/release-content-check.mjs review/indexnow-check.mjs review/marketing-positioning-check.mjs review/marketing-home-check.mjs review/contact-api-check.mjs review/seitenkino-contact-check.mjs
 git diff --check
 ```
 
-Die Prüfungen decken lokale Links und Ressourcen, Sprache und Canonicals, strukturierte Daten, Sitemap/IndexNow sowie Formular und API mit simulierten Turnstile-/Brevo-Antworten ab. Die lokale Vorschau versendet keine Nachrichten. Die neue Startseite sendet direkt nach Spamprüfung und nicht vorangekreuzter Lesebestätigung zum Datenschutz; der E-Mail-Entwurf bleibt eine separate Alternative. Formulareingaben bleiben beim Sprachwechsel im Dokument, ohne Browser-Speicherung oder Übertragung in der URL.
+Die Prüfungen decken lokale Links und Ressourcen, Sprache und Canonicals, strukturierte Daten, Sitemap/IndexNow sowie Formular und API mit simulierten Turnstile-/Brevo-Antworten ab. Die lokale Vorschau versendet keine Nachrichten. Die NL-Startseite sendet direkt nach Spamprüfung und Lesebestätigung zum Datenschutz. Der E-Mail-Entwurf bleibt eine separate Alternative. Die Sprachfassungen haben eigene URLs. Beim Wechsel aus dem begonnenen NL-Formular fragt die Seite vor einem möglichen Verlust der Eingabe nach.
 
 ## Lokale Auffindbarkeit
 
-Der aktuelle Arbeitsstand steht in [SEO.md](SEO.md). Seit der Nutzerentscheidung vom 06.12.2026 stehen Marketing, Werbung und Websites im Mittelpunkt. Die Sitemap enthält zehn vollständige Haupt-/Leistungsseiten in Deutsch und Niederländisch, mit wechselseitigen Sprachverweisen. Die früheren Büro-/KI-Seiten bleiben als noindex-Hinweise auf das geänderte Angebot erreichbar und werden nicht mehr beworben. Historische Suchmessungen sind keine neue Messung für die Neuausrichtung.
+Der aktuelle Arbeitsstand steht in [SEO.md](SEO.md). Seit der Nutzerentscheidung vom 06.12.2026 stehen Marketing, Werbung und Websites im Mittelpunkt. Die Sitemap enthält zehn zweisprachig verknüpfte Haupt- und Leistungsseiten und zwei Unternehmensseiten. Die fiktiven Beispielkampagnen und die früheren Büro-/KI-Seiten sind mit `noindex` erreichbar. Historische Suchmessungen sind keine neue Messung für die Neuausrichtung.
 
 ```sh
 node review/submit-indexnow.mjs

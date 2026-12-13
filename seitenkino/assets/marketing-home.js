@@ -9,6 +9,7 @@ const draftButton = document.getElementById('entwurf-vorbereiten');
 const preview = document.getElementById('mailentwurf');
 const draft = document.getElementById('entwurf-inhalt');
 const mailLink = document.getElementById('entwurf-oeffnen');
+const copyDraft = document.getElementById('entwurf-kopieren');
 const { name: person, email, nachricht, privacyAcknowledged: privacy, website } = form.elements;
 const fieldErrors = new Map([
   [person, 'errorName'],
@@ -20,8 +21,12 @@ const fieldErrors = new Map([
 const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const routes = { de: '/', nl: '/nl/' };
 const languages = [...document.querySelectorAll('[data-language]')];
+const contactOnly = form.dataset?.contactOnly !== undefined;
+const topicFields = Array.from(form.querySelectorAll?.('input[name="thema"]') || []);
+const selectedTopics = () => topicFields.filter(field => field.checked).map(field => field.value);
 // Only a service category leaves the page. Never forward a URL, query or fragment.
 const originCategory = (() => {
+  if (form.dataset?.contactSource === 'trade') return 'trade';
   const sources = new Map([
     ['/website-fuer-handwerker/', 'trade'], ['/nl/website-voor-vakbedrijven/', 'trade'],
     ['/webdesign/', 'webdesign'], ['/nl/webdesign/', 'webdesign'],
@@ -71,6 +76,10 @@ let configuration;
 let readyRequest;
 
 const t = key => translations[locale][key];
+function messageWithTopics() {
+  const topics = [form.dataset?.contactTopic, ...selectedTopics()].filter(Boolean);
+  return topics.length ? 'Interesse: ' + topics.join(', ') + '\n\n' + nachricht.value.trim() : nachricht.value.trim();
+}
 
 function setStatus(key = '', state = '') {
   statusKey = key;
@@ -121,7 +130,7 @@ function closeDraft() {
 }
 
 function updateDraft() {
-  const body = [t('mailGreeting'), '', nachricht.value.trim(),
+  const body = [t('mailGreeting'), '', messageWithTopics(),
     ...(meetingWish() ? ['', (locale === 'nl' ? 'Voorkeursmoment: ' : 'Terminwunsch: ') + meetingWish()] : []),
     '', person.value.trim(), email.value.trim()].join('\n');
   const subject = encodeURIComponent(t('mailSubject'));
@@ -255,7 +264,7 @@ async function verifyVisitor(sitekey) {
   }
 }
 
-const snapshot = () => [person.value, email.value, nachricht.value, privacy.checked, website.value, meetingWish(), form.elements.meetingWish?.value];
+const snapshot = () => [person.value, email.value, nachricht.value, privacy.checked, website.value, meetingWish(), form.elements.meetingWish?.value, ...topicFields.map(field => field.checked)];
 
 async function send(event) {
   event.preventDefault();
@@ -289,7 +298,7 @@ async function send(event) {
     const data = {
       name: person.value.trim(),
       email: email.value.trim(),
-      nachricht: nachricht.value.trim(),
+      nachricht: messageWithTopics(),
       website: website.value,
       privacyAcknowledged: privacy.checked,
       formVersion: 'marketing-home-v1',
@@ -342,19 +351,30 @@ async function send(event) {
   }
 }
 
-for (const link of languages) {
+if (!contactOnly) {
+  for (const link of languages) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      changeLanguage(link.dataset.language, 'pushState');
+    });
+  }
+  window.addEventListener('popstate', applyLocation);
+  applyLocation();
+}
+
+for (const link of document.querySelectorAll('[data-confirm-language]')) {
   link.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    changeLanguage(link.dataset.language, 'pushState');
+    const hasInput = [person, email, nachricht, form.elements.meetingWish].some(field => field?.value.trim())
+      || privacy.checked || topicFields.some(field => field.checked !== field.defaultChecked);
+    if (hasInput && !window.confirm('Wil je van taal wisselen? Je ingevulde gegevens gaan dan verloren.')) event.preventDefault();
   });
 }
-window.addEventListener('popstate', applyLocation);
-applyLocation();
 
 form.addEventListener('submit', send);
 form.addEventListener('input', ({ target }) => {
-  if (target === form.elements.meetingWish && !preview.hidden) updateDraft();
+  if ((target === form.elements.meetingWish || topicFields.includes(target)) && !preview.hidden) updateDraft();
   if (!fieldErrors.has(target)) return;
   if (target.getAttribute('aria-invalid') && !checkField(target)) showFieldError(target, '');
   if (!preview.hidden) {
@@ -368,6 +388,16 @@ draftButton.addEventListener('click', () => {
   preview.hidden = false;
   draftButton.setAttribute('aria-expanded', 'true');
   preview.focus();
+});
+copyDraft?.addEventListener('click', async () => {
+  const copyStatus = document.getElementById('entwurf-status');
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    copyStatus.textContent = 'Tekst gekopieerd.';
+  } catch {
+    draft.select();
+    copyStatus.textContent = 'De tekst is geselecteerd. Je kunt deze nu kopiëren.';
+  }
 });
 
 form.noValidate = true;
