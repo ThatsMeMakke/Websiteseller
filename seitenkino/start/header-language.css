@@ -7,13 +7,34 @@
 
 .header-language {
   display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
   align-items: center;
-  justify-content: center;
-  border: 1px solid currentColor;
+  padding: 2px;
+  border: 1px solid #11141670;
+  border-radius: 999px;
   font-size: 15px;
   line-height: 1;
+}
+
+.header-language > * {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.header-language [aria-current] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.header-language a:hover {
+  background: #11141612;
+  text-decoration: none;
+}
+
+.header-language a:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (max-width: 760px) {
@@ -21,12 +42,16 @@
 }
 
 @media (max-width: 480px) {
+  #oben { padding-inline: 12px; gap: 8px; }
+  #oben > .logo img { width: min(104px, 24vw); }
   .header-actions .short { display: inline; }
   .header-actions .long { display: none; }
+  .header-actions a.btn { padding-inline: 8px; }
 }
 
-@media (max-width: 359px) {
-  header:has(.header-actions) > .logo img { width: min(100px, 26vw); }
-  .header-actions { gap: 4px; }
-  .header-actions a.btn { padding-inline: 8px; }
+@media (max-width: 380px) {
+  #oben { display: grid; grid-template-columns: 1fr auto; padding-block: 8px; }
+  #oben > .logo img { width: 100px; }
+  #oben > #toggle { grid-area: 1 / 2; }
+  .header-actions { grid-area: 2 / 1 / auto / -1; margin-left: 0; }
 }
