@@ -134,7 +134,12 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
   assert.ok(includesId(privacy, 'kontaktformular'));
   assert.ok(handwerk.has('/#kontakt'));
   assert.ok(references(pages.get('/404.html')).has('/#kontakt'));
-  assert.match(pages.get('/website-fuer-handwerker/'), /ab 1\.499 €[\s\S]*129 € im Monat/);
+  for (const route of ['/', '/nl/', '/website-fuer-handwerker/', '/nl/website-voor-vakbedrijven/']) {
+    const html = pages.get(route);
+    assert.match(html, route.startsWith('/nl/') ? /vanaf € 499[\s\S]*pakket en omvang/i : /ab 499 €[\s\S]*je nach Paket und Umfang/i);
+    assert.doesNotMatch(html, /(?:\b(?:1\.?499|129|799)\s*€|€\s*(?:1\.?499|129|799)\b)/);
+    if (route.includes('website-')) assert.match(html, /"price"\s*:\s*"499"/);
+  }
 
   for (const route of [...legacyExamples, ...examples]) {
     assert.ok([...handwerk].some((link) => new URL(link, origin + '/website-fuer-handwerker/').pathname === route));
