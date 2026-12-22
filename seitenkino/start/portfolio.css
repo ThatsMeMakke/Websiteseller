@@ -1,0 +1,19 @@
+#beispiele .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.25vw,25px)}
+#beispiele .tiles a{aspect-ratio:.81;min-width:0;padding:clamp(13px,1.2vw,24px);gap:6px;align-items:flex-end}
+#beispiele .tiles a:after{background:linear-gradient(180deg,transparent 36%,rgba(9,12,17,.15) 52%,rgba(9,12,17,.94) 100%)}
+#beispiele .tiles strong{font-size:clamp(22px,2.1vw,43px);line-height:1.13}
+#beispiele .tiles strong small{display:block;font:800 clamp(10px,.82vw,15px)/1.3 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:#ffe4d5}
+#beispiele .tiles span{flex:none;font-size:clamp(16px,1.35vw,25px);width:1.65em;height:1.65em}
+#beispiele .tiles a[data-case="2"] img{object-position:67% 50%}
+#beispiele .tiles a[data-case="3"] img{object-position:60% 48%}
+#beispiele .tiles a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+#campaign .trades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:0 12px}
+#campaign .trades button{min-height:44px}
+@media(min-width:1450px){#campaign .trades{display:flex;gap:1.3vw}}
+@media(max-width:1040px){#beispiele .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#beispiele .tiles a{aspect-ratio:1.28;padding:18px}#beispiele .tiles strong{font-size:clamp(23px,3.8vw,40px)}}
+@media(max-width:600px){#beispiele .tiles{grid-template-columns:1fr;gap:16px}#beispiele .tiles a{aspect-ratio:1.5}#beispiele .tiles strong{font-size:clamp(27px,7vw,39px)}#beispiele .tiles span{font-size:23px}#beispiele .tiles a[data-case="2"] img{object-position:center 55%}}
+@media(max-width:374px){#beispiele .tiles a{padding:14px}#campaign .trades{gap:0 4px}}
+
+#leistungen .detailLink{display:inline-flex;align-items:center;gap:.55em;font-weight:750;color:#ff9968;margin:-.35em 0 1.15em;text-decoration:underline;text-underline-offset:.25em;min-height:36px}
+#leistungen .detailLink:hover{color:white}
+@media(min-width:1041px){#beispiele .tiles a[data-case="3"] img{object-position:88% 50%}}

@@ -1,0 +1,21 @@
+.contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+.contact-page .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .35rem;
+  color: #ff985d;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.contact-page #anfrage [type="submit"]:disabled,
+.contact-page #anfrage-felder:disabled {
+  display: none;
+}
+
+.contact-page .contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.contact-links li{max-width:100%}.contactMain #anfrage>button{margin-top:0}.contactMain #anfrage>.wide{grid-column:1/-1}.contact-page .sendPanel .btn{grid-column:auto}.contact-page .contactMain .contact-links a{font-size:clamp(16px,1.35vw,23px);font-weight:700;color:#ffb18e} @media(max-width:700px){.contactMain{padding-top:96px}.contactMain h1{font-size:clamp(46px,11vw,70px)}.contactMain .sendPanel{margin-top:28px}.contactMain #anfrage>button{grid-column:1/-1!important}}

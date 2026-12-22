@@ -6,6 +6,22 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { onRequest as streamSpot } from '../seitenkino/functions/kino/assets/ufo.mp4/index.js';
+
+async function serveSpot(url, request, response) {
+  const ASSETS = { async fetch(asset) {
+    const path = new URL(asset.url).pathname;
+    if (!/^\/kino\/assets\/ufo-2212-[0-4]\.part$/.test(path)) return new Response(null, {status:404});
+    const bytes = await readFile(resolve(site,'.'+path));
+    const range = byteRange(asset.headers.get('Range'),bytes.length);
+    return range ? new Response(bytes.subarray(range.start,range.end+1),{status:206}) : new Response(bytes);
+  }};
+  const result = await streamSpot({request:new Request(url,{method:request.method,headers:request.headers}),env:{ASSETS}});
+  response.writeHead(result.status,Object.fromEntries(result.headers));
+  if (result.body) await pipeline(result.body,response);
+  else response.end();
+}
+
 const { values } = parseArgs({
   options: {
     port: { type: 'string', default: '8821' },
@@ -110,6 +126,7 @@ createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   try {
     const url = new URL(request.url, origin);
+    if (url.pathname === '/kino/assets/ufo.mp4') return await serveSpot(url,request,response);
     if (url.pathname === '/api/kontakt') return await handleContact(request, response);
     if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405, { Allow: 'GET, HEAD' }).end();
 

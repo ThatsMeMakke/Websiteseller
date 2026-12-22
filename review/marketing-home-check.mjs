@@ -215,7 +215,8 @@ test('Eigenständige Startseiten haben SEO-Angaben, lokale Assets und bedienbare
     if (page.lang === 'nl') {
       assert.match(contact, /<form\b[^>]*\sdata-contact-only(?=\s|>|=)/);
       assert.match(html, /<script\b[^>]*\bsrc="\/assets\/marketing-home\.js(?:\?[^"]*)?"/);
-      assert.doesNotMatch(html, /\bid="invite"/);
+      assert.match(html, /\bid="invite"/);
+      assert.match(html, /2 testbedrijven gezocht/i);
     } else {
       assert.match(html, /\bid="invite"/);
     }
@@ -224,7 +225,7 @@ test('Eigenständige Startseiten haben SEO-Angaben, lokale Assets und bedienbare
 });
 
 test('Alle NL-Kontaktformulare haben die vom Kontaktmodul verwendeten Elemente', async () => {
-  const pages = ['nl', ...['metallbau', 'gartenbau', 'bauunternehmer'].map(name => 'nl/voorbeelden/' + name)];
+  const pages = ['nl','nl/voorbeelden/metallbau','kino/nl/contact'];
   const requiredIds = ['kontaktformular', 'anfrage-felder', 'kontakt-status', 'kontakt-spampruefung',
     'entwurf-vorbereiten', 'mailentwurf', 'entwurf-inhalt', 'entwurf-oeffnen', 'kontakt-alternative'];
   for (const page of pages) {

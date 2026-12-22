@@ -22,8 +22,8 @@
 <script type="application/ld+json" id="home-structured-data">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://seitenkino.de/#firma","name":"SeitenKino","alternateName":"SeitenKino by MaJeMiLu Design","url":"https://seitenkino.de/","email":"Info@SeitenKino.de","telephone":"+491723041218","description":"SeitenKino maakt websites, reclamebeelden, korte video’s en campagnes voor vakbedrijven en andere kleine bedrijven in de Duits-Nederlandse grensregio.","image":"https://seitenkino.de/assets/ki-gesicht-20261130.jpg","address":{"@type":"PostalAddress","streetAddress":"Am Wielbach 5A","addressLocality":"Bocholt","postalCode":"46399","addressCountry":"DE"},"areaServed":[{"@type":"City","name":"Bocholt"},{"@type":"City","name":"Rhede"},{"@type":"AdministrativeArea","name":"Kreis Borken"},{"@type":"Country","name":"Niederlande"}],"sameAs":["https://www.google.com/maps?cid=831647719686395348"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Diensten","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://seitenkino.de/marketing/#leistung","name":"Marketing en campagnes","url":"https://seitenkino.de/nl/marketing/"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://seitenkino.de/webdesign/#leistung","name":"Webdesign en websitebeheer","url":"https://seitenkino.de/nl/webdesign/"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://seitenkino.de/werbung-inhalte/#leistung","name":"Reclamebeelden, video’s en content","url":"https://seitenkino.de/nl/reclame-content/"}}]}},{"@type":"WebSite","@id":"https://seitenkino.de/#website","url":"https://seitenkino.de/","name":"SeitenKino","inLanguage":["de-DE","nl-NL"],"publisher":{"@id":"https://seitenkino.de/#firma"}},{"@type":"WebPage","@id":"https://seitenkino.de/nl/#webpage","url":"https://seitenkino.de/nl/","name":"Websites en reclame voor vakbedrijven | SeitenKino Bocholt","description":"SeitenKino maakt websites, reclamebeelden, korte video’s en campagnes voor vakbedrijven en andere kleine bedrijven in de Duits-Nederlandse grensregio.","inLanguage":"nl-NL","isPartOf":{"@id":"https://seitenkino.de/#website"},"about":{"@id":"https://seitenkino.de/#firma"}}]}</script>
 <script type="module" src="/assets/marketing-home.js"></script>
 
-<script type="module" src="/nl/start/home.js"></script>
-</head>
+<script type="module" src="/nl/start/home.js?v=20261222"></script>
+<link rel="stylesheet" href="/start/portfolio.css?v=20261222"><script defer src="/start/portfolio.js?v=20261222"></script></head>
 <body>
 <a class="nl-skip" href="#inhalt">Naar de inhoud</a>
 <span id="anfang" aria-hidden="true"></span><header id="oben">
@@ -37,7 +37,7 @@
 </div>
 </div>
 <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><b></b><b></b></button>
-</header>
+</header><aside id="invite" hidden aria-labelledby="invite-title"><h2 id="invite-title">2 testbedrijven gezocht.</h2><p>We bieden twee vakbedrijven speciale voorwaarden in ruil voor een eerlijke referentie.</p><a href="#kontakt">Meedoen als testbedrijf ↗</a><button type="button" aria-label="Sluiten">×</button></aside>
 <main tabindex="-1" id="inhalt">
 <section class="hero">
 <video id="werk" muted playsinline loop preload="none" poster="/start/werk.webp" aria-hidden="true" data-src="/start/werk.mp4"></video>
@@ -52,31 +52,25 @@
 </section>
 <span id="vorhaben" aria-hidden="true"></span><span id="kampagnen" aria-hidden="true"></span>
 <section id="beispiele">
-<div class="intro"><h2>Zo kan jouw bedrijf<br>zich presenteren.</h2><p>In deze drie voorbeeldprojecten laten we zien hoe film, poster en website elkaar versterken. Kies een branche en ontdek de campagne.</p></div>
-<div class="tiles">
-<a href="/nl/voorbeelden/metallbau/"><img loading="lazy" decoding="async" src="/start/metall.webp" alt="Laswerk aan een stalen frame"><strong>Metaalbouw</strong><span>↗</span></a>
-<a href="/nl/voorbeelden/gartenbau/"><img loading="lazy" decoding="async" src="/start/garten.webp" alt="Hovenier bezig met aanplanten"><strong>Hoveniers</strong><span>↗</span></a>
-<a href="/nl/voorbeelden/bauunternehmer/"><img loading="lazy" decoding="async" src="/start/bau.webp" alt="Bouwteam in het avondlicht"><strong>Bouwbedrijven</strong><span>↗</span></a>
-</div>
+<div class="intro"><h2>Zo kan jouw bedrijf<br>zich presenteren.</h2><p>Vier voorbeelden om zelf te verkennen. Bekijk de demo’s voor vakbedrijven en de filmische versie van onze eigen website.</p></div><div class="tiles"><a href="/nl/voorbeelden/metallbau/" data-case="1"><img loading="lazy" decoding="async" src="/start/metall.webp" alt="Laswerk aan een stalen frame"><strong>Metaalbouw</strong><span aria-hidden="true">↗</span></a>
+<a href="/kino/nl/" data-case="2"><img loading="lazy" decoding="async" src="/kino/assets/city.webp" alt="Een avondrit door de verlichte stad"><strong><small>Alternatieve website</small>SeitenKino</strong><span aria-hidden="true">↗</span></a>
+<a href="/nl/voorbeelden/installatie/" data-case="3"><img loading="lazy" decoding="async" src="/start/installateur-kupfer.webp" alt="Met een steeksleutel wordt een messing koppeling op een koperen verwarmingsbuis vastgezet"><strong>Installateur</strong><span aria-hidden="true">↗</span></a>
+<a href="/nl/voorbeelden/bauunternehmer/" data-case="4"><img loading="lazy" decoding="async" src="/kino/assets/haus-4.webp" alt="Houten huis aan het meer"><strong>Bouwbedrijf</strong><span aria-hidden="true">↗</span></a></div>
 </section>
 <span id="auftritt" aria-hidden="true"></span><span id="angebot" aria-hidden="true"></span>
 <section id="leistungen">
 <div><h2>Is jouw bedrijf verder dan <em>je website?</em></h2>
 <p>Je besteedt aandacht aan elk detail van je werk. Wij zorgen dat dit ook online zichtbaar is.</p>
-<details open><summary>Websites die aanvragen opleveren</summary><p>We laten aan de hand van afgeronde projecten zien wat je doet. Klanten zien waar je werkt en hoe ze een offerte kunnen aanvragen.</p></details>
-<details><summary>Reclamefilms en posters</summary><p>Van een korte Instagram-video tot een poster op het bouwhek: dezelfde uitstraling komt terug. Een link of QR-code leidt direct naar het juiste aanbod.</p></details>
-<details><summary>Social media en betaalde advertenties</summary><p>We maken berichten voor je kanalen en advertenties voor mensen in jouw regio. Jij bepaalt of je adverteert en hoeveel budget je eraan besteedt.</p></details>
+<details open><summary>Websites die aanvragen opleveren</summary><p>We laten aan de hand van afgeronde projecten zien wat je doet. Klanten zien waar je werkt en hoe ze een offerte kunnen aanvragen.</p><a class="detailLink" href="/nl/webdesign/">Webdesign en beheer <span aria-hidden="true">↗</span></a></details>
+<details><summary>Reclamefilms en posters</summary><p>Van een korte Instagram-video tot een poster op het bouwhek: dezelfde uitstraling komt terug. Een link of QR-code leidt direct naar het juiste aanbod.</p><a class="detailLink" href="/nl/reclame-content/">Reclamefilms en content <span aria-hidden="true">↗</span></a></details>
+<details><summary>Social media en betaalde advertenties</summary><p>We maken berichten voor je kanalen en advertenties voor mensen in jouw regio. Jij bepaalt of je adverteert en hoeveel budget je eraan besteedt.</p><a class="detailLink" href="/nl/marketing/">Marketing en campagnes <span aria-hidden="true">↗</span></a></details>
 <details><summary>Vakmensen en leerlingen vinden</summary><p>Ervaren vakmensen willen het werk en het team zien. Leerlingen willen weten wie hen begeleidt. Voor beide groepen maken we solliciteren eenvoudig.</p></details>
 </div>
 <div id="stage">
 <figure><video muted playsinline preload="none" id="wandel" poster="/nl/start/heute.webp" data-src="/nl/start/wandel.mp4" aria-label="Van een oude beeldbuis naar een moderne website op computer en smartphone"></video>
 <div class="bar" hidden><button aria-label="Verandering afspelen">▶</button><button>Toen</button><input type="range" min="0" max="105" value="105" aria-label="Verandering doorlopen"><button>Nu</button></div></figure>
 <div id="campaign" hidden>
-<div class="trades" role="group" aria-label="Kies een branche">
-<button type="button" aria-pressed="true" data-trade="metallbau">Metaalbouw</button>
-<button type="button" aria-pressed="false" data-trade="gartenbau">Hoveniers</button>
-<button type="button" aria-pressed="false" data-trade="bauunternehmer">Bouwbedrijven</button>
-</div>
+<div class="trades" role="group" aria-label="Kies een voorbeeld"><button type="button" aria-pressed="true" data-trade="metallbau" data-url="/nl/voorbeelden/metallbau/">Metaalbouw</button><button type="button" aria-pressed="false" data-trade="kino" data-url="/kino/nl/">SeitenKino</button><button type="button" aria-pressed="false" data-trade="installation" data-url="/nl/voorbeelden/installatie/">Installateur</button><button type="button" aria-pressed="false" data-trade="bauunternehmer" data-url="/nl/voorbeelden/bauunternehmer/">Bouwbedrijf</button></div>
 <video id="spot" hidden controls playsinline preload="none"><track kind="captions" srclang="nl" label="Nederlands" default></video>
 <button type="button" id="enlarge" hidden><img alt=""><span></span></button>
 <div class="mediaLinks"><button type="button" id="poster">Bekijk poster ↗</button><a id="example" href="/nl/voorbeelden/metallbau/">Bekijk het voorbeeldproject ↗</a></div>
@@ -101,7 +95,7 @@
 <div><label for="anfrage-mail">Je e-mailadres</label><input id="anfrage-mail" type="email" name="email" autocomplete="email" required maxlength="254" data-error="mail-fehler"><p id="mail-fehler" class="nl-error" hidden></p></div>
 <fieldset><legend>Waar heb je interesse in? (optioneel)</legend>
 <label><input name="thema" type="checkbox" value="Vrijblijvend kennismaken" checked>Vrijblijvend kennismaken</label>
-<label><input name="thema" type="checkbox" value="Website">Website</label>
+<label><input id="pilot" name="thema" type="checkbox" value="Meedoen als testbedrijf">Meedoen als testbedrijf</label><label><input name="thema" type="checkbox" value="Website">Website</label>
 <label><input name="thema" type="checkbox" value="Social media">Social media</label>
 <label><input name="thema" type="checkbox" value="Betaalde advertenties">Betaalde advertenties</label>
 <label><input name="thema" type="checkbox" value="Film en poster">Film en poster</label>

@@ -128,6 +128,7 @@ function showCampaign() {
   if (campaign.hidden) return;
 
   scene.pause();
+  if(window.skShow(trade,service))return;
   example.href = projectRoute();
   const isFilm = service === 1;
   film.hidden = poster.hidden = !isFilm;
@@ -174,6 +175,7 @@ reducedMotion.addEventListener('change', () => {
 function enlarge(event) {
   film.pause();
   zoomTrigger = event.currentTarget;
+  if(window.skZoom(trade,service))return;
   const image = zoom.querySelector('img');
   image.src = mediaRoute(service === 3 ? 'seite.webp' : 'plakat.webp');
   image.alt = mediaLabel() + ' voor ' + trade.textContent;

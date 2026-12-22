@@ -7,9 +7,8 @@ import { fileURLToPath } from 'node:url';
 const site = fileURLToPath(new URL('../seitenkino/', import.meta.url));
 const origin = 'https://seitenkino.de';
 const legacyExamples = ['/beispiele/kfz-werkstatt/', '/beispiele/dachdecker/'];
-const campaigns = ['metallbau', 'gartenbau', 'bauunternehmer'];
-const examples = campaigns.map((trade) => '/beispiele/' + trade + '/');
-const dutchExamples = campaigns.map((trade) => '/nl/voorbeelden/' + trade + '/');
+const examples = ['/beispiele/metallbau/', '/kino/', '/beispiele/installation/', '/beispiele/bauunternehmer/'];
+const dutchExamples = ['/nl/voorbeelden/metallbau/', '/kino/nl/', '/nl/voorbeelden/installatie/', '/nl/voorbeelden/bauunternehmer/'];
 const servicePages = [
   '/marketing/',
   '/webdesign/',
@@ -24,6 +23,7 @@ const languagePairs = [
   ['/webdesign/', '/nl/webdesign/'],
   ['/werbung-inhalte/', '/nl/reclame-content/'],
   ['/website-fuer-handwerker/', '/nl/website-voor-vakbedrijven/'],
+  ['/ueber-uns/', '/nl/over-ons/'],
   ['/impressum.html', '/nl/colofon/'],
   ['/datenschutz.html', '/nl/privacy/'],
 ];
@@ -109,7 +109,7 @@ function checkReference(route, reference) {
   const target = new URL(reference, origin + route);
   if (target.origin !== origin) return;
 
-  const file = localFile(target.pathname);
+  const file = localFile(target.pathname === '/kino/assets/ufo.mp4' ? '/functions/kino/assets/ufo.mp4/index.js' : target.pathname);
   assert.ok(statSync(file, { throwIfNoEntry: false })?.isFile(), route + ' → ' + reference + ' fehlt');
   if (target.hash && file.endsWith('.html')) {
     const html = pages.get(target.pathname) ?? readFileSync(file, 'utf8');
@@ -141,7 +141,7 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
     if (route.includes('website-')) assert.match(html, /"price"\s*:\s*"499"/);
   }
 
-  for (const route of [...legacyExamples, ...examples]) {
+  for (const route of examples) {
     assert.ok([...handwerk].some((link) => new URL(link, origin + '/website-fuer-handwerker/').pathname === route));
   }
   for (const route of legacyExamples) {
@@ -149,7 +149,7 @@ test('Startseite, Kontakt, Leistungsangebote und Beispielseiten sind verknüpft'
   }
   for (const route of examples) {
     assert.ok(anchorUrls('/').some((link) => link.origin === origin && link.pathname === route), 'DE-Startseite → ' + route);
-    assert.ok(anchorUrls(route).some((link) => link.href === origin + '/#beispiele'), route + ' verlinkt die DE-Beispiele');
+    assert.ok(anchorUrls(route).some(link=>link.href === origin + (route === '/kino/' ? '/' : '/#beispiele')), route + ' hat einen Rückweg zur Hauptseite');
   }
 
   for (const route of ['/impressum.html', '/datenschutz.html']) {
@@ -166,10 +166,10 @@ test('NL-Startseite, Kampagnen, Über-uns und Kontakt sind miteinander verknüpf
   }
   const tradeLinks = anchorUrls('/nl/website-voor-vakbedrijven/');
   for (const route of [...dutchExamples, '/nl/over-ons/']) {
-    assert.match(pages.get(route), /<html\b[^>]*\blang="nl"/, route + ' Sprache');
-    assert.ok(anchorUrls(route).some((link) => link.href === origin + '/nl/#kontakt' || (
-      link.href === origin + route + '#kontakt' && includesId(pages.get(route), 'kontakt')
-    )), route + ' hat einen nutzbaren NL-Kontaktweg');
+    const demoDE=route==='/nl/voorbeelden/installatie/';
+    assert.match(pages.get(route),demoDE?/<html\b[^>]*\blang="de"/:/<html\b[^>]*\blang="nl"/,route+' Sprache');
+    const target=route.endsWith('/bauunternehmer/')?'contact':'kontakt';
+    assert.ok(anchorUrls(route).some(link=>link.href===origin+'/nl/#kontakt' || link.href===origin+'/kino/nl/contact/' || (link.href===origin+route+'#'+target&&includesId(pages.get(route),target))),route+' Kontaktweg');
   }
   for (const route of dutchExamples) {
     assert.ok(tradeLinks.some((link) => link.origin === origin && link.pathname === route), 'NL-Angebot → ' + route);
@@ -296,5 +296,24 @@ test('DE/NL-Sprachfassungen haben vollständige, wechselseitige Sprachverweise u
       assert.equal(alternate.get('x-default'), origin + de, route + ' fallback');
     }
     assert.notEqual(pages.get(de).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1], pages.get(nl).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1], nl + ' enthält übersetzte Inhalte');
+  }
+});
+
+test('Vier Kacheln in der freigegebenen Reihenfolge, zwei Demos mit Kontaktvorauswahl, Direktlinks und Indexierung',()=>{
+  for(const [route,items] of [['/',examples],['/nl/',dutchExamples]]){
+    const landing=pages.get(route);
+    const tiles=[...landing.matchAll(/<a href="([^"]+)" data-case="(\d)"/g)].map(m=>m[1]);
+    assert.deepEqual(tiles,items);
+    assert.deepEqual([...landing.matchAll(/class="detailLink" href="([^"]+)"/g)].map(m=>m[1]),route==='/'?['/webdesign/','/werbung-inhalte/','/marketing/']:['/nl/webdesign/','/nl/reclame-content/','/nl/marketing/']);
+    const web=pages.get(route+'webdesign/');
+    for(const n of [0,2])assert.ok(web.includes(items[n]+'?von=webdesign'));
+    assert.ok(web.includes(route+'?thema=website#kontakt'));
+    for(const url of items){
+      assert.match(pages.get(url),/name="robots" content="noindex, follow"/);
+      assert.doesNotMatch(pages.get(url),/href="[^"]*gartenbau/);
+    }
+    const cinema=pages.get(items[1]);assert.ok(cinema.includes('2 '+(route==='/'?'Testbetriebe gesucht':'testbedrijven gezocht')));
+    assert.match(cinema,/499/);
+    assert.match(cinema,/const examplePaths=\[/);
   }
 });

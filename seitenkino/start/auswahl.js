@@ -21,6 +21,7 @@
     find('#campaign').hidden = website;
     if (website) return;
     find('#wandel').pause();
+    if (window.skShow(choice,active))return;
     const name = choice.textContent;
     const project = '/beispiele/' + choice.dataset.trade + '/';
     const base = project + 'assets/';
@@ -65,6 +66,7 @@
   }).observe(stage);
   picture.onclick = poster.onclick = () => {
     film.pause();
+    if(window.skZoom(choice,active))return;
     const url = '/beispiele/' + choice.dataset.trade + '/assets/' + (active === 3 ? 'seite' : 'plakat') + '.webp';
     dialog.querySelector('a').href = dialog.querySelector('img').src = url;
     dialog.querySelector('img').alt = (active === 3 ? 'Bewerbungsseite ' : 'Plakat ') + choice.textContent;

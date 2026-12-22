@@ -1,0 +1,15 @@
+.skProof{margin-block:clamp(32px,5vw,72px);scroll-margin-top:100px}
+.skProof .skWorks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,25px);margin:24px 0}
+.skProof .skWorks>a{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none;background:#8882;border:1px solid #8886;border-radius:12px;overflow:hidden}
+.skProof .skWorks>a:focus-visible{outline:3px solid #e98357;outline-offset:3px}
+.skProof .skWorks img{width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;display:block}
+.skProof .skWorks>a>div{display:flex;flex-direction:column;flex:1;padding:clamp(16px,2vw,24px)}
+.skProof .skWorks small{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+.skProof .skWorks h3{margin:8px 0;font-size:clamp(24px,2.1vw,32px);line-height:1.18}
+.skProof .skWorks p,.skProof .proof-contact p{font-size:17px;line-height:1.55;margin:6px 0 22px}
+.skProof .skWorks strong{margin-top:auto;color:var(--accent,#ff906a);font-size:16px;line-height:1.5}
+.skProof .skWorks a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.skProof .proof-contact{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.skProof .proof-contact p{flex:1 1 270px;margin:0}
+.skProof .proof-contact .button{margin:0}
+@media(max-width:640px){.skProof .skWorks{grid-template-columns:1fr}}

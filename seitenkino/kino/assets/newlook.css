@@ -1,0 +1,63 @@
+
+#openingCopy .slogan{top:80.8%;width:95%;gap:6px;line-height:1.04}
+#openingCopy .slogan strong{display:block;color:#fffcf4;letter-spacing:-.043em;font-size:clamp(25px,min(3.2vw,4.2svh),64px);font-weight:700;text-shadow:0 2px 6px #10050a,0 1px 30px #12060d,0 4px 26px #20110c}
+#openingCopy .slogan span{display:block;font:500 clamp(13px,min(1.35vw,1.96svh),24px)/1.4 Body,sans-serif;letter-spacing:0;color:#fff4e7;text-shadow:0 1px 9px #08070c,0 1px 5px #08070c}
+#cinema #enter{left:50%;top:92%;transform:translate(-50%,-50%);white-space:nowrap}
+#openingCopy .edition{display:none}
+#cinema #openingCopy .slogan{pointer-events:none}
+#openingCopy #track-light{bottom:-5px}
+#start #main-title{font-size:min(5.8vw,10svh);line-height:.96}
+#start #landing .statement>p{max-width:42ch}
+#leistungen details{overflow-anchor:none}
+#leistungen details>div{height:auto;max-height:none;transition:none}
+#leistungen details[open] > div{display:block}
+#leistungen details .networks,.networks{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center;margin:15px 0 0;font:700 15px/1.5 Body,sans-serif}
+.networks a{display:inline-flex;align-items:center;gap:8px;color:#fff0d4;text-decoration:none;min-height:44px}
+.networks svg{width:20px;height:20px;fill:currentColor}
+.networks a:hover{color:#ff9158}
+#cutFX,#cutFX>div,#cutFX:after{position:absolute;inset:0;pointer-events:none}
+#cutFX{opacity:0;overflow:hidden;z-index:1}
+#sparkBand{inset:-28% -40%!important;background:linear-gradient(90deg,transparent 4%,#1b11137a 10%,#090a11 18%,#252331 23%,#04060a 27%,#0e111c 66%,#252834 72%,#151421 77%,#39272a 82%,#10141c00 95%);filter:blur(4px)}
+#weldLight{background:radial-gradient(ellipse 32% 1.5% at 53% 54%,#fff5ceab,transparent),radial-gradient(ellipse at 53% 54%,#ffd1a3b8 0%,#ff7b32ad 5%,#f7501729 27%,transparent 55%);mix-blend-mode:screen;will-change:transform}
+#cutFX:after{content:'';opacity:var(--arc,0);background:repeating-linear-gradient(165deg,transparent 0 19px,#ffae4d21 20px,transparent 21px 70px);mask-image:radial-gradient(ellipse at 53% 54%,black 4%,transparent 58%)}
+.adReel{background:radial-gradient(ellipse 63% 90% at 88% 55%,#422126 0%,transparent 85%),#0e0b12;color:#fff8e9;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:7%;padding:clamp(66px,7vw,138px) max(7vw,(100vw - 1410px)/2);scroll-margin-top:78px;isolation:isolate;position:relative;overflow:hidden}
+.adReel h2,.adReelCopy>p,.adReelCopy>.networks{margin-left:0}
+.adReel .adReelCopy h2{color:#fff8e9;font:700 clamp(62px,7.3vw,142px)/.93 Screen,sans-serif;text-transform:uppercase;letter-spacing:-.029em;text-wrap:initial;transform:skewX(-7deg);transform-origin:bottom left;margin:24px 0 28px -.11em}
+.adReel h2 b{display:block;width:fit-content;padding:0 .06em .08em 0;max-width:100%;background:linear-gradient(112deg,#ffb447 3%,#ff4a26 52%,#ff2362);background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:700}
+.adReel .adReelCopy>p{font:500 clamp(16px,1.32vw,23px)/1.6 Body,Arial,sans-serif;max-width:45ch;color:#f5e8e4;margin-bottom:24px}
+.adReel .adlabel{display:flex;align-items:center;gap:12px;font:500 clamp(10px,.95vw,16px)/1.4 TC,monospace;text-transform:uppercase;letter-spacing:.11em;color:#ffcdaf}
+.adReel .adlabel:before{content:'';width:35px;height:2px;background:#ff5324}
+.adReel .reelStage{position:relative;justify-self:center;width:min(100%,40svh,444px);aspect-ratio:9/16;background:#110d16;border:1px solid #fff3;box-shadow:0 32px 64px #0f050996;border-radius:13px;overflow:hidden}
+.adReel video{display:block;width:100%;height:100%;object-fit:contain}
+.adReel .networks{margin-top:19px;color:#fff8e9}
+.adReel a.cta{display:inline-flex;border-radius:5px;background:linear-gradient(120deg,#d92814,#f53c26 55%,#d51c42);color:white;font:700 15px/1.5 Body,sans-serif;gap:21px;padding:14px 23px;text-decoration:none;align-items:center}
+.adReel a.cta:hover{filter:brightness(1.12)}
+#agentur footer{flex-wrap:wrap;row-gap:12px}
+#agentur .agency-paths{gap:10px 24px}
+@media(orientation:portrait){
+ #openingCopy .slogan{top:71%;gap:9px}
+ #openingCopy .slogan strong{font-size:clamp(22px,6.6vw,48px)}
+ #openingCopy .slogan span{font-size:clamp(13px,3.8vw,22px)}
+ #cinema #enter{top:84%}
+ #start .leadBlock #landing #main-title{font-size:min(12.4vw,7.2svh)}
+}
+@media(max-height:605px) and (orientation:landscape){
+ #openingCopy .slogan{top:79.7%;gap:2px}
+ #openingCopy .slogan strong{font-size:4.7svh}
+ #openingCopy .slogan span{font-size:3.4svh}
+ #cinema #enter{top:92%;min-height:28px}
+}
+@media(max-width:720px),(orientation:portrait){
+ .adReel{grid-template-columns:minmax(0,1fr);gap:30px;padding:70px 7vw}
+ .adReel .adReelCopy h2{font-size:clamp(48px,12vw,92px);margin-top:18px;margin-bottom:18px}
+ .adReel .reelStage{width:min(100%,42svh,392px)}
+ .adReel .adReelCopy>p{font-size:16px;margin-bottom:20px}
+ .adReel a.cta{font-size:14px;gap:12px}
+ #agentur footer{gap:14px;font-size:11px}
+ #agentur footer>span{width:100%;margin:0}
+}
+@media(prefers-reduced-motion:reduce){#cutFX,#embers{display:none!important}}
+
+
+#footage #machine,#footage #machine img,#footage #trail{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}#footage #machine{opacity:0}#footage #trail{mix-blend-mode:screen}#footage .cityframe{overflow:hidden}#cutFX{contain:paint}
+#footage.using-film #machine,#footage.using-film #trail{visibility:hidden}#footage:not(.using-film) #film{opacity:0!important}#footage.using-film #film{visibility:visible}#openingCopy .slogan span{font-weight:700;letter-spacing:-.01em}

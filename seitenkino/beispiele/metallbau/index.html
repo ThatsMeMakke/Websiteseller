@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+
 <title>Metallbauer · Stahl statt Schreibtisch · SeitenKino</title>
 <meta name="description" content="Ein Kampagnenentwurf für Metallbauer. Sieh dir den Kurzfilm, das Werbeplakat und die Bewerbungsseite an.">
 <link rel="icon" href="/favicon.svg?v=1">
@@ -11,12 +11,12 @@
 <link rel="stylesheet" href="../ziele.css">
 <script src="../ziele.js" defer></script>
 <script type="module" src="/start/kontakt.js"></script>
-</head>
+<meta name="robots" content="noindex, follow"></head>
 <body>
 <header><a class="brand" href="/"><img src="/assets/logo-v1-Dunkel.svg" alt="SeitenKino" width="806" height="269"></a><a href="#kontakt">Kontakt ↗</a></header>
 <main>
 <section class="cinema"><div class="copy">
-  <div class="path"><a href="/#beispiele">Beispiele</a> / Kampagnenentwurf Metallbau</div>
+  <div class="path"><a data-portfolio href="/#beispiele">Beispiele</a> / Demo · Metallbau</div>
   <h1>Stahl statt<br><em>Schreibtisch.</em></h1>
   <p>Wie holst du Fachkräfte in deine Werkstatt? Zeig ihnen, was sie bei dir bauen.</p>
   <a class="cta" href="#kontakt">Projekt anfragen ↗</a>
@@ -70,10 +70,10 @@
 <p id="question">Möchtest du neue Kunden gewinnen, Fachkräfte finden oder Azubis für deinen Betrieb begeistern?</p></div>
 <div><a class="cta" href="#kontakt">Projekt anfragen ↗</a><a id="email" href="mailto:Info@SeitenKino.de?subject=Projektanfrage%20SeitenKino">Info@SeitenKino.de</a></div></section>
 </main>
-<footer><a href="/#beispiele">← Alle Handwerksbeispiele</a><a href="/nl/website-voor-vakbedrijven/#voorbeelden" lang="nl">Voorbeelden voor vakbedrijven</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<footer><a data-portfolio href="/#beispiele">← Alle Handwerksbeispiele</a><a href="/nl/website-voor-vakbedrijven/#voorbeelden" lang="nl">Voorbeelden voor vakbedrijven</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <dialog aria-label="Kampagnenbeispiel">
   <button type="button" aria-label="Schließen">×</button>
   <a hidden target="_blank" rel="noopener" aria-label="Bild in voller Auflösung öffnen"><img src="assets/seite.webp" loading="lazy" alt="Bewerbungsseite für Metallbauer"></a>
   <video hidden controls playsinline preload="none" aria-label="Stahl statt Schreibtisch. Metallbauer gesucht. Bewirb dich mit deinem Namen und deiner Nummer."></video>
 </dialog>
-</body></html>
+<script>(()=>{if(new URLSearchParams(location.search).get('von')==='kino'){document.querySelectorAll('a[data-portfolio]').forEach(a=>a.href='/kino/?motiv=1#beispiele')}})()</script><script>(()=>{const via=new URLSearchParams(location.search).get('von');if(via==='webdesign'||via==='kinoweb')for(const el of document.querySelectorAll('a[data-portfolio]'))el.href=(via==='kinoweb'?'/kino/':'/')+'webdesign/#arbeitsproben'})()</script></body></html>

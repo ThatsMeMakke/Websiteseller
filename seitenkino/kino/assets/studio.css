@@ -1,0 +1,98 @@
+#start .leadBlock #landing #main-title{font-size:min(5.65vw,10.3svh);line-height:.96;margin:.31em 0;letter-spacing:-.025em}
+#start .leadBlock #landing #main-title b{font-size:1em}
+#start .leadBlock #landing .eyebrow{font-size:clamp(10px,.87vw,17px);letter-spacing:.045em}
+#landing .benefits{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,max-content);gap:.66em 1.65em;margin:1.55em 0 .45em;font-size:clamp(13px,1.14vw,23px);line-height:1.45;letter-spacing:-.02em}
+#landing .benefits li{display:flex;align-items:center;gap:.56em}
+#landing .benefits li:before{display:block;content:'';background:#ff6845;width:.42em;height:.42em;border-radius:100%;box-shadow:0 0 .65em #ff4d3466}
+#landing .lead-actions{margin-top:clamp(21px,4.4svh,70px)}
+#leistungen,#preise{padding:clamp(72px,8.5vw,166px) var(--gut);min-height:0;align-items:start}
+#leistungen .display,#preise .display,.signature .display,.inbox .display{font-size:clamp(44px,6.1vw,122px);line-height:.96;margin:.32em 0 0}
+#leistungen .copyblock,#preise .copyblock{position:sticky;top:calc(var(--nav) + 35px)}
+#leistungen .list details>div,#preise .list details>div{padding-bottom:1.4em}
+#leistungen .list details>div p,#preise .list details>div p{line-height:1.5;max-width:43ch;margin:0 0 .4em}
+#leistungen .list summary,#preise .list summary{font-size:clamp(18px,1.85vw,38px);line-height:1.23;padding-block:1.05em;gap:.8em}
+#leistungen .list a,#preise .copyblock a,.signature a{font-size:clamp(14px,1.07vw,19px);margin-top:.65em}
+#preise .copyblock p{margin:1em 0 .4em}
+#preise{background:#f9f2e7;color:#20151a;--line:#24152235;--soft:#453539}
+#preise summary,#preise details>div,#preise summary small{color:#2c1a21}
+#preise summary:hover,#preise summary:focus-visible,#preise details[open] summary,#preise a:hover{color:#a12718}
+#preise .display b{color:#c33221;background:none;-webkit-text-fill-color:currentColor}
+#preise .under{border-color:currentColor}
+#preise .eyebrow{color:#58352e}
+#preise .eyebrow em{background:#c33221}
+#preise :focus-visible{outline-color:#a12718}
+.inbox,.signature{padding:clamp(76px,8vw,156px) var(--gut);display:grid;grid-template-columns:41% 48%;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden}
+.inbox{background:#100c13;gap:6%}
+.inbox:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f0b13f5 4%,#120c14de 36%,#2d131775 80%),linear-gradient(0deg,#100b12ad,transparent 55%,#0e0b12),url(van.webp) 50% 56%/cover;z-index:-1}
+.inbox p,.signature p{font-size:clamp(16px,1.35vw,22px);line-height:1.55;max-width:43ch}
+.mailIntro p{margin:1.5em 0}
+#routes{margin:1.5em 0 0}
+#routes button{font-size:clamp(17px,1.58vw,28px);line-height:1.4;padding:.7em}
+#routes button.active{color:#fff}
+#routes button.active:before{background:#c33123}
+#sampleMail{padding:clamp(26px,3vw,72px);border:1px solid #fff3;border-radius:9px;background:linear-gradient(115deg,#231923f5,#140f19ee);box-shadow:0 20px 70px #08030547;min-height:24em;display:flex;flex-direction:column;justify-content:center}
+#sampleMail .ink{font:clamp(11px,.88vw,16px)/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffaf88;display:flex;justify-content:space-between}
+#sampleMail blockquote{margin:.75em 0;font-weight:700;font-size:clamp(19px,1.75vw,32px);line-height:1.36;letter-spacing:-.028em}
+#sampleMail .route{display:flex;align-items:center;gap:.75em;font-size:clamp(13px,1.14vw,22px);margin:.45em 0 1.6em;padding-bottom:1.6em;border-bottom:1px solid #fff2}
+#sampleMail .route span{color:#ff7357}
+#sampleMail p{margin-top:.6em;color:#e3d8d1}
+.signature{grid-template-columns:49% 42%;background:#130e16}
+.signature .display{font-size:min(5.6vw,120px)}
+.signature p{font-size:clamp(19px,1.65vw,32px);letter-spacing:-.02em;margin:0 0 1.1em}
+#kontakt .display{font-size:clamp(46px,7vw,154px)}
+#vergleich{height:clamp(420px,66svh,820px)}
+#vergleich .display{font-size:min(7vw,10svh)}
+#agentur{min-height:clamp(520px,77svh,980px)}
+#agentur .sky{opacity:.64}
+@media(min-width:761px) and (max-width:1090px) and (orientation:landscape){
+ #head:not(.open) #links{gap:1.15vw;font-size:13px}
+ #landing .benefits{font-size:1.32vw;gap:.5em 1.1em}
+}
+@media(orientation:portrait),(max-width:760px) {
+ .signature,.inbox,#leistungen,#preise{display:block;padding:70px 7vw}
+ .signature .display,.inbox .display,#leistungen .display,#preise .display,#kontakt .display{font-size:clamp(40px,11vw,86px)}
+ #leistungen .copyblock,#preise .copyblock{position:static;margin-bottom:32px}
+ #leistungen .list summary,#preise .list summary{font-size:clamp(17px,4.45vw,26px)}
+ #leistungen .list details>div,#preise .list details>div{padding-inline:0}
+ .inbox:before{background:linear-gradient(#110b11ed,#1b0e16b8 76%,#140d15),url(van.webp) center/cover}
+ #sampleMail{min-height:0;margin-top:30px;padding:24px 20px}
+ #sampleMail .route{font-size:12px}
+ .signature p{margin:24px 0 9px;font-size:17px}
+ #vergleich .display{font-size:clamp(36px,10vw,76px)}
+ #vergleich{height:clamp(420px,65svh,690px)}
+ #agentur{min-height:640px}
+}
+@media(orientation:portrait),(max-width:760px) and (min-height:651px){
+ #start{--band:clamp(35svh,100svh - 345px,56svh)}
+ #start .leadBlock #landing #main-title{font-size:min(12.6vw,6.3svh);line-height:.94;margin:.33em 0}
+ #start .leadBlock #landing .eyebrow{font-size:clamp(9px,2.4vw,16px);letter-spacing:0}
+ #landing .benefits{font-size:clamp(12px,3.55vw,21px);margin:1.15em 0 0;gap:.42em 1.12em}
+ #landing .lead-actions{margin-top:2.55svh}
+ #start .leadBlock #landing{padding-bottom:6svh}
+ #start .statement{padding-bottom:.5em}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #landing .benefits{font-size:min(1.7vw,3.3svh);gap:.36em 1em;margin:.9em 0}
+ #start .leadBlock #landing #main-title{font-size:min(5.7vw,10svh)}
+ #landing .lead-actions{margin-top:2.5svh}
+}
+@media(max-width:680px){
+ #head .topcta{display:flex!important;font-size:12px;padding:9px 13px;gap:5px}
+ #head .topcta span{font-size:0}
+ #head .topcta span:before{content:"Kontakt";font-size:12px}
+ html:lang(nl) #head .topcta span:before{content:"Contact"}
+ #head .topcta svg{display:none}
+ #head .opts{gap:12px}
+ #head .logo{width:clamp(95px,29vw,140px)}
+ #head .locale{font-size:11px}
+}
+@media(max-width:360px){#head .opts{gap:8px}#head .topcta{padding:8px 10px}#landing .benefits{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.inbox *{animation:none!important;transition:none!important}}
+
+#head.open #links{max-height:calc(100dvh - var(--nav));overflow:auto;overscroll-behavior:contain}
+#head.open #links .control{display:flex;align-items:center;gap:12px;border-top:1px solid #fff3;padding:10px 0}
+#head.open #links .control #sound{width:auto;padding:0 12px}
+#head.open #links #toneLabel{display:inline}
+@media(min-width:681px) and (max-width:980px){#head .topcta{display:flex!important;font-size:12px;padding:10px 14px}}
+@media(max-width:540px){#head.open #links a{padding:7px 12px;line-height:1.75}body:not(.intro) .hud{display:none}}
+#landing .benefits li,#landing a{font-weight:700}
