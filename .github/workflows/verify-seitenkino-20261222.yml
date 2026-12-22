@@ -1,0 +1,92 @@
+name: SeitenKino release check 2026-12-22
+on:
+  push:
+    branches: [live]
+    paths: ['.github/workflows/verify-seitenkino-20261222.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.event.before == 'ee29b888ad3745429b73a6839bf82789536e01bd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check public website, SEO, contact readiness and film without sending messages
+        run: |
+          node <<'NODE'
+          const {createHash}=require('node:crypto');
+          const origin='https://seitenkino.de';
+          const checks=[];
+          function check(name,ok){
+            console.log((ok?'PASS ':'FAIL ')+name);
+            if(!ok)checks.push(name);
+          }
+          async function request(path,headers={}){
+            const res=await fetch(origin+path,{headers,redirect:'manual',signal:AbortSignal.timeout(20000)});
+            console.log('GET',path,res.status,res.headers.get('content-type'));
+            return res;
+          }
+          async function page(path) {
+            const res=await request(path);
+            check(path+' response',res.status===200);
+            return res.text();
+          }
+          async function group(label,run) {
+            try{await run()}catch(error){check(label+' '+error.name+' '+(error.cause?.code||''),false)}
+          }
+          (async()=>{
+            const de=['/beispiele/metallbau/','/kino/','/beispiele/installation/','/beispiele/bauunternehmer/'];
+            const nl=['/nl/voorbeelden/metallbau/','/kino/nl/','/nl/voorbeelden/installatie/','/nl/voorbeelden/bauunternehmer/'];
+            for(const [home,tiles] of [['/',de],['/nl/',nl]])await group(home,async()=>{
+              const s=await page(home);
+              const paths=[...s.matchAll(/<a href="([^"]+)" data-case="\d"/g)].map(m=>m[1]);
+              check(home+' four examples in order',paths.join('|')===tiles.join('|'));
+              check(home+' correct image',s.includes('/start/installateur-kupfer.webp'));
+              check(home+' no retired links',!s.includes('/gartenbau/'));
+              check(home+' pricing',s.includes('499'));
+              check(home+' service links',['webdesign','marketing',home==='/'?'werbung-inhalte':'reclame-content'].every(x=>s.includes('class="detailLink" href="'+home+x+'/"')));
+              const web=await page(home+'webdesign/');
+              check(home+' demos and topic',[0,2].every(i=>web.includes(tiles[i]+'?von=webdesign'))&&web.includes(home+'?thema=website#kontakt'));
+            });
+            await group('SEO',async()=>{
+              const map=await page('/sitemap.xml');
+              const urls=[...map.matchAll(/<loc>https:\/\/seitenkino\.de(\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+              check('12 main URLs only',urls.length===12&&new Set(urls).size===12&&!/\/(?:beispiele|voorbeelden|kino)\//.test(map));
+              check('7 changed dates',(map.match(/2026-12-22/g)||[]).length===7);
+              const pairs=[['/','/nl/'],['/marketing/','/nl/marketing/'],['/webdesign/','/nl/webdesign/'],['/werbung-inhalte/','/nl/reclame-content/'],['/website-fuer-handwerker/','/nl/website-voor-vakbedrijven/'],['/ueber-uns/','/nl/over-ons/']];
+              for(const [g,d] of pairs)for(const path of [g,d]){
+                const html=await page(path);
+                const tags=html.match(/<link [^>]+>/gi)||[];
+                check(path+' canonical',urls.includes(path)&&tags.some(t=>t.includes('rel="canonical"')&&t.includes('href="'+origin+path+'"')));
+                check(path+' languages',[['de',g],['nl',d],['x-default',g]].every(([lang,route])=>tags.some(t=>t.includes('hreflang="'+lang+'"')&&t.includes('href="'+origin+route+'"'))));
+              }
+            });
+            for(const path of [...de,...nl,'/kino/kontakt/','/kino/nl/contact/'])await group(path,async()=>{
+              const s=await page(path);
+              check(path+' noindex, follow',/name="robots" content="noindex,\s*follow"/i.test(s));
+            });
+            for(const [path,dest] of [['/beispiele/gartenbau/','/'],['/nl/voorbeelden/gartenbau/','/nl/']])await group(path,async()=>{
+              const r=await request(path);
+              const to=new URL(r.headers.get('location')||path,origin);
+              check(path+' redirect',r.status===301 && to.origin===origin&&to.pathname===dest);
+            });
+            await group('contact',async()=>{
+              const r=await request('/api/kontakt');
+              check('contact service ready',r.ok && (await r.json()).ready===true);
+            });
+            await group('image',async()=>{
+              const r=await request('/start/installateur-kupfer.webp');
+              check('new image WebP',r.ok&&r.headers.get('content-type')?.includes('image/webp')&&(await r.arrayBuffer()).byteLength===151398);
+            });
+            await group('video',async()=>{
+              const url='/kino/assets/ufo.mp4';
+              const partial=await request(url,{Range:'bytes=2768990-2769010'});
+              check('film seek across parts',partial.status===206&&partial.headers.get('content-range')==='bytes 2768990-2769010/13842445'&&(await partial.arrayBuffer()).byteLength===21);
+              const r=await request(url);
+              check('film served',r.status===200&&r.headers.get('content-type')?.includes('video/mp4'));
+              const bytes=Buffer.from(await r.arrayBuffer());
+              check('film byte-identical',createHash('sha256').update(bytes).digest('hex')==='15e8b29a1160f1774e9a42de30fe7465d302202ca2f071cfaaba6210c41e4be7');
+            });
+            console.log('Failed checks:',checks.length,checks);
+            if(checks.length)process.exitCode=1;
+          })();
+          NODE
